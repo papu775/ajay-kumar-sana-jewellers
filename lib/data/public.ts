@@ -136,6 +136,28 @@ export async function getActiveCategories(): Promise<Category[]> {
   return (data ?? []).map(toCategory);
 }
 
+export async function getSitemapProducts(): Promise<
+  Array<{ id: string; created_at: string | null }>
+> {
+  "use cache";
+  cacheTag("products");
+  cacheLife("hours");
+
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from("products")
+    .select("id, created_at")
+    .eq("is_available", true)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("getSitemapProducts:", error.message);
+    return [];
+  }
+
+  return data ?? [];
+}
+
 export async function getProducts(
   filters: ProductFilters = {},
 ): Promise<ProductWithCategory[]> {

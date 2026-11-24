@@ -10,25 +10,18 @@ import { SortSelect } from "@/components/catalog/SortSelect";
 import {
   getActiveCategories,
   getProducts,
+  getStoreSettings,
 } from "@/lib/data/public";
 import {
   categoryLabel,
   formatNumber,
   translate,
-  type Locale,
 } from "@/lib/i18n/dictionary";
 import { getLocale } from "@/lib/i18n/server";
+import { getBreadcrumbJsonLd, JsonLd } from "@/lib/jsonld";
 import { getPhoneticMatch, expandSearchQuery } from "@/lib/phonetic";
-
-export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-
-  return {
-    title: translate(locale, "products.title"),
-    description: translate(locale, "products.description"),
-    alternates: { canonical: "/products" },
-  };
-}
+import { getSiteUrl } from "@/lib/supabase/env";
+import { truncate } from "@/lib/utils";
 
 type ProductsSearchParams = Promise<{
   [key: string]: string | string[] | undefined;
@@ -39,6 +32,81 @@ function readParam(
 ): string | undefined {
   if (Array.isArray(value)) return value[0];
   return value;
+}
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams?: ProductsSearchParams;
+}): Promise<Metadata> {
+  const params = searchParams ? await searchParams : {};
+  const [locale, settings, categories] = await Promise.all([
+    getLocale(),
+    getStoreSettings(),
+    getActiveCategories(),
+  ]);
+
+  const siteUrl = getSiteUrl();
+  const isBn = locale === "bn";
+  const query = readParam(params.q)?.trim() ?? "";
+  const categorySlug = readParam(params.category)?.trim() ?? "";
+  const daily = readParam(params.daily) === "1";
+  const featured = readParam(params.featured) === "1";
+
+  const activeCategory = categorySlug
+    ? categories.find((category) => category.slug === categorySlug)
+    : undefined;
+
+  let title = translate(locale, "products.title");
+  let description = `${translate(locale, "products.description")} — ${settings.storeName}, রাজবলহাট, হুগলি। ১০০% হলমার্ক সোনা ও জিরো-পেমেন্ট হোয়াটসঅ্যাপ ইনকোয়ারি।`;
+
+  if (activeCategory) {
+    const catName = categoryLabel(activeCategory, locale);
+    title = isBn
+      ? `${catName} কালেকশন | ${settings.storeName}`
+      : `${catName} Collection | ${settings.storeName}`;
+    description = isBn
+      ? `${settings.storeName}-এর চমৎকার ${catName} কালেকশন। ১০০% হলমার্ক সোনা, নিখুঁত ফিনিশিং এবং সরাসরি WhatsApp-এ জিরো-পেমেন্ট বুকিং সুবিধা। রাজবলহাট, হুগলি।`
+      : `Explore authentic ${catName} designs at ${settings.storeName}. 100% hallmark certified gold with zero-payment WhatsApp inquiry. Rajbalhat, Hooghly.`;
+  } else if (daily) {
+    title = isBn
+      ? `হালকা ওজনের নিত্যদিনের গয়না | ${settings.storeName}`
+      : `Daily Wear Lightweight Jewellery | ${settings.storeName}`;
+    description = isBn
+      ? `প্রতিদিনের ব্যবহারের জন্য টেকসই ও হালকা ওজনের সোনার গয়না। ১০০% হলমার্ক সোনা ও জিরো-পেমেন্ট হোয়াটসঅ্যাপ ইনকোয়ারি।`
+      : `Comfortable lightweight hallmark gold jewellery for daily use with zero-payment WhatsApp inquiry.`;
+  } else if (featured) {
+    title = isBn
+      ? `বিশেষ গয়নার সংগ্রহ | ${settings.storeName}`
+      : `Featured Jewellery Collection | ${settings.storeName}`;
+  } else if (query) {
+    title = isBn
+      ? `"${query}" এর গয়না অনুসন্ধান | ${settings.storeName}`
+      : `Search: "${query}" | ${settings.storeName}`;
+  }
+
+  const canonicalPath = categorySlug
+    ? `/products?category=${encodeURIComponent(categorySlug)}`
+    : "/products";
+
+  return {
+    title,
+    description: truncate(description, 160),
+    alternates: { canonical: canonicalPath },
+    openGraph: {
+      title: `${title} | ${settings.storeName}`,
+      description: truncate(description, 160),
+      url: `${siteUrl}${canonicalPath}`,
+      siteName: settings.storeName,
+      locale: isBn ? "bn_IN" : "en_IN",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: truncate(description, 160),
+    },
+  };
 }
 
 export default function ProductsPage({
@@ -61,9 +129,16 @@ export default function ProductsPage({
 async function ProductsHeader() {
   const locale = await getLocale();
   const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+  const siteUrl = getSiteUrl();
+
+  const breadcrumbJsonLd = getBreadcrumbJsonLd([
+    { name: t("products.breadcrumbHome"), url: siteUrl },
+    { name: t("products.breadcrumbCurrent"), url: `${siteUrl}/products` },
+  ]);
 
   return (
     <div className="border-b border-gold-500/20 bg-cream-motif">
+      <JsonLd data={breadcrumbJsonLd} />
       <div className="container-lux py-8 sm:py-10">
         <nav
           aria-label={t("common.breadcrumbAria")}

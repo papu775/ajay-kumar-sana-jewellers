@@ -116,7 +116,7 @@ const bn = {
   "hero.viewCollection": "আমাদের সংগ্রহ দেখুন",
   "hero.contactWhatsApp": "WhatsApp-এ যোগাযোগ",
   "hero.highlights":
-    "হলমার্ক সোনা • পুরাতন সোনা বদল • সহজ কিস্তি • নিরাপদ ডেলিভারি",
+    "হলমার্ক সোনা • পুরাতন সোনা বদল • জিরো-পেমেন্ট WhatsApp ইনকোয়ারি • রাজবলহাট",
   "hero.imageAlt": "সোনার গয়না পরা বাঙালি নারী ও ঐতিহ্যবাহী গহনার সংগ্রহ",
 
   "trust.aria": "আমাদের নিশ্চয়তা",
@@ -138,8 +138,9 @@ const bn = {
   "services.exchange.description": "পুরোনো গয়না দিয়ে নতুন গয়না নিন",
   "services.custom.title": "কাস্টম ডিজাইন",
   "services.custom.description": "আপনার পছন্দমতো গয়না তৈরি",
-  "services.booking.title": "গয়না আগে বুকিং",
-  "services.booking.description": "বিশেষ অনুষ্ঠানের জন্য আগে বুকিং করুন",
+  "services.booking.title": "জিরো-পেমেন্ট বুকিং ও ইনকোয়ারি",
+  "services.booking.description":
+    "কোনো অগ্রিম পেমেন্ট ছাড়াই WhatsApp-এ গয়নার দর ও ডিজাইন জেনে বুক করুন",
   "services.emi.title": "EMI সুবিধা",
   "services.emi.description": "সহজ কিস্তিতে গয়না কেনার সুযোগ",
 
@@ -275,6 +276,9 @@ const bn = {
   "product.guarantees.delivery": "নিরাপদ ডেলিভারি",
   "product.disclaimer":
     "* কোনো অনলাইন পেমেন্ট নেই। বুকিং ও মূল্য নিশ্চিত করতে WhatsApp বা ফোনে যোগাযোগ করুন।",
+  "product.zeroPaymentTitle": "জিরো-পেমেন্ট WhatsApp ইনকোয়ারি ও বুকিং",
+  "product.zeroPaymentDesc":
+    "ওয়েবসাইটে কোনো অগ্রিম অনলাইন পেমেন্টের প্রয়োজন নেই। WhatsApp-এ সরাসরি বর্তমান সোনার দর, ওজন ও মেকিং চার্জ জেনে নিন বা রাজবলহাট শোরুমে এসে দেখার জন্য বুক করুন।",
   "product.relatedBadge": "একই সংগ্রহ থেকে",
   "product.relatedTitle": "আরও গয়না দেখুন",
   "product.viewAll": "সব দেখুন",
@@ -344,9 +348,9 @@ const bn = {
   "contactPage.hoursNote":
     "বিশেষ অনুষ্ঠানে সময় পরিবর্তিত হতে পারে। আগে ফোন করে নিশ্চিত হয়ে নিন।",
   "contactPage.whatsappMessage": "WhatsApp-এ মেসেজ করুন",
-  "contactPage.bookingTitle": "বুকিং ও কাস্টম ডিজাইন",
+  "contactPage.bookingTitle": "জিরো-পেমেন্ট WhatsApp ইনকোয়ারি ও বুকিং",
   "contactPage.bookingDescription":
-    "বিয়ের গয়না বা বিশেষ অনুষ্ঠানের জন্য আগে বুকিং করতে পারেন। কাস্টম ডিজাইনের জন্য আপনার পছন্দের নকশা বা ছবি WhatsApp-এ পাঠান।",
+    "কোনো অনলাইন পেমেন্ট ছাড়াই আপনার পছন্দের গয়নার বিশদ তথ্য জানুন এবং সরাসরি রাজবলহাট দোকানে এসে দেখার জন্য আগে থেকে সময় নির্ধারণ করুন। পুরাতন সোনা বদল ও কাস্টম ডিজাইনের জন্যও যোগাযোগ করতে পারেন।",
   "contactPage.browse": "গয়নার সংগ্রহ দেখুন",
   "contactPage.mapTitle": "মানচিত্রে আমাদের অবস্থান",
   "contactPage.openMap": "বড় ম্যাপে খুলুন",
@@ -881,7 +885,7 @@ const en: Dictionary = {
   "hero.viewCollection": "Explore our collection",
   "hero.contactWhatsApp": "Chat on WhatsApp",
   "hero.highlights":
-    "Hallmark gold • Gold exchange • Easy instalments • Safe delivery",
+    "100% Hallmark gold • Old gold exchange • Zero-payment WhatsApp inquiry • Rajbalhat",
   "hero.imageAlt":
     "Bengali woman wearing gold jewellery and a traditional jewellery collection",
 
@@ -904,8 +908,9 @@ const en: Dictionary = {
   "services.exchange.description": "Exchange old jewellery for something new",
   "services.custom.title": "Custom design",
   "services.custom.description": "Jewellery made to your taste",
-  "services.booking.title": "Advance booking",
-  "services.booking.description": "Book ahead for a special occasion",
+  "services.booking.title": "Zero-payment inquiry & booking",
+  "services.booking.description":
+    "Inquire or reserve designs on WhatsApp with zero upfront payment",
   "services.emi.title": "EMI facility",
   "services.emi.description": "Buy jewellery in easy instalments",
 
@@ -1045,6 +1050,9 @@ const en: Dictionary = {
   "product.guarantees.delivery": "Safe delivery",
   "product.disclaimer":
     "* No online payment. Contact us on WhatsApp or by phone to confirm booking and price.",
+  "product.zeroPaymentTitle": "Zero-payment WhatsApp inquiry & booking",
+  "product.zeroPaymentDesc":
+    "No upfront online payment required. Connect directly on WhatsApp to check today's gold rate, exact weight, making charges, or reserve for an in-store view at our Rajbalhat showroom.",
   "product.relatedBadge": "From the same collection",
   "product.relatedTitle": "More jewellery to explore",
   "product.viewAll": "View all",
@@ -1115,9 +1123,9 @@ const en: Dictionary = {
   "contactPage.hoursNote":
     "Hours may change on special occasions. Please call ahead to confirm.",
   "contactPage.whatsappMessage": "Message on WhatsApp",
-  "contactPage.bookingTitle": "Booking & custom design",
+  "contactPage.bookingTitle": "Zero-payment WhatsApp inquiry & booking",
   "contactPage.bookingDescription":
-    "You can book ahead for bridal or occasion jewellery. For a custom design, send your preferred sketch or photo on WhatsApp.",
+    "Inquire about any piece with zero upfront online payment, check hallmark certifications, or schedule a viewing at our Rajbalhat showroom. Old gold exchange and custom orders welcome.",
   "contactPage.browse": "Browse the jewellery collection",
   "contactPage.mapTitle": "Find us on the map",
   "contactPage.openMap": "Open larger map",

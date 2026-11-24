@@ -96,11 +96,13 @@ export function ProductCard({
         </h3>
 
         <p className="mt-1 text-[11px] text-ink-soft">
-          {t("common.code")}: {product.code}
+          <span className="font-medium text-ink-soft">{t("common.code")}:</span>{" "}
+          <span className="font-semibold text-maroon-800">{product.code}</span>
         </p>
 
         {product.weight_or_spec ? (
           <p className="mt-1 line-clamp-1 text-[11px] text-ink-soft/85">
+            <span className="sr-only">{t("common.weightSpec")}: </span>
             {product.weight_or_spec}
           </p>
         ) : null}

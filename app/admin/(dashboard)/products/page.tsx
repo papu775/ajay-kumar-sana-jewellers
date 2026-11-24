@@ -25,7 +25,6 @@ import {
   formatDate,
   formatNumber,
   translate,
-  type Locale,
 } from "@/lib/i18n/dictionary";
 import { getLocale } from "@/lib/i18n/server";
 

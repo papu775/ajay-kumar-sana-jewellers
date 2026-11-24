@@ -16,16 +16,54 @@ import {
 import { SectionHeading } from "@/components/brand/SectionHeading";
 import { StatsStrip } from "@/components/home/StatsStrip";
 import { getStoreSettings } from "@/lib/data/public";
-import { translate, formatNumber, type Locale } from "@/lib/i18n/dictionary";
+import { translate, formatNumber } from "@/lib/i18n/dictionary";
 import { getLocale } from "@/lib/i18n/server";
+import { getBreadcrumbJsonLd, JsonLd } from "@/lib/jsonld";
+import { getSiteUrl } from "@/lib/supabase/env";
+import { truncate } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
+  const [locale, settings] = await Promise.all([
+    getLocale(),
+    getStoreSettings(),
+  ]);
+
+  const siteUrl = getSiteUrl();
+  const isBn = locale === "bn";
+
+  const title = `${translate(locale, "aboutPage.title")} | ${settings.storeName} — Rajbalhat, Hooghly`;
+  const description = isBn
+    ? `${settings.storeName} — রাজবলহাট, হুগলির ঐতিহ্যবাহী সোনার গয়নার প্রতিষ্ঠান। ৩৫+ বছরের বিশ্বাস, ১০০% হলমার্ক সোনা, পুরাতন সোনা বদল ও কারিগরির অনন্য মেলবন্ধন।`
+    : `About ${settings.storeName} — Trusted hallmark gold jewellery store in Rajbalhat, Hooghly with 30+ years of heritage, old gold exchange & bespoke craftsmanship.`;
+
+  const imageUrl = `${siteUrl}/images/storefront.webp`;
 
   return {
-    title: translate(locale, "aboutPage.title"),
-    description: translate(locale, "aboutPage.description"),
+    title,
+    description: truncate(description, 160),
     alternates: { canonical: "/about" },
+    openGraph: {
+      title,
+      description: truncate(description, 160),
+      url: `${siteUrl}/about`,
+      siteName: settings.storeName,
+      locale: isBn ? "bn_IN" : "en_IN",
+      type: "website",
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: settings.storeName,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: truncate(description, 160),
+      images: [imageUrl],
+    },
   };
 }
 
@@ -76,9 +114,16 @@ export default async function AboutPage() {
     getLocale(),
   ]);
   const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+  const siteUrl = getSiteUrl();
+
+  const breadcrumbJsonLd = getBreadcrumbJsonLd([
+    { name: t("common.home"), url: siteUrl },
+    { name: t("aboutPage.title"), url: `${siteUrl}/about` },
+  ]);
 
   return (
     <div className="bg-cream-50">
+      <JsonLd data={breadcrumbJsonLd} />
       <section className="page-header border-b border-gold-500/20 bg-cream-motif">
         <div className="container-lux py-10 text-center sm:py-14">
           <div className="gold-divider mb-3">

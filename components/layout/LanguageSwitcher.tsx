@@ -13,6 +13,17 @@ const LOCALE_OPTIONS: Array<{ value: Locale; short: string }> = [
   { value: "en", short: "English" },
 ];
 
+function persistLocalePreference(next: Locale) {
+  if (typeof document === "undefined") return;
+  document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
+
+  try {
+    window.localStorage.setItem(LOCALE_COOKIE, next);
+  } catch {
+    // Private browsing or disabled storage: the cookie still persists it.
+  }
+}
+
 export function LanguageSwitcher({
   variant = "light",
   className,
@@ -30,16 +41,7 @@ export function LanguageSwitcher({
   function choose(next: Locale) {
     if (next === locale) return;
 
-    // The cookie is the source of truth for server rendering. Writing it
-    // before refresh means the very next render is already in the new locale.
-    document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
-
-    try {
-      window.localStorage.setItem(LOCALE_COOKIE, next);
-    } catch {
-      // Private browsing or disabled storage: the cookie still persists it.
-    }
-
+    persistLocalePreference(next);
     startTransition(() => router.refresh());
   }
 

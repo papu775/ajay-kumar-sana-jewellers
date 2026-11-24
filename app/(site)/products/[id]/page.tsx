@@ -25,9 +25,13 @@ import {
 import {
   categoryLabel,
   translate,
-  type Locale,
 } from "@/lib/i18n/dictionary";
 import { getLocale } from "@/lib/i18n/server";
+import {
+  getBreadcrumbJsonLd,
+  getProductJsonLd,
+  JsonLd,
+} from "@/lib/jsonld";
 import { getSiteUrl } from "@/lib/supabase/env";
 import { isValidUuid, truncate } from "@/lib/utils";
 import {
@@ -50,26 +54,63 @@ export async function generateMetadata({
     return { title: t("product.notFoundTitle") };
   }
 
-  const product = await getProductById(id);
+  const [product, settings] = await Promise.all([
+    getProductById(id),
+    getStoreSettings(),
+  ]);
 
   if (!product) {
     return { title: t("product.notFoundTitle") };
   }
 
+  const siteUrl = getSiteUrl();
+  const isBn = locale === "bn";
   const fallbackSpec = t("product.guarantees.hallmark");
   const description =
     product.description ||
-    `${product.title} (${product.code}) — ${product.weight_or_spec || fallbackSpec}. ${product.price_note || t("product.contactForPrice")}.`;
+    `${product.title} (${product.code}) — ${product.weight_or_spec || fallbackSpec}. ${product.price_note || t("product.contactForPrice")}. ${settings.storeName}, ${settings.address}। জিরো-পেমেন্ট WhatsApp ইনকোয়ারি ও বুকিং।`;
+
+  const imageUrl = product.image_url?.startsWith("http")
+    ? product.image_url
+    : `${siteUrl}${product.image_url || "/images/categories/necklace.webp"}`;
+
+  const title = `${product.title} (${product.code}) | ${settings.storeName}`;
 
   return {
-    title: product.title,
+    title,
     description: truncate(description, 160),
+    keywords: [
+      product.title,
+      product.code,
+      product.category?.name,
+      settings.storeName,
+      "Ajay Kumar Sana Jewellers",
+      "হলমার্ক সোনার গয়না",
+      "Rajbalhat gold jewellery",
+      "Hallmark gold Hooghly",
+    ].filter(Boolean) as string[],
     alternates: { canonical: `/products/${product.id}` },
     openGraph: {
-      title: product.title,
+      title,
       description: truncate(description, 160),
-      images: [{ url: product.image_url, alt: product.title }],
+      url: `${siteUrl}/products/${product.id}`,
+      siteName: settings.storeName,
+      locale: isBn ? "bn_IN" : "en_IN",
       type: "website",
+      images: [
+        {
+          url: imageUrl,
+          width: 800,
+          height: 800,
+          alt: product.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: truncate(description, 160),
+      images: [imageUrl],
     },
   };
 }
@@ -128,52 +169,34 @@ async function ProductDetail({ params }: { params: ProductParams }) {
     categoryName: product.category?.name ?? null,
   };
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
+  const productJsonLd = getProductJsonLd({
+    product,
+    settings,
+    siteUrl,
+  });
+
+  const breadcrumbs = [
+    { name: t("product.breadcrumbHome"), url: siteUrl },
+    { name: t("product.breadcrumbProducts"), url: `${siteUrl}/products` },
+  ];
+
+  if (product.category) {
+    breadcrumbs.push({
+      name: categoryLabel(product.category, locale),
+      url: `${siteUrl}/products?category=${encodeURIComponent(product.category.slug)}`,
+    });
+  }
+
+  breadcrumbs.push({
     name: product.title,
-    sku: product.code,
-    image: product.image_url,
-    description:
-      product.description ||
-      `${product.title} — ${product.weight_or_spec || t("product.guarantees.hallmark")}`,
-    category: product.category?.name,
-    brand: {
-      "@type": "Brand",
-      name: settings.storeName,
-    },
-    offers: {
-      "@type": "Offer",
-      availability: product.is_available
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
-      priceCurrency: "INR",
-      url: `${siteUrl}/products/${product.id}`,
-      seller: {
-        "@type": "JewelryStore",
-        name: settings.storeName,
-        telephone: `+${settings.whatsappNumber}`,
-      },
-    },
-    additionalProperty: product.weight_or_spec
-      ? [
-          {
-            "@type": "PropertyValue",
-            name: "Specification",
-            value: product.weight_or_spec,
-          },
-        ]
-      : undefined,
-  };
+    url: `${siteUrl}/products/${product.id}`,
+  });
+
+  const breadcrumbJsonLd = getBreadcrumbJsonLd(breadcrumbs);
 
   return (
-    <div className="bg-cream-50">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+    <article className="bg-cream-50" itemScope itemType="https://schema.org/Product">
+      <JsonLd data={[productJsonLd, breadcrumbJsonLd]} />
 
       <div className="border-b border-gold-500/20 bg-cream-motif">
         <div className="container-lux py-5">
@@ -195,7 +218,7 @@ async function ProductDetail({ params }: { params: ProductParams }) {
               <>
                 <ChevronRight className="h-3 w-3" aria-hidden="true" />
                 <Link
-                  href={`/products?category=${product.category.slug}`}
+                  href={`/products?category=${encodeURIComponent(product.category.slug)}`}
                   className="transition hover:text-maroon-800"
                 >
                   {categoryLabel(product.category, locale)}
@@ -221,7 +244,7 @@ async function ProductDetail({ params }: { params: ProductParams }) {
             <div className="flex flex-wrap items-center gap-2">
               {product.category ? (
                 <Link
-                  href={`/products?category=${product.category.slug}`}
+                  href={`/products?category=${encodeURIComponent(product.category.slug)}`}
                   className="badge-gold hover:bg-gold-500/20"
                 >
                   <Gem className="h-3 w-3" aria-hidden="true" />
@@ -244,13 +267,16 @@ async function ProductDetail({ params }: { params: ProductParams }) {
               </span>
             </div>
 
-            <h1 className="mt-3 font-display text-2xl font-bold leading-tight tracking-tight text-maroon-900 sm:text-3xl lg:text-4xl">
+            <h1
+              itemProp="name"
+              className="mt-3 font-display text-2xl font-bold leading-tight tracking-tight text-maroon-900 sm:text-3xl lg:text-4xl"
+            >
               {product.title}
             </h1>
 
             <p className="mt-2 text-xs text-ink-soft">
-              {t("product.codeLabel")}{" "}
-              <span className="font-semibold text-maroon-800">
+              <span className="font-medium">{t("product.codeLabel")}</span>{" "}
+              <span className="font-semibold text-maroon-800" itemProp="sku">
                 {product.code}
               </span>
             </p>
@@ -276,7 +302,8 @@ async function ProductDetail({ params }: { params: ProductParams }) {
             )}
 
             {product.weight_or_spec ? (
-              <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-maroon-900/10 bg-white/70 px-3.5 py-3">
+              <dl className="mt-3 flex items-start gap-2.5 rounded-xl border border-maroon-900/10 bg-white/70 px-3.5 py-3">
+                <dt className="sr-only">{t("product.specLabel")}</dt>
                 <ShieldCheck
                   className="mt-0.5 h-4 w-4 shrink-0 text-gold-600"
                   aria-hidden="true"
@@ -285,11 +312,11 @@ async function ProductDetail({ params }: { params: ProductParams }) {
                   <p className="text-[10px] font-bold uppercase tracking-wider text-gold-700">
                     {t("product.specLabel")}
                   </p>
-                  <p className="mt-0.5 text-sm text-ink">
+                  <dd className="mt-0.5 text-sm font-medium text-ink">
                     {product.weight_or_spec}
-                  </p>
+                  </dd>
                 </div>
-              </div>
+              </dl>
             ) : null}
 
             {product.description ? (
@@ -297,7 +324,10 @@ async function ProductDetail({ params }: { params: ProductParams }) {
                 <h2 className="font-display text-base font-bold text-maroon-900">
                   {t("product.descriptionTitle")}
                 </h2>
-                <p className="mt-2 whitespace-pre-line text-sm leading-7 text-ink-soft">
+                <p
+                  itemProp="description"
+                  className="mt-2 whitespace-pre-line text-sm leading-7 text-ink-soft"
+                >
                   {product.description}
                 </p>
               </div>
@@ -327,6 +357,15 @@ async function ProductDetail({ params }: { params: ProductParams }) {
               variant="full"
               className="mt-2.5 w-full"
             />
+
+            <div className="mt-4 rounded-xl border border-gold-500/25 bg-gold-500/8 px-3.5 py-2.5 text-xs text-maroon-900">
+              <p className="font-semibold text-maroon-900">
+                {t("product.zeroPaymentTitle")}
+              </p>
+              <p className="mt-0.5 text-[11px] leading-5 text-ink-soft">
+                {t("product.zeroPaymentDesc")}
+              </p>
+            </div>
 
             <div className="mt-6 grid grid-cols-2 gap-2 text-[11px] text-ink-soft">
               <span className="flex items-center gap-1.5 rounded-lg bg-cream-100 px-2.5 py-2">
@@ -378,7 +417,7 @@ async function ProductDetail({ params }: { params: ProductParams }) {
               </div>
               {product.category ? (
                 <Link
-                  href={`/products?category=${product.category.slug}`}
+                  href={`/products?category=${encodeURIComponent(product.category.slug)}`}
                   className="link-underline shrink-0 text-xs font-semibold"
                 >
                   {t("product.viewAll")}
@@ -395,7 +434,7 @@ async function ProductDetail({ params }: { params: ProductParams }) {
           </section>
         ) : null}
       </div>
-    </div>
+    </article>
   );
 }
 

@@ -18,15 +18,45 @@ import {
   translate,
 } from "@/lib/i18n/dictionary";
 import { getLocale } from "@/lib/i18n/server";
-import { formatPhoneDisplay } from "@/lib/utils";
+import {
+  getBreadcrumbJsonLd,
+  getStoreJsonLd,
+  JsonLd,
+} from "@/lib/jsonld";
+import { getSiteUrl } from "@/lib/supabase/env";
+import { formatPhoneDisplay, truncate } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
+  const [locale, settings] = await Promise.all([
+    getLocale(),
+    getStoreSettings(),
+  ]);
+
+  const siteUrl = getSiteUrl();
+  const isBn = locale === "bn";
+
+  const title = `${translate(locale, "contactPage.title")} | ${settings.storeName} — Rajbalhat, Hooghly`;
+  const description = isBn
+    ? `${settings.storeName} — রাজবলহাট, হুগলি। ফোন / WhatsApp: +${settings.whatsappNumber}। সময়সূচী: ${settings.openingHours}। ঠিকানা: ${settings.address}। জিরো-পেমেন্ট WhatsApp ইনকোয়ারি ও পরামর্শ সুবিধা।`
+    : `Contact ${settings.storeName} in Rajbalhat, Hooghly. Phone / WhatsApp: +${settings.whatsappNumber}. Hours: ${settings.openingHours}. 100% hallmark gold jewellery and zero-payment WhatsApp inquiry.`;
 
   return {
-    title: translate(locale, "contactPage.title"),
-    description: translate(locale, "contactPage.description"),
+    title,
+    description: truncate(description, 160),
     alternates: { canonical: "/contact" },
+    openGraph: {
+      title,
+      description: truncate(description, 160),
+      url: `${siteUrl}/contact`,
+      siteName: settings.storeName,
+      locale: isBn ? "bn_IN" : "en_IN",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: truncate(description, 160),
+    },
   };
 }
 
@@ -36,9 +66,18 @@ export default async function ContactPage() {
     getLocale(),
   ]);
   const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+  const siteUrl = getSiteUrl();
+
+  const storeJsonLd = getStoreJsonLd(settings, siteUrl);
+  const breadcrumbJsonLd = getBreadcrumbJsonLd([
+    { name: t("common.home"), url: siteUrl },
+    { name: t("contactPage.title"), url: `${siteUrl}/contact` },
+  ]);
 
   return (
     <div className="bg-cream-50">
+      <JsonLd data={[storeJsonLd, breadcrumbJsonLd]} />
+
       <section className="border-b border-gold-500/20 bg-cream-motif">
         <div className="container-lux py-10 text-center sm:py-14">
           <div className="gold-divider mb-3">
