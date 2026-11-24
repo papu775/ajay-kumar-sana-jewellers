@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Expand, X } from "lucide-react";
 
+import { useT } from "@/lib/i18n/client";
+
 export function ProductGallery({
   imageUrl,
   title,
@@ -11,6 +13,7 @@ export function ProductGallery({
   imageUrl: string;
   title: string;
 }) {
+  const t = useT();
   const frameRef = useRef<HTMLDivElement>(null);
   const [origin, setOrigin] = useState("50% 50%");
   const [zoomed, setZoomed] = useState(false);
@@ -72,13 +75,13 @@ export function ProductGallery({
           <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-maroon-950/30 via-transparent to-transparent" />
           <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-gold-500/35 bg-maroon-950/60 px-2.5 py-1.5 text-[10px] font-semibold text-gold-300 backdrop-blur">
             <Expand className="h-3 w-3" aria-hidden="true" />
-            বড় করে দেখুন
+            {t("product.zoomBadge")}
           </span>
           <span className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-gold-500/20" />
         </div>
 
         <p className="text-center text-[11px] text-ink-soft">
-          ছবির উপর মাউস রাখলে জুম হবে • ক্লিক করলে বড় ছবি দেখতে পাবেন
+          {t("product.galleryHint")}
         </p>
       </div>
 
@@ -88,13 +91,13 @@ export function ProductGallery({
             type="button"
             className="absolute inset-0"
             onClick={() => setLightboxOpen(false)}
-            aria-label="বড় ছবি বন্ধ করুন"
+            aria-label={t("product.lightboxClose")}
           />
           <button
             type="button"
             onClick={() => setLightboxOpen(false)}
             className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold-500/35 bg-maroon-950/70 text-gold-300 transition hover:bg-gold-500/10"
-            aria-label="বন্ধ করুন"
+            aria-label={t("common.close")}
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>

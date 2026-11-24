@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import { SectionHeading } from "@/components/brand/SectionHeading";
 import { ProductCard } from "@/components/catalog/ProductCard";
+import { translate, type Locale } from "@/lib/i18n/dictionary";
 import type { ProductWithCategory } from "@/lib/types";
 
 export function ProductShowcase({
@@ -10,8 +11,9 @@ export function ProductShowcase({
   subtitle,
   products,
   href,
-  hrefLabel = "সব দেখুন",
+  hrefLabel,
   tone = "cream",
+  locale,
 }: {
   title: string;
   subtitle?: string;
@@ -19,7 +21,10 @@ export function ProductShowcase({
   href: string;
   hrefLabel?: string;
   tone?: "cream" | "plain";
+  locale: Locale;
 }) {
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+
   return (
     <section
       className={
@@ -33,7 +38,7 @@ export function ProductShowcase({
 
         {products.length === 0 ? (
           <div className="rounded-2xl border border-gold-500/25 bg-cream-50 p-8 text-center text-sm text-ink-soft">
-            এই বিভাগে নতুন গয়না শীঘ্রই যোগ করা হবে।
+            {t("homeShowcase.empty")}
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
@@ -41,6 +46,7 @@ export function ProductShowcase({
               <ProductCard
                 key={product.id}
                 product={product}
+                locale={locale}
                 priority={index < 4}
               />
             ))}
@@ -52,7 +58,7 @@ export function ProductShowcase({
             href={href}
             className="link-underline text-sm font-semibold"
           >
-            {hrefLabel}
+            {hrefLabel ?? t("common.viewAll")}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

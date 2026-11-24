@@ -6,11 +6,15 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Gem } from "lucide-react";
 
 import { NAV_LINKS } from "@/lib/constants";
+import { useLocale, useT } from "@/lib/i18n/client";
+import { categoryLabel } from "@/lib/i18n/dictionary";
 import type { Category } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export function DesktopNav({ categories }: { categories: Category[] }) {
   const pathname = usePathname();
+  const locale = useLocale().locale;
+  const t = useT();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLLIElement>(null);
 
@@ -39,7 +43,7 @@ export function DesktopNav({ categories }: { categories: Category[] }) {
 
   return (
     <nav
-      aria-label="প্রধান নেভিগেশন"
+      aria-label={t("nav.mainAria")}
       className="hidden border-y border-gold-500/35 bg-gradient-to-r from-maroon-950 via-maroon-900 to-maroon-950 lg:block"
     >
       <div className="container-lux flex h-12 items-center justify-between gap-4">
@@ -54,7 +58,7 @@ export function DesktopNav({ categories }: { categories: Category[] }) {
 
             return (
               <li
-                key={link.label}
+                key={link.key}
                 className={cn("relative", isCollectionLink && "group")}
                 ref={isCollectionLink ? dropdownRef : undefined}
               >
@@ -73,7 +77,7 @@ export function DesktopNav({ categories }: { categories: Category[] }) {
                           : "text-cream-100/90 hover:text-gold-300",
                       )}
                     >
-                      {link.label}
+                      {t(link.key)}
                       <ChevronDown
                         className={cn(
                           "h-3.5 w-3.5 transition",
@@ -94,7 +98,7 @@ export function DesktopNav({ categories }: { categories: Category[] }) {
                     >
                       <div className="border-b border-gold-500/20 bg-cream-100/80 px-4 py-2.5">
                         <p className="text-[11px] font-bold uppercase tracking-widest text-gold-700">
-                          গয়নার ধরন
+                          {t("nav.jewelryTypes")}
                         </p>
                       </div>
                       <ul className="py-1.5">
@@ -108,7 +112,7 @@ export function DesktopNav({ categories }: { categories: Category[] }) {
                               className="h-4 w-4 text-gold-600"
                               aria-hidden="true"
                             />
-                            সব গয়না
+                            {t("nav.allJewelry")}
                           </Link>
                         </li>
                         {categories.map((category) => (
@@ -119,7 +123,7 @@ export function DesktopNav({ categories }: { categories: Category[] }) {
                               className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-maroon-900 transition hover:bg-cream-200/60"
                             >
                               <span className="h-1.5 w-1.5 rounded-full bg-gold-500" />
-                              {category.name}
+                              {categoryLabel(category, locale)}
                             </Link>
                           </li>
                         ))}
@@ -137,7 +141,7 @@ export function DesktopNav({ categories }: { categories: Category[] }) {
                         : "text-cream-100/90",
                     )}
                   >
-                    {link.label}
+                    {t(link.key)}
                   </Link>
                 )}
               </li>
@@ -147,7 +151,7 @@ export function DesktopNav({ categories }: { categories: Category[] }) {
 
         <span className="hidden items-center gap-2 text-[11px] font-medium tracking-wide text-gold-300/85 xl:flex">
           <Gem className="h-3.5 w-3.5" aria-hidden="true" />
-          হলমার্ক সোনার নিশ্চয়তা
+          {t("nav.hallmark")}
         </span>
       </div>
     </nav>

@@ -2,6 +2,7 @@
 
 import { Heart } from "lucide-react";
 
+import { useT } from "@/lib/i18n/client";
 import type { ShortlistItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useShortlistStore } from "@/store/useShortlistStore";
@@ -17,6 +18,7 @@ export function AddToShortlistButton({
   variant = "icon",
   className,
 }: AddToShortlistButtonProps) {
+  const t = useT();
   const items = useShortlistStore((state) => state.items);
   const hasHydrated = useShortlistStore((state) => state.hasHydrated);
   const toggleItem = useShortlistStore((state) => state.toggleItem);
@@ -41,7 +43,7 @@ export function AddToShortlistButton({
           className={cn("h-4 w-4", isSaved && "fill-gold-300 text-gold-300")}
           aria-hidden="true"
         />
-        {isSaved ? "তালিকায় আছে" : "পছন্দের তালিকায় যোগ করুন"}
+        {isSaved ? t("shortlist.saved") : t("shortlist.addFull")}
       </button>
     );
   }
@@ -53,8 +55,8 @@ export function AddToShortlistButton({
       aria-pressed={isSaved}
       aria-label={
         isSaved
-          ? `${item.title} পছন্দের তালিকা থেকে সরান`
-          : `${item.title} পছন্দের তালিকায় যোগ করুন`
+          ? t("shortlist.removeSavedAria", { name: item.title })
+          : t("shortlist.addAria", { name: item.title })
       }
       className={cn(
         "inline-flex h-9 w-9 items-center justify-center rounded-full border bg-cream-50/95 shadow-sm backdrop-blur transition hover:scale-105",

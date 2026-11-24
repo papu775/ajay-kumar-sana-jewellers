@@ -13,25 +13,35 @@ import {
 import { Emblem } from "@/components/brand/Emblem";
 import { LoginForm } from "@/components/admin/LoginForm";
 import { getAdminUser } from "@/lib/auth";
+import { getStoreSettings } from "@/lib/data/public";
 import { getCurrentYear } from "@/lib/data/time";
-import { toBengaliDigits } from "@/lib/utils";
+import { formatNumber, translate } from "@/lib/i18n/dictionary";
+import { getLocale } from "@/lib/i18n/server";
 
 export const instant = false;
 
-export const metadata: Metadata = {
-  title: "অ্যাডমিন লগইন",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+
+  return {
+    title: translate(locale, "adminLogin.title"),
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function AdminLoginPage() {
   await connection();
 
-  const [user, year] = await Promise.all([
+  const [user, year, locale, settings] = await Promise.all([
     getAdminUser(),
     getCurrentYear(),
+    getLocale(),
+    getStoreSettings(),
   ]);
 
   if (user) redirect("/admin/products");
+
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
 
   return (
     <main className="grid min-h-screen bg-cream-50 lg:grid-cols-[1.05fr_0.95fr]">
@@ -45,10 +55,10 @@ export default async function AdminLoginPage() {
             <Emblem id="admin-login" className="h-14 w-14" />
             <span>
               <span className="block font-display text-xl font-bold text-gold-300">
-                অজয় কুমার সানা জুয়েলার্স
+                {settings.storeName}
               </span>
               <span className="mt-0.5 block text-[10px] tracking-wide text-cream-200/65">
-                বিশ্বাসের গয়না, প্রজন্মের সঙ্গী
+                {t("hero.tagline")}
               </span>
             </span>
           </Link>
@@ -57,14 +67,13 @@ export default async function AdminLoginPage() {
         <div className="relative max-w-md">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-500/30 bg-gold-500/10 px-3 py-1.5 text-[11px] font-semibold text-gold-300">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            স্টোর ম্যানেজমেন্ট
+            {t("adminLogin.storeManagement")}
           </span>
           <h1 className="mt-4 font-display text-3xl font-bold leading-tight text-gold-300 xl:text-4xl">
-            আপনার গয়নার সংগ্রহ, আপনার নিয়ন্ত্রণে
+            {t("adminLogin.heroTitle")}
           </h1>
           <p className="mt-3 text-sm leading-7 text-cream-200/75">
-            পণ্য যোগ করুন, ছবি আপলোড করুন, স্টক আপডেট করুন এবং দোকানের তথ্য
-            পরিচালনা করুন—সব এক জায়গা থেকে।
+            {t("adminLogin.heroDescription")}
           </p>
 
           <ul className="mt-6 space-y-3 text-sm text-cream-100/80">
@@ -73,24 +82,24 @@ export default async function AdminLoginPage() {
                 className="h-4 w-4 text-gold-400"
                 aria-hidden="true"
               />
-              সহজ প্রোডাক্ট ম্যানেজমেন্ট
+              {t("adminLogin.featureProducts")}
             </li>
             <li className="flex items-center gap-2.5">
               <Gem className="h-4 w-4 text-gold-400" aria-hidden="true" />
-              স্বয়ংক্রিয় ছবি অপ্টিমাইজেশন
+              {t("adminLogin.featureImages")}
             </li>
             <li className="flex items-center gap-2.5">
               <LockKeyhole
                 className="h-4 w-4 text-gold-400"
                 aria-hidden="true"
               />
-              সুরক্ষিত Supabase অথেন্টিকেশন
+              {t("adminLogin.featureAuth")}
             </li>
           </ul>
         </div>
 
         <p className="relative text-[11px] text-cream-200/45">
-          © {toBengaliDigits(year)} অজয় কুমার সানা জুয়েলার্স
+          © {formatNumber(year, locale)} {settings.storeName}
         </p>
       </section>
 
@@ -108,7 +117,7 @@ export default async function AdminLoginPage() {
               className="inline-flex items-center gap-1 text-xs font-semibold text-maroon-800"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              সাইটে ফিরুন
+              {t("adminLogin.backToSite")}
             </Link>
           </div>
 
@@ -117,11 +126,10 @@ export default async function AdminLoginPage() {
               <LockKeyhole className="h-5 w-5" aria-hidden="true" />
             </span>
             <h2 className="mt-4 font-display text-2xl font-bold text-maroon-900">
-              অ্যাডমিন লগইন
+              {t("adminLogin.title")}
             </h2>
             <p className="mt-1 text-xs leading-5 text-ink-soft">
-              স্টোর পরিচালনা করতে আপনার Supabase অ্যাডমিন অ্যাকাউন্ট দিয়ে
-              লগইন করুন।
+              {t("adminLogin.description")}
             </p>
 
             <div className="mt-6">
@@ -130,14 +138,14 @@ export default async function AdminLoginPage() {
           </div>
 
           <p className="mt-4 text-center text-[11px] text-ink-soft">
-            পাসওয়ার্ড ভুলে গেছেন? Supabase ড্যাশবোর্ড থেকে রিসেট করুন।
+            {t("adminLogin.forgot")}
           </p>
           <div className="mt-3 text-center lg:hidden">
             <Link
               href="/"
               className="text-xs font-semibold text-maroon-800 underline decoration-gold-500/50 underline-offset-4"
             >
-              ওয়েবসাইটে ফিরে যান
+              {t("adminLogin.website")}
             </Link>
           </div>
         </div>

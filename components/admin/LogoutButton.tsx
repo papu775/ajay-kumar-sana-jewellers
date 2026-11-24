@@ -4,10 +4,12 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, LogOut } from "lucide-react";
 
+import { useT } from "@/lib/i18n/client";
 import { createClient } from "@/lib/supabase/client";
 
 export function LogoutButton() {
   const router = useRouter();
+  const t = useT();
   const [loading, setLoading] = useState(false);
 
   async function onLogout() {
@@ -30,7 +32,7 @@ export function LogoutButton() {
       ) : (
         <LogOut className="h-4 w-4" aria-hidden="true" />
       )}
-      লগআউট
+      {t("admin.logout")}
     </button>
   );
 }

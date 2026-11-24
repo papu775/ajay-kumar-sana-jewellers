@@ -7,15 +7,18 @@ import {
   getActiveCategories,
   getStoreSettings,
 } from "@/lib/data/public";
+import { translate } from "@/lib/i18n/dictionary";
+import { getLocale } from "@/lib/i18n/server";
 
 export default async function SiteLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [settings, categories] = await Promise.all([
+  const [settings, categories, locale] = await Promise.all([
     getStoreSettings(),
     getActiveCategories(),
+    getLocale(),
   ]);
 
   const jsonLd = {
@@ -44,7 +47,7 @@ export default async function SiteLayout({
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-maroon-900 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-gold-300"
       >
-        মূল কনটেন্টে যান
+        {translate(locale, "common.skipToContent")}
       </a>
 
       <script
@@ -54,12 +57,12 @@ export default async function SiteLayout({
         }}
       />
 
-      <TopBar settings={settings} />
-      <Navbar settings={settings} categories={categories} />
+      <TopBar settings={settings} locale={locale} />
+      <Navbar settings={settings} categories={categories} locale={locale} />
       <main id="main-content" className="flex-1">
         {children}
       </main>
-      <Footer settings={settings} categories={categories} />
+      <Footer settings={settings} categories={categories} locale={locale} />
       <ShortlistDrawer settings={settings} />
       <ShortlistHydrator />
     </div>

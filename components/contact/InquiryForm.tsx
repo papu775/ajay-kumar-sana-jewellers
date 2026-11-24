@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { CheckCircle2, Loader2, MessageCircle } from "lucide-react";
 
-import { inquirySchema } from "@/lib/validations";
+import { useLocale, useT } from "@/lib/i18n/client";
+import { createInquirySchema } from "@/lib/validations";
 import type { StoreSettings } from "@/lib/types";
 import { buildGeneralInquiry, buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -14,6 +15,8 @@ export function ContactInquiryForm({
 }: {
   settings: StoreSettings;
 }) {
+  const t = useT();
+  const locale = useLocale().locale;
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
@@ -25,7 +28,7 @@ export function ContactInquiryForm({
     event.preventDefault();
     setSent(false);
 
-    const result = inquirySchema.safeParse({ name, phone, message });
+    const result = createInquirySchema(t).safeParse({ name, phone, message });
 
     if (!result.success) {
       const fieldErrors = result.error.flatten().fieldErrors;
@@ -45,6 +48,7 @@ export function ContactInquiryForm({
       phone: result.data.phone,
       message: result.data.message,
       settings,
+      locale,
     });
 
     window.open(
@@ -64,17 +68,16 @@ export function ContactInquiryForm({
       noValidate
     >
       <h2 className="font-display text-xl font-bold text-maroon-900">
-        সরাসরি WhatsApp-এ জিজ্ঞাসা করুন
+        {t("inquiry.title")}
       </h2>
       <p className="mt-1 text-xs leading-5 text-ink-soft">
-        ফর্মটি পূরণ করে পাঠালে আপনার বার্তা WhatsApp-এ খুলবে। কোনো অনলাইন
-        পেমেন্ট বা অ্যাকাউন্ট খোলার প্রয়োজন নেই।
+        {t("inquiry.description")}
       </p>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <div>
           <label htmlFor="inquiry-name" className="label-lux">
-            আপনার নাম <span className="text-red-600">*</span>
+            {t("inquiry.name")} <span className="text-red-600">*</span>
           </label>
           <input
             id="inquiry-name"
@@ -82,7 +85,7 @@ export function ContactInquiryForm({
             value={name}
             onChange={(event) => setName(event.target.value)}
             className="input-lux"
-            placeholder="যেমন: সুমিতা দাস"
+            placeholder={t("inquiry.namePlaceholder")}
             autoComplete="name"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "inquiry-name-error" : undefined}
@@ -96,7 +99,7 @@ export function ContactInquiryForm({
 
         <div>
           <label htmlFor="inquiry-phone" className="label-lux">
-            ফোন নম্বর <span className="text-red-600">*</span>
+            {t("inquiry.phone")} <span className="text-red-600">*</span>
           </label>
           <input
             id="inquiry-phone"
@@ -104,7 +107,7 @@ export function ContactInquiryForm({
             value={phone}
             onChange={(event) => setPhone(event.target.value)}
             className="input-lux"
-            placeholder="যেমন: 9876543210"
+            placeholder={t("inquiry.phonePlaceholder")}
             inputMode="tel"
             autoComplete="tel"
             aria-invalid={Boolean(errors.phone)}
@@ -120,7 +123,7 @@ export function ContactInquiryForm({
 
       <div className="mt-3">
         <label htmlFor="inquiry-message" className="label-lux">
-          আপনার প্রশ্ন বা বার্তা <span className="text-red-600">*</span>
+          {t("inquiry.message")} <span className="text-red-600">*</span>
         </label>
         <textarea
           id="inquiry-message"
@@ -128,7 +131,7 @@ export function ContactInquiryForm({
           value={message}
           onChange={(event) => setMessage(event.target.value)}
           className="textarea-lux"
-          placeholder="যেমন: বিয়ের সোনার নেকলেস সম্পর্কে জানতে চাই।"
+          placeholder={t("inquiry.messagePlaceholder")}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={
             errors.message ? "inquiry-message-error" : undefined
@@ -151,7 +154,7 @@ export function ContactInquiryForm({
         ) : (
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
         )}
-        WhatsApp-এ বার্তা পাঠান
+        {t("inquiry.send")}
       </button>
 
       {sent ? (
@@ -163,8 +166,7 @@ export function ContactInquiryForm({
             className="mt-0.5 h-4 w-4 shrink-0"
             aria-hidden="true"
           />
-          WhatsApp খোলা হয়েছে। বার্তাটি পাঠাতে সেখানে “Send” চাপুন। যদি না
-          খোলে, সরাসরি নিচের WhatsApp বাটনে ক্লিক করুন।
+          {t("inquiry.sent")}
         </p>
       ) : null}
     </form>

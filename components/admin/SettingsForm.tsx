@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { updateSettingsAction } from "@/app/admin/(dashboard)/settings/actions";
+import { useT } from "@/lib/i18n/client";
 import { uploadImage } from "@/lib/upload";
 import type { ActionResult, StoreSettings } from "@/lib/types";
 
@@ -26,6 +27,7 @@ function errorFor(
 }
 
 export function SettingsForm({ settings }: { settings: StoreSettings }) {
+  const t = useT();
   const [state, formAction, isPending] = useActionState(
     updateSettingsAction,
     initialState,
@@ -48,13 +50,13 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
     setUploading(true);
 
     try {
-      const uploaded = await uploadImage(file, "settings");
+      const uploaded = await uploadImage(file, "settings", t);
       setHeroUrl(uploaded.url);
     } catch (error) {
       setUploadError(
         error instanceof Error
           ? error.message
-          : "ছবি আপলোড করা যায়নি। আবার চেষ্টা করুন।",
+          : t("upload.failed"),
       );
     } finally {
       setUploading(false);
@@ -89,13 +91,14 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
         <div className="space-y-4">
           <section className="admin-card p-4 sm:p-5">
             <h2 className="font-display text-base font-bold text-maroon-900">
-              দোকানের তথ্য
+              {t("adminSettings.storeInfo")}
             </h2>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label htmlFor="store-name" className="label-lux">
-                  দোকানের নাম <span className="text-red-600">*</span>
+                  {t("adminSettings.storeName")}{" "}
+                  <span className="text-red-600">*</span>
                 </label>
                 <input
                   id="store-name"
@@ -112,7 +115,8 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
 
               <div>
                 <label htmlFor="whatsapp-number" className="label-lux">
-                  WhatsApp নম্বর <span className="text-red-600">*</span>
+                  {t("adminSettings.whatsapp")}{" "}
+                  <span className="text-red-600">*</span>
                 </label>
                 <input
                   id="whatsapp-number"
@@ -130,21 +134,22 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
                   </p>
                 ) : (
                   <p className="hint-lux">
-                    দেশের কোড সহ (যেমন ৯১...) অথবা ১০ সংখ্যার নম্বর দিন।
+                    {t("adminSettings.whatsappHint")}
                   </p>
                 )}
               </div>
 
               <div>
                 <label htmlFor="opening-hours" className="label-lux">
-                  খোলার সময় <span className="text-red-600">*</span>
+                  {t("adminSettings.openingHours")}{" "}
+                  <span className="text-red-600">*</span>
                 </label>
                 <input
                   id="opening-hours"
                   name="opening_hours"
                   defaultValue={settings.openingHours}
                   className="input-lux"
-                  placeholder="প্রতিদিন সকাল ১০টা – রাত ৮টা"
+                  placeholder={t("adminSettings.openingHoursPlaceholder")}
                   disabled={busy}
                   aria-invalid={Boolean(errorFor(state, "opening_hours"))}
                 />
@@ -157,14 +162,15 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
 
               <div className="sm:col-span-2">
                 <label htmlFor="address" className="label-lux">
-                  ঠিকানা <span className="text-red-600">*</span>
+                  {t("adminSettings.address")}{" "}
+                  <span className="text-red-600">*</span>
                 </label>
                 <textarea
                   id="address"
                   name="address"
                   defaultValue={settings.address}
                   className="textarea-lux min-h-20"
-                  placeholder="রাজবলহাট, হুগলি, পশ্চিমবঙ্গ"
+                  placeholder={t("adminSettings.addressPlaceholder")}
                   disabled={busy}
                   aria-invalid={Boolean(errorFor(state, "address"))}
                 />
@@ -175,14 +181,14 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
 
               <div className="sm:col-span-2">
                 <label htmlFor="offer-text" className="label-lux">
-                  অফারের লেখা
+                  {t("adminSettings.offerText")}
                 </label>
                 <textarea
                   id="offer-text"
                   name="offer_text"
                   defaultValue={settings.offerText ?? ""}
                   className="textarea-lux min-h-20"
-                  placeholder="নতুন সংগ্রহে বিশেষ ছাড় ও পুরাতন সোনা বদলের সুবিধা"
+                  placeholder={t("adminSettings.offerPlaceholder")}
                   disabled={busy}
                   aria-invalid={Boolean(errorFor(state, "offer_text"))}
                 />
@@ -192,8 +198,7 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
                   </p>
                 ) : (
                   <p className="hint-lux">
-                    হোমপেজের বিশেষ অফার ব্যানারে দেখানো হবে। খালি রাখলে ডিফল্ট
-                    লেখা দেখাবে।
+                    {t("adminSettings.offerHint")}
                   </p>
                 )}
               </div>
@@ -202,16 +207,15 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
 
           <section className="admin-card p-4 sm:p-5">
             <h2 className="font-display text-base font-bold text-maroon-900">
-              হোমপেজের হিরো ব্যানার
+              {t("adminSettings.heroTitle")}
             </h2>
             <p className="mt-1 text-[11px] leading-5 text-ink-soft">
-              চাইলে নতুন ব্যানার আপলোড করুন অথবা সরাসরি ছবির URL দিন। খালি রাখলে
-              ডিফল্ট ব্যানার ব্যবহার হবে।
+              {t("adminSettings.heroDescription")}
             </p>
 
             <div className="mt-3">
               <label htmlFor="hero-banner-url" className="label-lux">
-                ব্যানার URL
+                {t("adminSettings.bannerUrl")}
               </label>
               <input
                 id="hero-banner-url"
@@ -254,7 +258,9 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
                 ) : (
                   <Upload className="h-4 w-4" aria-hidden="true" />
                 )}
-                {uploading ? "আপলোড হচ্ছে..." : "ব্যানার আপলোড করুন"}
+                {uploading
+                  ? t("adminSettings.uploading")
+                  : t("adminSettings.uploadBanner")}
               </button>
 
               {heroUrl ? (
@@ -265,7 +271,7 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
                   className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold text-red-700 transition hover:bg-red-50"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
-                  ব্যানার সরান
+                  {t("adminSettings.removeBanner")}
                 </button>
               ) : null}
             </div>
@@ -284,7 +290,7 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
               {heroUrl ? (
                 <Image
                   src={heroUrl}
-                  alt="হিরো ব্যানারের প্রিভিউ"
+                  alt={t("adminSettings.previewAlt")}
                   fill
                   sizes="340px"
                   className="object-cover"
@@ -293,16 +299,17 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
               ) : (
                 <div className="flex h-full flex-col items-center justify-center gap-2 text-cream-200/60">
                   <ImageIcon className="h-8 w-8" aria-hidden="true" />
-                  <span className="text-[11px]">ডিফল্ট ব্যানার ব্যবহার হবে</span>
+                  <span className="text-[11px]">
+                    {t("adminSettings.defaultBanner")}
+                  </span>
                 </div>
               )}
               <span className="absolute left-3 top-3 rounded-full border border-gold-500/30 bg-maroon-950/70 px-2.5 py-1 text-[10px] font-semibold text-gold-300">
-                প্রিভিউ
+                {t("adminSettings.preview")}
               </span>
             </div>
             <div className="p-3 text-[11px] leading-5 text-ink-soft">
-              ওয়াইড ছবি (১৬:৯) ব্যবহার করুন। টেক্সট বাঁ দিকে থাকলে সবচেয়ে ভালো
-              দেখায়।
+              {t("adminSettings.bannerHint")}
             </div>
           </section>
 
@@ -312,11 +319,11 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
             ) : (
               <Save className="h-4 w-4" aria-hidden="true" />
             )}
-            সেটিংস সংরক্ষণ করুন
+            {t("adminSettings.save")}
           </button>
 
           <p className="text-center text-[11px] leading-5 text-ink-soft">
-            সংরক্ষণ করলে ওয়েবসাইটের সব পাতা সর্বশেষ তথ্য দিয়ে আপডেট হবে।
+            {t("adminSettings.saveHint")}
           </p>
         </aside>
       </div>

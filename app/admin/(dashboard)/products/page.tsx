@@ -20,14 +20,25 @@ import {
   getAdminProducts,
   getAdminStats,
 } from "@/lib/data/admin";
-import { formatBengaliDate, toBengaliDigits } from "@/lib/utils";
+import {
+  categoryLabel,
+  formatDate,
+  formatNumber,
+  translate,
+  type Locale,
+} from "@/lib/i18n/dictionary";
+import { getLocale } from "@/lib/i18n/server";
 
 export const instant = false;
 
-export const metadata: Metadata = {
-  title: "পণ্য ব্যবস্থাপনা",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+
+  return {
+    title: translate(locale, "adminProducts.title"),
+    robots: { index: false, follow: false },
+  };
+}
 
 type AdminProductsSearchParams = Promise<{
   q?: string | string[];
@@ -62,37 +73,46 @@ async function AdminProductsContent({
   const query = readParam(params.q).trim();
   const saved = readParam(params.saved) === "1";
 
-  const [products, categories, stats] = await Promise.all([
+  const [products, categories, stats, locale] = await Promise.all([
     getAdminProducts(query),
     getAdminCategories(),
     getAdminStats(),
+    getLocale(),
   ]);
+
+  const t = (
+    key: Parameters<typeof translate>[1],
+    values?: Record<string, string | number>,
+  ) => translate(locale, key, values);
 
   return (
     <div className="space-y-5">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700">
-            অ্যাডমিন
+            {t("admin.eyebrow")}
           </p>
           <h1 className="mt-1 font-display text-2xl font-bold text-maroon-900 sm:text-3xl">
-            পণ্য ব্যবস্থাপনা
+            {t("adminProducts.title")}
           </h1>
           <p className="mt-1 text-xs text-ink-soft">
-            {toBengaliDigits(stats.products)}টি পণ্য • {toBengaliDigits(stats.categories)}টি
-            ক্যাটাগরি • {toBengaliDigits(stats.unavailable)}টি স্টক আউট
+            {t("adminProducts.subtitle", {
+              products: formatNumber(stats.products, locale),
+              categories: formatNumber(stats.categories, locale),
+              unavailable: formatNumber(stats.unavailable, locale),
+            })}
           </p>
         </div>
         <Link href="/admin/products/new" className="btn-maroon shrink-0">
           <Plus className="h-4 w-4" aria-hidden="true" />
-          নতুন পণ্য যোগ করুন
+          {t("adminProducts.add")}
         </Link>
       </div>
 
       {saved ? (
         <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-xs font-medium text-emerald-800">
           <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-          পণ্যটি সফলভাবে সংরক্ষণ করা হয়েছে।
+          {t("adminProducts.saved")}
         </div>
       ) : null}
 
@@ -109,18 +129,18 @@ async function AdminProductsContent({
             type="search"
             name="q"
             defaultValue={query}
-            placeholder="নাম বা কোড দিয়ে খুঁজুন..."
+            placeholder={t("adminProducts.searchPlaceholder")}
             className="input-lux pl-10"
-            aria-label="পণ্য খুঁজুন"
+            aria-label={t("adminProducts.searchAria")}
           />
         </div>
         <div className="flex gap-2">
           <button type="submit" className="btn-ghost">
-            খুঁজুন
+            {t("adminProducts.search")}
           </button>
           {query ? (
             <Link href="/admin/products" className="btn-ghost">
-              মুছুন
+              {t("adminProducts.clear")}
             </Link>
           ) : null}
         </div>
@@ -130,14 +150,15 @@ async function AdminProductsContent({
         <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-xs leading-5 text-amber-900">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>
-            এখনো কোনো ক্যাটাগরি নেই। নতুন পণ্য যোগ করার আগে{" "}
+            {t("adminProducts.noCategories")}{" "}
             <Link
               href="/admin/categories"
               className="font-semibold underline decoration-amber-500/50 underline-offset-4"
             >
-              ক্যাটাগরি যোগ করুন
+              {t("adminProducts.addCategory")}
             </Link>
-            ।
+            {locale === "bn" ? "।" : ". "}
+            {t("adminProducts.noCategoriesSuffix")}
           </span>
         </div>
       ) : null}
@@ -148,21 +169,23 @@ async function AdminProductsContent({
             <Package className="h-7 w-7 text-gold-600" aria-hidden="true" />
           </span>
           <h2 className="font-display text-xl font-bold text-maroon-900">
-            {query ? "কোনো পণ্য পাওয়া যায়নি" : "এখনো কোনো পণ্য যোগ করা হয়নি"}
+            {query
+              ? t("adminProducts.emptySearchTitle")
+              : t("adminProducts.emptyTitle")}
           </h2>
           <p className="mt-2 max-w-md text-sm leading-6 text-ink-soft">
             {query
-              ? "আপনার খোঁজা নাম বা কোডে কোনো পণ্য নেই। অন্য কিছু দিয়ে খুঁজুন।"
-              : "প্রথম পণ্য যোগ করে আপনার অনলাইন সংগ্রহ শুরু করুন।"}
+              ? t("adminProducts.emptySearchDescription")
+              : t("adminProducts.emptyDescription")}
           </p>
           {query ? (
             <Link href="/admin/products" className="btn-ghost mt-5">
-              সব পণ্য দেখুন
+              {t("adminProducts.showAll")}
             </Link>
           ) : (
             <Link href="/admin/products/new" className="btn-maroon mt-5">
               <Plus className="h-4 w-4" aria-hidden="true" />
-              নতুন পণ্য যোগ করুন
+              {t("adminProducts.add")}
             </Link>
           )}
         </div>
@@ -173,13 +196,13 @@ async function AdminProductsContent({
               <table className="table-lux">
                 <thead>
                   <tr>
-                    <th scope="col">পণ্য</th>
-                    <th scope="col">ক্যাটাগরি</th>
-                    <th scope="col">মূল্য</th>
-                    <th scope="col">স্টক</th>
-                    <th scope="col">যোগ করা হয়েছে</th>
+                    <th scope="col">{t("adminProducts.tableProduct")}</th>
+                    <th scope="col">{t("adminProducts.tableCategory")}</th>
+                    <th scope="col">{t("adminProducts.tablePrice")}</th>
+                    <th scope="col">{t("adminProducts.tableStock")}</th>
+                    <th scope="col">{t("adminProducts.tableAdded")}</th>
                     <th scope="col" className="text-right">
-                      অ্যাকশন
+                      {t("adminProducts.tableActions")}
                     </th>
                   </tr>
                 </thead>
@@ -202,7 +225,7 @@ async function AdminProductsContent({
                               {product.is_featured ? (
                                 <Sparkles
                                   className="h-3.5 w-3.5 shrink-0 text-gold-600"
-                                  aria-label="বিশেষ"
+                                  aria-label={t("adminProducts.featuredAria")}
                                 />
                               ) : null}
                               {product.title}
@@ -214,7 +237,9 @@ async function AdminProductsContent({
                         </div>
                       </td>
                       <td className="text-xs text-ink-soft">
-                        {product.category?.name ?? "—"}
+                        {product.category
+                          ? categoryLabel(product.category, locale)
+                          : "—"}
                       </td>
                       <td className="text-xs font-medium text-maroon-800">
                         {product.price_note || "—"}
@@ -226,15 +251,17 @@ async function AdminProductsContent({
                         />
                       </td>
                       <td className="text-[11px] text-ink-soft">
-                        {formatBengaliDate(product.created_at)}
+                        {formatDate(product.created_at, locale)}
                       </td>
                       <td>
                         <div className="flex items-center justify-end gap-1">
                           <Link
                             href={`/admin/products/${product.id}/edit`}
                             className="inline-flex h-8 w-8 items-center justify-center rounded-full text-ink-soft transition hover:bg-cream-100 hover:text-maroon-800"
-                            aria-label={`${product.title} সম্পাদনা করুন`}
-                            title="সম্পাদনা"
+                            aria-label={t("adminProducts.editAria", {
+                              name: product.title,
+                            })}
+                            title={t("adminProducts.editTitle")}
                           >
                             <Pencil className="h-4 w-4" aria-hidden="true" />
                           </Link>
@@ -272,12 +299,12 @@ async function AdminProductsContent({
                   </p>
                   <p className="mt-0.5 text-[11px] text-ink-soft">
                     {product.code}
-                    {product.category?.name
-                      ? ` • ${product.category.name}`
+                    {product.category
+                      ? ` • ${categoryLabel(product.category, locale)}`
                       : ""}
                   </p>
                   <p className="mt-1 text-xs font-medium text-maroon-800">
-                    {product.price_note || "মূল্য উল্লেখ নেই"}
+                    {product.price_note || t("adminProducts.priceMissing")}
                   </p>
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                     <AvailabilityToggle
@@ -288,7 +315,9 @@ async function AdminProductsContent({
                       <Link
                         href={`/admin/products/${product.id}/edit`}
                         className="inline-flex h-8 w-8 items-center justify-center rounded-full text-ink-soft transition hover:bg-cream-100 hover:text-maroon-800"
-                        aria-label={`${product.title} সম্পাদনা করুন`}
+                        aria-label={t("adminProducts.editAria", {
+                          name: product.title,
+                        })}
                       >
                         <Pencil className="h-4 w-4" aria-hidden="true" />
                       </Link>

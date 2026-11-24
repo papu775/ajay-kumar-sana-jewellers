@@ -5,6 +5,7 @@
 import { useRef, useState } from "react";
 import { ImageIcon, Upload, X } from "lucide-react";
 
+import { useT } from "@/lib/i18n/client";
 import { formatBytes, validateImageFile } from "@/lib/image";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +20,7 @@ export function ImageUploader({
   onFileChange: (file: File | null) => void;
   disabled?: boolean;
 }) {
+  const t = useT();
   const inputRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -26,7 +28,7 @@ export function ImageUploader({
   function acceptFile(nextFile: File | undefined) {
     if (!nextFile) return;
 
-    const validationError = validateImageFile(nextFile);
+    const validationError = validateImageFile(nextFile, t);
 
     if (validationError) {
       setError(validationError);
@@ -63,12 +65,12 @@ export function ImageUploader({
           <div className="relative aspect-[4/5] w-full bg-maroon-950">
             <img
               src={previewUrl}
-              alt="পণ্যের ছবির প্রিভিউ"
+              alt={t("imageUploader.previewAlt")}
               className="h-full w-full object-cover"
             />
             <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-maroon-950/75 px-2.5 py-2 backdrop-blur">
               <span className="truncate text-[10px] text-cream-100/80">
-                {file ? file.name : "বর্তমান ছবি"}
+                {file ? file.name : t("imageUploader.currentImage")}
                 {file ? ` • ${formatBytes(file.size)}` : ""}
               </span>
               <button
@@ -79,7 +81,7 @@ export function ImageUploader({
                 }}
                 disabled={disabled}
                 className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cream-50/10 text-cream-100 transition hover:bg-red-500/20 hover:text-red-200"
-                aria-label="ছবি সরান"
+                aria-label={t("imageUploader.removeAria")}
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -96,12 +98,12 @@ export function ImageUploader({
               <ImageIcon className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="text-xs font-semibold text-maroon-900">
-              ছবি আপলোড করুন
+              {t("imageUploader.uploadTitle")}
             </span>
             <span className="text-[10px] leading-4 text-ink-soft">
-              ক্লিক করুন অথবা ছবি টেনে এখানে ছাড়ুন
+              {t("imageUploader.uploadHint")}
               <br />
-              JPG, PNG, WebP • সর্বোচ্চ ৮ MB
+              {t("imageUploader.maxSize")}
             </span>
           </button>
         )}
@@ -127,10 +129,12 @@ export function ImageUploader({
           className="inline-flex items-center gap-1.5 rounded-full border border-maroon-900/15 bg-white px-3 py-1.5 text-[11px] font-semibold text-maroon-900 transition hover:border-gold-500/50 hover:bg-cream-100 disabled:opacity-50"
         >
           <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-          {previewUrl ? "ছবি বদলান" : "ছবি নির্বাচন"}
+          {previewUrl
+            ? t("imageUploader.changeImage")
+            : t("imageUploader.selectImage")}
         </button>
         <span className="text-[10px] text-ink-soft">
-          স্বয়ংক্রিয়ভাবে ৩০০ KB-এর মধ্যে কম্প্রেস হবে
+          {t("imageUploader.compressHint")}
         </span>
       </div>
 

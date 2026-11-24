@@ -2,6 +2,8 @@
 
 import { Heart } from "lucide-react";
 
+import { useLocale, useT } from "@/lib/i18n/client";
+import { formatNumber } from "@/lib/i18n/dictionary";
 import { cn } from "@/lib/utils";
 import { useShortlistStore } from "@/store/useShortlistStore";
 
@@ -14,12 +16,15 @@ type ShortlistButtonProps = {
 export function ShortlistButton({
   className,
   variant = "icon",
-  label = "পছন্দের তালিকা",
+  label,
 }: ShortlistButtonProps) {
+  const t = useT();
+  const locale = useLocale().locale;
   const items = useShortlistStore((state) => state.items);
   const hasHydrated = useShortlistStore((state) => state.hasHydrated);
   const openDrawer = useShortlistStore((state) => state.openDrawer);
   const count = hasHydrated ? items.length : 0;
+  const resolvedLabel = label ?? t("shortlist.favorite");
 
   return (
     <button
@@ -31,7 +36,10 @@ export function ShortlistButton({
           "rounded-full border border-maroon-900/10 bg-white/70 px-3 py-2 text-xs font-semibold hover:border-gold-500/40 hover:bg-cream-100",
         className,
       )}
-      aria-label={`${label} (${count}টি গয়না)`}
+      aria-label={t("shortlist.countAria", {
+        label: resolvedLabel,
+        count: formatNumber(count, locale),
+      })}
     >
       <span className="relative">
         <Heart
@@ -43,11 +51,11 @@ export function ShortlistButton({
         />
         {count > 0 ? (
           <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-maroon-800 px-1 text-[10px] font-bold text-gold-300 ring-2 ring-cream-50">
-            {count > 9 ? "৯+" : count}
+            {count > 9 ? formatNumber("9+", locale) : formatNumber(count, locale)}
           </span>
         ) : null}
       </span>
-      {variant === "labelled" ? <span>{label}</span> : null}
+      {variant === "labelled" ? <span>{resolvedLabel}</span> : null}
     </button>
   );
 }

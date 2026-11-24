@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { AboutSection } from "@/components/home/AboutSection";
 import { CategoryGrid } from "@/components/home/CategoryGrid";
 import { CollectionBanners } from "@/components/home/CollectionBanners";
+import { DailyWearSection } from "@/components/home/DailyWearSection";
 import { HeroSection } from "@/components/home/HeroSection";
 import { OfferRibbon } from "@/components/home/OfferRibbon";
 import { ProductShowcase } from "@/components/home/ProductShowcase";
@@ -10,14 +11,18 @@ import { ServiceHighlights } from "@/components/home/ServiceHighlights";
 import { StatsStrip } from "@/components/home/StatsStrip";
 import { TrustStrip } from "@/components/home/TrustStrip";
 import { getHomepageData } from "@/lib/data/public";
+import { translate } from "@/lib/i18n/dictionary";
+import { getLocale } from "@/lib/i18n/server";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
 export default async function HomePage() {
-  const { settings, showcase, featured, newArrivals } =
-    await getHomepageData();
+  const [locale, { settings, showcase, featured, newArrivals, dailyWear }] =
+    await Promise.all([getLocale(), getHomepageData()]);
+
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
 
   const bridalImage = showcase.find(
     (category) => category.slug === "bridal",
@@ -28,32 +33,36 @@ export default async function HomePage() {
 
   return (
     <>
-      <HeroSection settings={settings} />
-      <TrustStrip />
-      <CategoryGrid categories={showcase} />
+      <HeroSection settings={settings} locale={locale} />
+      <TrustStrip locale={locale} />
+      <CategoryGrid categories={showcase} locale={locale} />
+      <DailyWearSection products={dailyWear} locale={locale} />
       <CollectionBanners
         bridalImage={bridalImage}
         pujaImage={pujaImage}
+        locale={locale}
       />
-      <ServiceHighlights />
-      <OfferRibbon settings={settings} />
+      <ServiceHighlights locale={locale} />
+      <OfferRibbon settings={settings} locale={locale} />
       <ProductShowcase
-        title="বিশেষভাবে নির্বাচিত গয়না"
-        subtitle="আমাদের সংগ্রহ থেকে বাছাই করা কিছু বিশেষ ডিজাইন, যা আপনার পছন্দের তালিকায় যোগ করতে পারেন।"
+        title={t("homeShowcase.featured.title")}
+        subtitle={t("homeShowcase.featured.subtitle")}
         products={featured}
         href="/products?featured=1"
-        hrefLabel="সব বিশেষ গয়না"
+        hrefLabel={t("homeShowcase.featured.cta")}
+        locale={locale}
       />
       <ProductShowcase
-        title="নতুন সংগ্রহ"
-        subtitle="সদ্য আসা নতুন ডিজাইনের গয়না দেখে নিন—প্রতিটি গয়না যত্নে তৈরি ও হলমার্কযুক্ত।"
+        title={t("homeShowcase.new.title")}
+        subtitle={t("homeShowcase.new.subtitle")}
         products={newArrivals}
         href="/products?sort=new"
-        hrefLabel="সব নতুন গয়না"
+        hrefLabel={t("homeShowcase.new.cta")}
         tone="plain"
+        locale={locale}
       />
-      <AboutSection settings={settings} />
-      <StatsStrip />
+      <AboutSection settings={settings} locale={locale} />
+      <StatsStrip locale={locale} />
     </>
   );
 }

@@ -5,12 +5,21 @@ import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/brand/SectionHeading";
 import { HOME_CATEGORY_SLUGS } from "@/lib/constants";
 import type { CategoryShowcase } from "@/lib/data/public";
+import {
+  categoryLabel,
+  translate,
+  type Locale,
+} from "@/lib/i18n/dictionary";
 
 export function CategoryGrid({
   categories,
+  locale,
 }: {
   categories: CategoryShowcase[];
+  locale: Locale;
 }) {
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+
   const ordered = HOME_CATEGORY_SLUGS.map((slug) =>
     categories.find((category) => category.slug === slug),
   ).filter((category): category is CategoryShowcase => Boolean(category));
@@ -29,50 +38,54 @@ export function CategoryGrid({
     <section className="bg-cream-motif py-12 sm:py-14">
       <div className="container-lux">
         <SectionHeading
-          title="আমাদের গয়নার সংগ্রহ"
-          subtitle="ঐতিহ্য ও আধুনিকতার মেলবন্ধনে প্রতিটি গয়না তৈরি হয় যত্নে ও ভালোবাসায়।"
+          title={t("categoryGrid.title")}
+          subtitle={t("categoryGrid.subtitle")}
         />
 
         {display.length === 0 ? (
           <p className="rounded-2xl border border-gold-500/25 bg-cream-50 p-8 text-center text-sm text-ink-soft">
-            নতুন সংগ্রহ শীঘ্রই আসছে। অনুগ্রহ করে কিছুক্ষণ পরে দেখুন।
+            {t("categoryGrid.empty")}
           </p>
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
-            {display.map((category) => (
-              <Link
-                key={category.id}
-                href={`/products?category=${category.slug}`}
-                className="group overflow-hidden rounded-2xl border border-gold-500/25 bg-maroon-950 shadow-[0_16px_38px_-26px_rgba(74,4,4,0.65)] transition duration-300 hover:-translate-y-1 hover:border-gold-400/60 hover:shadow-lux"
-              >
-                <div className="relative aspect-[5/4] overflow-hidden">
-                  <Image
-                    src={category.image_url}
-                    alt={category.name}
-                    fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
-                    className="object-cover transition duration-700 group-hover:scale-110"
-                  />
-                  <span className="absolute inset-0 bg-gradient-to-t from-maroon-950/55 via-transparent to-transparent" />
-                  <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-400/50 to-transparent" />
-                </div>
+            {display.map((category) => {
+              const label = categoryLabel(category, locale);
 
-                <div className="flex items-center justify-between gap-1.5 border-t border-gold-500/25 bg-gradient-to-r from-maroon-900 to-maroon-950 px-2.5 py-2.5">
-                  <span className="truncate font-display text-xs font-bold text-cream-50 sm:text-sm">
-                    {category.name}
-                  </span>
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold-500 text-maroon-950 transition group-hover:bg-gold-300">
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                </div>
-              </Link>
-            ))}
+              return (
+                <Link
+                  key={category.id}
+                  href={`/products?category=${category.slug}`}
+                  className="group overflow-hidden rounded-2xl border border-gold-500/25 bg-maroon-950 shadow-[0_16px_38px_-26px_rgba(74,4,4,0.65)] transition duration-300 hover:-translate-y-1 hover:border-gold-400/60 hover:shadow-lux"
+                >
+                  <div className="relative aspect-[5/4] overflow-hidden">
+                    <Image
+                      src={category.image_url}
+                      alt={label}
+                      fill
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
+                      className="object-cover transition duration-700 group-hover:scale-110"
+                    />
+                    <span className="absolute inset-0 bg-gradient-to-t from-maroon-950/55 via-transparent to-transparent" />
+                    <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-400/50 to-transparent" />
+                  </div>
+
+                  <div className="flex items-center justify-between gap-1.5 border-t border-gold-500/25 bg-gradient-to-r from-maroon-900 to-maroon-950 px-2.5 py-2.5">
+                    <span className="truncate font-display text-xs font-bold text-cream-50 sm:text-sm">
+                      {label}
+                    </span>
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold-500 text-maroon-950 transition group-hover:bg-gold-300">
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         )}
 
         <div className="mt-6 text-center">
           <Link href="/products" className="link-underline text-sm font-semibold">
-            সম্পূর্ণ সংগ্রহ দেখুন
+            {t("categoryGrid.viewAll")}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

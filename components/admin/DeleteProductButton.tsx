@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { AlertTriangle, Loader2, Trash2, X } from "lucide-react";
 
 import { deleteProductAction } from "@/app/admin/(dashboard)/products/actions";
+import { useT } from "@/lib/i18n/client";
 
 export function DeleteProductButton({
   productId,
@@ -14,6 +15,7 @@ export function DeleteProductButton({
   productTitle: string;
 }) {
   const router = useRouter();
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -24,7 +26,7 @@ export function DeleteProductButton({
     const result = await deleteProductAction(productId);
 
     if (!result.success) {
-      setError(result.message ?? "পণ্য মোছা যায়নি।");
+      setError(result.message ?? t("deleteProduct.failed"));
       setDeleting(false);
       return;
     }
@@ -40,8 +42,8 @@ export function DeleteProductButton({
         type="button"
         onClick={() => setOpen(true)}
         className="inline-flex h-8 w-8 items-center justify-center rounded-full text-ink-soft transition hover:bg-red-50 hover:text-red-700"
-        aria-label={`${productTitle} মুছে ফেলুন`}
-        title="মুছে ফেলুন"
+        aria-label={t("deleteProduct.aria", { name: productTitle })}
+        title={t("common.delete")}
       >
         <Trash2 className="h-4 w-4" aria-hidden="true" />
       </button>
@@ -54,7 +56,7 @@ export function DeleteProductButton({
             onClick={() => {
               if (!deleting) setOpen(false);
             }}
-            aria-label="ডায়ালগ বন্ধ করুন"
+            aria-label={t("deleteProduct.closeDialog")}
           />
 
           <div
@@ -69,7 +71,7 @@ export function DeleteProductButton({
                 if (!deleting) setOpen(false);
               }}
               className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full text-ink-soft transition hover:bg-cream-200"
-              aria-label="বন্ধ করুন"
+              aria-label={t("common.close")}
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -81,14 +83,10 @@ export function DeleteProductButton({
               id="delete-product-title"
               className="mt-3 font-display text-lg font-bold text-maroon-900"
             >
-              পণ্যটি মুছে ফেলবেন?
+              {t("deleteProduct.title")}
             </h2>
             <p className="mt-2 text-sm leading-6 text-ink-soft">
-              <span className="font-semibold text-maroon-900">
-                “{productTitle}”
-              </span>{" "}
-              স্থায়ীভাবে মুছে যাবে। এর সাথে যুক্ত ছবিটিও Supabase Storage
-              থেকে মুছে ফেলা হবে। এই কাজটি ফিরিয়ে আনা যাবে না।
+              {t("deleteProduct.description", { name: productTitle })}
             </p>
 
             {error ? (
@@ -104,7 +102,7 @@ export function DeleteProductButton({
                 className="btn-ghost flex-1"
                 disabled={deleting}
               >
-                বাতিল
+                {t("common.cancel")}
               </button>
               <button
                 type="button"
@@ -117,7 +115,7 @@ export function DeleteProductButton({
                 ) : (
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                 )}
-                হ্যাঁ, মুছে ফেলুন
+                {t("deleteProduct.confirm")}
               </button>
             </div>
           </div>

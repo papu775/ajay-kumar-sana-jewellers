@@ -1,9 +1,22 @@
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 
+import {
+  localizeStoreText,
+  translate,
+  type Locale,
+} from "@/lib/i18n/dictionary";
 import type { StoreSettings } from "@/lib/types";
 
-export function OfferRibbon({ settings }: { settings: StoreSettings }) {
+export function OfferRibbon({
+  settings,
+  locale,
+}: {
+  settings: StoreSettings;
+  locale: Locale;
+}) {
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+
   return (
     <section id="offer" className="scroll-mt-32 bg-cream-50 py-8 sm:py-10">
       <div className="container-lux">
@@ -17,14 +30,15 @@ export function OfferRibbon({ settings }: { settings: StoreSettings }) {
               </span>
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-gold-400">
-                  বিশেষ অফার
+                  {t("offer.badge")}
                 </p>
                 <p className="mt-1 max-w-2xl font-display text-lg font-bold leading-snug text-gold-300 sm:text-xl">
-                  {settings.offerText ||
-                    "নতুন সংগ্রহে বিশেষ ছাড় ও পুরাতন সোনা বদলের সুবিধা"}
+                  {settings.offerText
+                    ? localizeStoreText(settings.offerText, locale)
+                    : t("offer.fallback")}
                 </p>
                 <p className="mt-1 text-xs text-cream-200/70">
-                  বিস্তারিত জানতে আজই আমাদের সাথে যোগাযোগ করুন।
+                  {t("offer.subtitle")}
                 </p>
               </div>
             </div>
@@ -33,7 +47,7 @@ export function OfferRibbon({ settings }: { settings: StoreSettings }) {
               href="/products?sort=new"
               className="btn-gold w-full shrink-0 sm:w-auto"
             >
-              নতুন সংগ্রহ দেখুন
+              {t("offer.cta")}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

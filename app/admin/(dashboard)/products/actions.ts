@@ -5,15 +5,11 @@ import { redirect } from "next/navigation";
 
 import { getAdminUser } from "@/lib/auth";
 import { getStoragePathFromPublicUrl } from "@/lib/image";
+import { getTranslator } from "@/lib/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import type { ActionResult } from "@/lib/types";
 import { isValidUuid } from "@/lib/utils";
-import { productSchema } from "@/lib/validations";
-
-const UNAUTHORIZED: ActionResult = {
-  success: false,
-  message: "আপনার সেশন শেষ হয়েছে। অনুগ্রহ করে আবার লগইন করুন।",
-};
+import { createProductSchema } from "@/lib/validations";
 
 async function cleanupStorageImage(url: string | null | undefined) {
   const path = getStoragePathFromPublicUrl(url, "product-images");
@@ -34,16 +30,19 @@ export async function saveProductAction(
   formData: FormData,
 ): Promise<ActionResult> {
   const user = await getAdminUser();
-  if (!user) return UNAUTHORIZED;
+  const { t } = await getTranslator();
+  if (!user) {
+    return { success: false, message: t("adminActions.sessionExpired") };
+  }
 
   const id = String(formData.get("id") ?? "").trim();
   const isEdit = Boolean(id);
 
   if (isEdit && !isValidUuid(id)) {
-    return { success: false, message: "পণ্যের আইডি সঠিক নয়।" };
+    return { success: false, message: t("adminActions.invalidProductId") };
   }
 
-  const parsed = productSchema.safeParse({
+  const parsed = createProductSchema(t).safeParse({
     title: String(formData.get("title") ?? ""),
     code: String(formData.get("code") ?? ""),
     category_id: String(formData.get("category_id") ?? ""),
@@ -58,7 +57,7 @@ export async function saveProductAction(
   if (!parsed.success) {
     return {
       success: false,
-      message: "কিছু তথ্য সঠিক নয়। নিচের ত্রুটিগুলো দেখুন।",
+      message: t("adminActions.formInvalid"),
       fieldErrors: parsed.error.flatten().fieldErrors,
     };
   }
@@ -75,11 +74,11 @@ export async function saveProductAction(
 
     if (fetchError) {
       console.error("saveProductAction fetch:", fetchError.message);
-      return { success: false, message: "পণ্যের তথ্য পাওয়া যায়নি।" };
+      return { success: false, message: t("adminActions.productFetchFailed") };
     }
 
     if (!existing) {
-      return { success: false, message: "পণ্যটি পাওয়া যায়নি।" };
+      return { success: false, message: t("adminActions.productNotFound") };
     }
 
     previousImageUrl = existing.image_url;
@@ -111,14 +110,14 @@ export async function saveProductAction(
     if (error.code === "23505") {
       return {
         success: false,
-        message: "এই প্রোডাক্ট কোডটি আগে থেকেই ব্যবহৃত হয়েছে। অন্য কোড দিন।",
-        fieldErrors: { code: ["এই কোডটি ইতিমধ্যে ব্যবহৃত হয়েছে"] },
+        message: t("adminActions.duplicateCode"),
+        fieldErrors: { code: [t("adminActions.duplicateCodeField")] },
       };
     }
 
     return {
       success: false,
-      message: "পণ্য সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।",
+      message: t("adminActions.productSaveFailed"),
     };
   }
 
@@ -141,10 +140,13 @@ export async function saveProductAction(
 
 export async function deleteProductAction(id: string): Promise<ActionResult> {
   const user = await getAdminUser();
-  if (!user) return UNAUTHORIZED;
+  const { t } = await getTranslator();
+  if (!user) {
+    return { success: false, message: t("adminActions.sessionExpired") };
+  }
 
   if (!isValidUuid(id)) {
-    return { success: false, message: "পণ্যের আইডি সঠিক নয়।" };
+    return { success: false, message: t("adminActions.invalidProductId") };
   }
 
   const supabase = await createClient();
@@ -156,14 +158,17 @@ export async function deleteProductAction(id: string): Promise<ActionResult> {
 
   if (fetchError) {
     console.error("deleteProductAction fetch:", fetchError.message);
-    return { success: false, message: "পণ্যের তথ্য পাওয়া যায়নি।" };
+    return { success: false, message: t("adminActions.productFetchFailed") };
   }
 
   const { error } = await supabase.from("products").delete().eq("id", id);
 
   if (error) {
     console.error("deleteProductAction:", error.message);
-    return { success: false, message: "পণ্য মোছা যায়নি। আবার চেষ্টা করুন।" };
+    return {
+      success: false,
+      message: t("adminActions.productDeleteFailed"),
+    };
   }
 
   if (product?.image_url) {
@@ -176,7 +181,7 @@ export async function deleteProductAction(id: string): Promise<ActionResult> {
   revalidatePath("/products");
   revalidatePath("/admin/products");
 
-  return { success: true, message: "পণ্যটি মুছে ফেলা হয়েছে।" };
+  return { success: true, message: t("adminActions.productDeleted") };
 }
 
 export async function toggleProductAvailabilityAction(
@@ -184,10 +189,13 @@ export async function toggleProductAvailabilityAction(
   nextValue: boolean,
 ): Promise<ActionResult> {
   const user = await getAdminUser();
-  if (!user) return UNAUTHORIZED;
+  const { t } = await getTranslator();
+  if (!user) {
+    return { success: false, message: t("adminActions.sessionExpired") };
+  }
 
   if (!isValidUuid(id)) {
-    return { success: false, message: "পণ্যের আইডি সঠিক নয়।" };
+    return { success: false, message: t("adminActions.invalidProductId") };
   }
 
   const supabase = await createClient();
@@ -200,7 +208,7 @@ export async function toggleProductAvailabilityAction(
     console.error("toggleProductAvailabilityAction:", error.message);
     return {
       success: false,
-      message: "স্টকের অবস্থা পরিবর্তন করা যায়নি।",
+      message: t("adminActions.stockFailed"),
     };
   }
 
@@ -211,6 +219,8 @@ export async function toggleProductAvailabilityAction(
 
   return {
     success: true,
-    message: nextValue ? "পণ্যটি স্টকে আছে।" : "পণ্যটি স্টক আউট করা হয়েছে।",
+    message: nextValue
+      ? t("adminActions.stockNowAvailable")
+      : t("adminActions.stockNowOut"),
   };
 }

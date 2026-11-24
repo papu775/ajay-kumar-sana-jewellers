@@ -15,22 +15,37 @@ import {
   getAdminCategories,
   getAdminCategoryCounts,
 } from "@/lib/data/admin";
-import { toBengaliDigits } from "@/lib/utils";
+import {
+  categoryLabel,
+  formatNumber,
+  translate,
+} from "@/lib/i18n/dictionary";
+import { getLocale } from "@/lib/i18n/server";
 
 export const instant = false;
 
-export const metadata: Metadata = {
-  title: "ক্যাটাগরি ব্যবস্থাপনা",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+
+  return {
+    title: translate(locale, "adminCategories.title"),
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function AdminCategoriesPage() {
   await connection();
 
-  const [categories, counts] = await Promise.all([
+  const [categories, counts, locale] = await Promise.all([
     getAdminCategories(),
     getAdminCategoryCounts(),
+    getLocale(),
   ]);
+
+  const t = (
+    key: Parameters<typeof translate>[1],
+    values?: Record<string, string | number>,
+  ) => translate(locale, key, values);
 
   const activeCount = categories.filter((category) => category.is_active).length;
 
@@ -38,14 +53,16 @@ export default async function AdminCategoriesPage() {
     <div className="space-y-5">
       <div>
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700">
-          অ্যাডমিন
+          {t("admin.eyebrow")}
         </p>
         <h1 className="mt-1 font-display text-2xl font-bold text-maroon-900 sm:text-3xl">
-          ক্যাটাগরি ব্যবস্থাপনা
+          {t("adminCategories.title")}
         </h1>
         <p className="mt-1 text-xs text-ink-soft">
-          {toBengaliDigits(categories.length)}টি ক্যাটাগরি •{" "}
-          {toBengaliDigits(activeCount)}টি ওয়েবসাইটে দৃশ্যমান
+          {t("adminCategories.subtitle", {
+            count: formatNumber(categories.length, locale),
+            active: formatNumber(activeCount, locale),
+          })}
         </p>
       </div>
 
@@ -54,14 +71,10 @@ export default async function AdminCategoriesPage() {
       <div className="flex items-start gap-2 rounded-xl border border-gold-500/25 bg-cream-100/70 px-3.5 py-3 text-[11px] leading-5 text-ink-soft">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
         <span>
-          <span className="font-semibold text-maroon-900">টিপস:</span> তীর চিহ্ন
-          দিয়ে ক্যাটাগরির ক্রম বদলান। লুকানো ক্যাটাগরি ওয়েবসাইটের নেভিগেশন ও
-          ফিল্টারে দেখাবে না, তবে পুরনো লিংক কাজ করবে। হোমপেজের ৬টি প্রধান
-          কার্ডে{" "}
-          <span className="font-mono text-[10px]">
-            necklace, bala, earrings, rings, churi, mangalsutra
+          <span className="font-semibold text-maroon-900">
+            {t("adminCategories.tips")}
           </span>{" "}
-          স্লাগগুলো অগ্রাধিকার পায়।
+          {t("adminCategories.tipText")}
         </span>
       </div>
 
@@ -71,11 +84,10 @@ export default async function AdminCategoriesPage() {
             <Tags className="h-7 w-7 text-gold-600" aria-hidden="true" />
           </span>
           <h2 className="font-display text-xl font-bold text-maroon-900">
-            এখনো কোনো ক্যাটাগরি নেই
+            {t("adminCategories.emptyTitle")}
           </h2>
           <p className="mt-2 max-w-md text-sm leading-6 text-ink-soft">
-            উপরের ফর্ম থেকে প্রথম ক্যাটাগরি যোগ করুন। যেমন: নেকলেস, বালা, কানের
-            দুল, আংটি, চুড়ি বা মঙ্গলসূত্র।
+            {t("adminCategories.emptyDescription")}
           </p>
         </div>
       ) : (
@@ -85,13 +97,13 @@ export default async function AdminCategoriesPage() {
               <table className="table-lux">
                 <thead>
                   <tr>
-                    <th scope="col">ক্রম</th>
-                    <th scope="col">ক্যাটাগরি</th>
-                    <th scope="col">স্লাগ</th>
-                    <th scope="col">পণ্য</th>
-                    <th scope="col">অবস্থা</th>
+                    <th scope="col">{t("adminCategories.tableOrder")}</th>
+                    <th scope="col">{t("adminCategories.tableCategory")}</th>
+                    <th scope="col">{t("adminCategories.tableSlug")}</th>
+                    <th scope="col">{t("adminCategories.tableProducts")}</th>
+                    <th scope="col">{t("adminCategories.tableStatus")}</th>
                     <th scope="col" className="text-right">
-                      অ্যাকশন
+                      {t("adminCategories.tableActions")}
                     </th>
                   </tr>
                 </thead>
@@ -99,7 +111,7 @@ export default async function AdminCategoriesPage() {
                   {categories.map((category, index) => (
                     <tr key={category.id}>
                       <td className="text-xs font-semibold text-ink-soft">
-                        {toBengaliDigits(index + 1)}
+                        {formatNumber(index + 1, locale)}
                       </td>
                       <td>
                         <div className="flex items-center gap-2.5">
@@ -107,7 +119,7 @@ export default async function AdminCategoriesPage() {
                             <Gem className="h-4 w-4" aria-hidden="true" />
                           </span>
                           <span className="font-semibold text-maroon-900">
-                            {category.name}
+                            {categoryLabel(category, locale)}
                           </span>
                         </div>
                       </td>
@@ -115,7 +127,9 @@ export default async function AdminCategoriesPage() {
                         {category.slug}
                       </td>
                       <td className="text-xs text-ink-soft">
-                        {toBengaliDigits(counts[category.id] ?? 0)}টি
+                        {t("adminCategories.productCount", {
+                          count: formatNumber(counts[category.id] ?? 0, locale),
+                        })}
                       </td>
                       <td>
                         <span
@@ -123,14 +137,16 @@ export default async function AdminCategoriesPage() {
                             category.is_active ? "badge-green" : "badge-muted"
                           }
                         >
-                          {category.is_active ? "দৃশ্যমান" : "লুকানো"}
+                          {category.is_active
+                            ? t("adminCategories.visible")
+                            : t("adminCategories.hidden")}
                         </span>
                       </td>
                       <td>
                         <div className="flex justify-end">
                           <CategoryRowActions
                             categoryId={category.id}
-                            categoryName={category.name}
+                            categoryName={categoryLabel(category, locale)}
                             isActive={category.is_active}
                             productCount={counts[category.id] ?? 0}
                             isFirst={index === 0}
@@ -155,10 +171,10 @@ export default async function AdminCategoriesPage() {
                     </span>
                     <div>
                       <p className="font-semibold text-maroon-900">
-                        {category.name}
+                        {categoryLabel(category, locale)}
                       </p>
                       <p className="font-mono text-[10px] text-ink-soft">
-                        {toBengaliDigits(index + 1)} • {category.slug}
+                        {formatNumber(index + 1, locale)} • {category.slug}
                       </p>
                     </div>
                   </div>
@@ -167,18 +183,22 @@ export default async function AdminCategoriesPage() {
                       category.is_active ? "badge-green" : "badge-muted"
                     }
                   >
-                    {category.is_active ? "দৃশ্যমান" : "লুকানো"}
+                    {category.is_active
+                      ? t("adminCategories.visible")
+                      : t("adminCategories.hidden")}
                   </span>
                 </div>
 
                 <div className="mt-3 flex items-center justify-between gap-2 border-t border-maroon-900/10 pt-2.5">
                   <span className="inline-flex items-center gap-1 text-[11px] text-ink-soft">
                     <Package className="h-3.5 w-3.5" aria-hidden="true" />
-                    {toBengaliDigits(counts[category.id] ?? 0)}টি পণ্য
+                    {t("adminCategories.productCountLabel", {
+                      count: formatNumber(counts[category.id] ?? 0, locale),
+                    })}
                   </span>
                   <CategoryRowActions
                     categoryId={category.id}
-                    categoryName={category.name}
+                    categoryName={categoryLabel(category, locale)}
                     isActive={category.is_active}
                     productCount={counts[category.id] ?? 0}
                     isFirst={index === 0}
@@ -193,9 +213,9 @@ export default async function AdminCategoriesPage() {
 
       <p className="flex items-center justify-center gap-1.5 text-[11px] text-ink-soft">
         <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
-        ক্যাটাগরির লিংক:{" "}
+        {t("adminCategories.linkLabel")}{" "}
         <Link href="/products" className="font-semibold text-maroon-800">
-          /products?category=স্লাগ
+          /products?category={locale === "bn" ? "স্লাগ" : "slug"}
         </Link>
       </p>
     </div>

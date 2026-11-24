@@ -49,7 +49,10 @@ export type StoreSettings = {
 export type ProductFilters = {
   categoryId?: string | null;
   query?: string;
+  /** Extra search terms (for example a Banglish → Bengali expansion). */
+  queries?: string[];
   featured?: boolean;
+  dailyWear?: boolean;
   sort?: "new" | "featured";
   limit?: number;
 };

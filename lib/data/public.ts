@@ -9,6 +9,7 @@ import {
 } from "@/lib/constants";
 import { createPublicClient } from "@/lib/supabase/public";
 import { getDefaultWhatsApp } from "@/lib/supabase/env";
+import { isLightweightProduct } from "@/lib/lightweight";
 import type {
   Category,
   CategorySummary,
@@ -144,12 +145,15 @@ export async function getProducts(
 
   const supabase = createPublicClient();
   const limit = Math.min(Math.max(filters.limit ?? 60, 1), 100);
+  // Daily-wear matching needs a wider candidate set because the weight
+  // heuristic runs in application code, not in Postgres.
+  const fetchLimit = filters.dailyWear ? 100 : limit;
 
   let query = supabase
     .from("products")
     .select("*, category:categories(id,name,slug)")
     .eq("is_available", true)
-    .limit(limit);
+    .limit(fetchLimit);
 
   if (filters.categoryId) {
     query = query.eq("category_id", filters.categoryId);
@@ -159,9 +163,23 @@ export async function getProducts(
     query = query.eq("is_featured", true);
   }
 
-  const term = sanitizeSearchTerm(filters.query ?? "");
-  if (term) {
-    query = query.or(`title.ilike.%${term}%,code.ilike.%${term}%`);
+  const rawTerms =
+    filters.queries && filters.queries.length > 0
+      ? filters.queries
+      : [filters.query ?? ""];
+  const terms = Array.from(
+    new Set(rawTerms.map(sanitizeSearchTerm).filter(Boolean)),
+  ).slice(0, 6);
+
+  if (terms.length > 0) {
+    query = query.or(
+      terms
+        .flatMap((term) => [
+          `title.ilike.%${term}%`,
+          `code.ilike.%${term}%`,
+        ])
+        .join(","),
+    );
   }
 
   if (filters.sort === "featured") {
@@ -179,7 +197,13 @@ export async function getProducts(
     return [];
   }
 
-  return ((data ?? []) as ProductRowLike[]).map(toProduct);
+  const products = ((data ?? []) as ProductRowLike[]).map(toProduct);
+
+  if (filters.dailyWear) {
+    return products.filter(isLightweightProduct).slice(0, limit);
+  }
+
+  return products;
 }
 
 export async function getProductById(
@@ -302,14 +326,15 @@ export async function getHomepageData() {
   cacheTag("products", "categories", "store-settings");
   cacheLife("minutes");
 
-  const [settings, categories, showcase, featured, newArrivals] =
+  const [settings, categories, showcase, featured, newArrivals, dailyWear] =
     await Promise.all([
       getStoreSettings(),
       getActiveCategories(),
       getCategoryShowcase(),
       getProducts({ featured: true, limit: 8 }),
       getProducts({ sort: "new", limit: 8 }),
+      getProducts({ dailyWear: true, sort: "featured", limit: 4 }),
     ]);
 
-  return { settings, categories, showcase, featured, newArrivals };
+  return { settings, categories, showcase, featured, newArrivals, dailyWear };
 }

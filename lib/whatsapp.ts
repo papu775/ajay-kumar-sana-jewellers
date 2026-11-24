@@ -1,9 +1,16 @@
+import {
+  categoryLabel,
+  createTranslator,
+  DEFAULT_LOCALE,
+  formatNumber,
+  type Locale,
+} from "@/lib/i18n/dictionary";
 import type {
   ProductWithCategory,
   ShortlistItem,
   StoreSettings,
 } from "@/lib/types";
-import { normalizePhoneDigits, toBengaliDigits } from "@/lib/utils";
+import { normalizePhoneDigits } from "@/lib/utils";
 
 export function normalizeWhatsAppNumber(value: string): string {
   let digits = normalizePhoneDigits(value);
@@ -32,36 +39,41 @@ export function buildProductInquiry({
   product,
   settings,
   siteUrl,
+  locale = DEFAULT_LOCALE,
 }: {
   product: ProductWithCategory;
   settings: StoreSettings;
   siteUrl: string;
+  locale?: Locale;
 }): string {
+  const t = createTranslator(locale);
+
   const lines = [
-    `নমস্কার ${settings.storeName},`,
+    t("whatsapp.greeting", { store: settings.storeName }),
     "",
-    "আমি এই গয়নাটি সম্পর্কে জানতে চাই:",
+    t("whatsapp.productIntro"),
     "",
-    `গয়না: ${product.title}`,
-    `কোড: ${product.code}`,
+    t("whatsapp.product", { title: product.title }),
+    t("whatsapp.code", { code: product.code }),
   ];
 
-  if (product.category?.name) {
-    lines.push(`ক্যাটাগরি: ${product.category.name}`);
+  const categoryName = categoryLabel(product.category, locale);
+  if (categoryName) {
+    lines.push(t("whatsapp.category", { category: categoryName }));
   }
 
   if (product.weight_or_spec) {
-    lines.push(`স্পেসিফিকেশন: ${product.weight_or_spec}`);
+    lines.push(t("whatsapp.spec", { spec: product.weight_or_spec }));
   }
 
   if (product.price_note) {
-    lines.push(`মূল্য: ${product.price_note}`);
+    lines.push(t("whatsapp.price", { price: product.price_note }));
   }
 
   lines.push(
-    `লিংক: ${siteUrl}/products/${product.id}`,
+    t("whatsapp.link", { url: `${siteUrl}/products/${product.id}` }),
     "",
-    "অনুগ্রহ করে বিস্তারিত ও বুকিংয়ের তথ্য জানাবেন।",
+    t("whatsapp.productFooter"),
   );
 
   return lines.join("\n");
@@ -71,34 +83,50 @@ export function buildShortlistInquiry({
   items,
   settings,
   siteUrl,
+  locale = DEFAULT_LOCALE,
 }: {
   items: ShortlistItem[];
   settings: StoreSettings;
   siteUrl: string;
+  locale?: Locale;
 }): string {
+  const t = createTranslator(locale);
+
   const lines = [
-    `নমস্কার ${settings.storeName},`,
+    t("whatsapp.greeting", { store: settings.storeName }),
     "",
-    `আমি নিচের ${toBengaliDigits(items.length)}টি গয়না সম্পর্কে জানতে চাই:`,
+    t("whatsapp.shortlistIntro", {
+      count: formatNumber(items.length, locale),
+    }),
     "",
   ];
 
   items.forEach((item, index) => {
-    lines.push(`${toBengaliDigits(index + 1)}. ${item.title} (${item.code})`);
+    lines.push(
+      t("whatsapp.shortlistItem", {
+        index: formatNumber(index + 1, locale),
+        title: item.title,
+        code: item.code,
+      }),
+    );
 
     if (item.weightOrSpec) {
-      lines.push(`   স্পেসিফিকেশন: ${item.weightOrSpec}`);
+      lines.push(t("whatsapp.shortlistSpec", { spec: item.weightOrSpec }));
     }
 
     if (item.priceNote) {
-      lines.push(`   মূল্য: ${item.priceNote}`);
+      lines.push(t("whatsapp.shortlistPrice", { price: item.priceNote }));
     }
 
-    lines.push(`   লিংক: ${siteUrl}/products/${item.id}`);
+    lines.push(
+      t("whatsapp.shortlistLink", {
+        url: `${siteUrl}/products/${item.id}`,
+      }),
+    );
     lines.push("");
   });
 
-  lines.push("অনুগ্রহ করে উপরের গয়নাগুলোর বিস্তারিত ও বুকিংয়ের তথ্য জানাবেন।");
+  lines.push(t("whatsapp.shortlistFooter"));
 
   return lines.join("\n");
 }
@@ -108,20 +136,24 @@ export function buildGeneralInquiry({
   phone,
   message,
   settings,
+  locale = DEFAULT_LOCALE,
 }: {
   name: string;
   phone: string;
   message: string;
   settings: StoreSettings;
+  locale?: Locale;
 }): string {
+  const t = createTranslator(locale);
+
   return [
-    `নমস্কার ${settings.storeName},`,
+    t("whatsapp.greeting", { store: settings.storeName }),
     "",
-    `আমার নাম: ${name}`,
-    `ফোন: ${phone}`,
+    t("whatsapp.generalName", { name }),
+    t("whatsapp.generalPhone", { phone }),
     "",
     message,
     "",
-    "অনুগ্রহ করে আমাকে বিস্তারিত জানাবেন।",
+    t("whatsapp.generalFooter"),
   ].join("\n");
 }

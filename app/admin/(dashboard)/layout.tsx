@@ -4,13 +4,19 @@ import { connection } from "next/server";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { requireAdminOrRedirect } from "@/lib/auth";
 import { getStoreSettings } from "@/lib/data/public";
+import { translate } from "@/lib/i18n/dictionary";
+import { getLocale } from "@/lib/i18n/server";
 
 export const instant = false;
 
-export const metadata: Metadata = {
-  title: "অ্যাডমিন প্যানেল",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+
+  return {
+    title: translate(locale, "admin.panel"),
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function AdminDashboardLayout({
   children,

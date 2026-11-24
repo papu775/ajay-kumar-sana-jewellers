@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Loader2, Search, X } from "lucide-react";
 
+import { useLocale, useT } from "@/lib/i18n/client";
+import { getPhoneticMatch } from "@/lib/phonetic";
 import { createClient } from "@/lib/supabase/client";
 import { cn, sanitizeSearchTerm } from "@/lib/utils";
 
@@ -18,6 +20,8 @@ type Suggestion = {
 
 export function SearchBar({ className }: { className?: string }) {
   const router = useRouter();
+  const t = useT();
+  const locale = useLocale().locale;
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
@@ -27,6 +31,8 @@ export function SearchBar({ className }: { className?: string }) {
   const [activeIndex, setActiveIndex] = useState(-1);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const requestIdRef = useRef(0);
+
+  const phonetic = getPhoneticMatch(query, locale);
 
   useEffect(() => {
     return () => {
@@ -55,12 +61,30 @@ export function SearchBar({ className }: { className?: string }) {
     setOpen(true);
 
     debounceRef.current = setTimeout(async () => {
+      // In Bengali mode a Banglish query is matched against both the literal
+      // text and its Bengali rendering (for example "bala" → "বালা").
+      const bengali = getPhoneticMatch(term, locale)?.bengali;
+      const terms = Array.from(
+        new Set(
+          [sanitized, bengali ? sanitizeSearchTerm(bengali) : ""].filter(
+            Boolean,
+          ),
+        ),
+      );
+
       const supabase = createClient();
       const { data, error } = await supabase
         .from("products")
         .select("id,title,code,image_url,price_note")
         .eq("is_available", true)
-        .or(`title.ilike.%${sanitized}%,code.ilike.%${sanitized}%`)
+        .or(
+          terms
+            .flatMap((value) => [
+              `title.ilike.%${value}%`,
+              `code.ilike.%${value}%`,
+            ])
+            .join(","),
+        )
         .limit(5);
 
       // Ignore a response that arrived after the query changed again.
@@ -141,8 +165,8 @@ export function SearchBar({ className }: { className?: string }) {
           }}
           onKeyDown={onKeyDown}
           type="search"
-          placeholder="গয়না খুঁজুন... (যেমন: হার, বালা, আংটি)"
-          aria-label="গয়না খুঁজুন"
+          placeholder={t("search.placeholder")}
+          aria-label={t("search.aria")}
           role="combobox"
           aria-expanded={open}
           aria-controls={listId}
@@ -161,7 +185,7 @@ export function SearchBar({ className }: { className?: string }) {
               inputRef.current?.focus();
             }}
             className="absolute right-[4.1rem] top-1/2 -translate-y-1/2 rounded-full p-1.5 text-ink-soft transition hover:bg-cream-100 hover:text-maroon-800"
-            aria-label="সার্চ মুছুন"
+            aria-label={t("search.clear")}
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
@@ -170,7 +194,7 @@ export function SearchBar({ className }: { className?: string }) {
         <button
           type="submit"
           className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-maroon-800 to-maroon-950 text-gold-300 shadow-md transition hover:from-maroon-700 hover:to-maroon-900"
-          aria-label="খুঁজুন"
+          aria-label={t("search.submit")}
         >
           {loading ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -180,17 +204,30 @@ export function SearchBar({ className }: { className?: string }) {
         </button>
       </form>
 
+      {phonetic?.bengali ? (
+        <p className="mt-1.5 px-1 text-[11px] text-maroon-900/70">
+          <button
+            type="button"
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => handleQueryChange(phonetic.bengali ?? "")}
+            className="font-semibold text-gold-700 underline-offset-2 hover:underline"
+          >
+            {t("search.phoneticTry", { bengali: phonetic.bengali })}
+          </button>
+        </p>
+      ) : null}
+
       {open ? (
         <div
           id={listId}
           role="listbox"
-          aria-label="সার্চ ফলাফল"
+          aria-label={t("search.resultsAria")}
           className="absolute left-0 right-0 top-[calc(100%+0.55rem)] z-50 overflow-hidden rounded-2xl border border-gold-500/30 bg-cream-50 shadow-2xl"
         >
           {loading ? (
             <div className="flex items-center gap-2 px-4 py-4 text-sm text-ink-soft">
               <Loader2 className="h-4 w-4 animate-spin text-gold-600" />
-              খোঁজা হচ্ছে...
+              {t("search.loading")}
             </div>
           ) : results.length > 0 ? (
             <>
@@ -240,12 +277,12 @@ export function SearchBar({ className }: { className?: string }) {
                 onClick={goToResults}
                 className="w-full border-t border-gold-500/15 bg-cream-100/70 px-4 py-2.5 text-center text-xs font-semibold text-maroon-900 transition hover:bg-cream-200/70"
               >
-                সব ফলাফল দেখুন
+                {t("search.viewAll")}
               </button>
             </>
           ) : (
             <div className="px-4 py-5 text-center text-sm text-ink-soft">
-              কোনো গয়না পাওয়া যায়নি। অন্য নাম বা কোড দিয়ে খুঁজুন।
+              {t("search.noResults")}
             </div>
           )}
         </div>

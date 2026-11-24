@@ -16,6 +16,7 @@ import {
   moveCategoryAction,
   toggleCategoryAction,
 } from "@/app/admin/(dashboard)/categories/actions";
+import { useT } from "@/lib/i18n/client";
 import { cn } from "@/lib/utils";
 
 export function CategoryRowActions({
@@ -34,6 +35,7 @@ export function CategoryRowActions({
   isLast: boolean;
 }) {
   const router = useRouter();
+  const t = useT();
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
 
@@ -46,7 +48,7 @@ export function CategoryRowActions({
       const result = await task();
 
       if (!result.success) {
-        setError(result.message ?? "কাজটি সম্পন্ন করা যায়নি।");
+        setError(result.message ?? t("adminCategories.actionFailed"));
         return;
       }
 
@@ -62,8 +64,8 @@ export function CategoryRowActions({
           onClick={() => run(() => moveCategoryAction(categoryId, "up"))}
           disabled={isPending || isFirst}
           className="inline-flex h-8 w-8 items-center justify-center rounded-full text-ink-soft transition hover:bg-cream-100 hover:text-maroon-800 disabled:opacity-30"
-          aria-label={`${categoryName} উপরে সরান`}
-          title="উপরে সরান"
+          aria-label={t("adminCategories.moveUp", { name: categoryName })}
+          title={t("adminCategories.moveUp", { name: categoryName })}
         >
           {isPending ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -77,8 +79,8 @@ export function CategoryRowActions({
           onClick={() => run(() => moveCategoryAction(categoryId, "down"))}
           disabled={isPending || isLast}
           className="inline-flex h-8 w-8 items-center justify-center rounded-full text-ink-soft transition hover:bg-cream-100 hover:text-maroon-800 disabled:opacity-30"
-          aria-label={`${categoryName} নিচে সরান`}
-          title="নিচে সরান"
+          aria-label={t("adminCategories.moveDown", { name: categoryName })}
+          title={t("adminCategories.moveDown", { name: categoryName })}
         >
           <ArrowDown className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -97,11 +99,15 @@ export function CategoryRowActions({
           )}
           aria-label={
             isActive
-              ? `${categoryName} লুকান`
-              : `${categoryName} দৃশ্যমান করুন`
+              ? t("adminCategories.hide", { name: categoryName })
+              : t("adminCategories.show", { name: categoryName })
           }
           aria-pressed={isActive}
-          title={isActive ? "লুকান" : "দৃশ্যমান করুন"}
+          title={
+            isActive
+              ? t("adminCategories.hide", { name: categoryName })
+              : t("adminCategories.show", { name: categoryName })
+          }
         >
           {isActive ? (
             <Eye className="h-4 w-4" aria-hidden="true" />
@@ -114,15 +120,13 @@ export function CategoryRowActions({
           type="button"
           onClick={() => {
             if (productCount > 0) {
-              setError(
-                "এই ক্যাটাগরিতে পণ্য রয়েছে। আগে পণ্যগুলো সরান বা মুছে ফেলুন।",
-              );
+              setError(t("adminCategories.hasProducts"));
               return;
             }
 
             if (
               window.confirm(
-                `“${categoryName}” ক্যাটাগরিটি কি স্থায়ীভাবে মুছে ফেলবেন?`,
+                t("adminCategories.deleteConfirm", { name: categoryName }),
               )
             ) {
               run(() => deleteCategoryAction(categoryId));
@@ -130,8 +134,8 @@ export function CategoryRowActions({
           }}
           disabled={isPending}
           className="inline-flex h-8 w-8 items-center justify-center rounded-full text-ink-soft transition hover:bg-red-50 hover:text-red-700 disabled:opacity-40"
-          aria-label={`${categoryName} মুছে ফেলুন`}
-          title="মুছে ফেলুন"
+          aria-label={t("adminCategories.delete", { name: categoryName })}
+          title={t("adminCategories.delete", { name: categoryName })}
         >
           <Trash2 className="h-4 w-4" aria-hidden="true" />
         </button>

@@ -22,6 +22,12 @@ import {
   getRelatedProducts,
   getStoreSettings,
 } from "@/lib/data/public";
+import {
+  categoryLabel,
+  translate,
+  type Locale,
+} from "@/lib/i18n/dictionary";
+import { getLocale } from "@/lib/i18n/server";
 import { getSiteUrl } from "@/lib/supabase/env";
 import { isValidUuid, truncate } from "@/lib/utils";
 import {
@@ -37,20 +43,23 @@ export async function generateMetadata({
   params: ProductParams;
 }): Promise<Metadata> {
   const { id } = await params;
+  const locale = await getLocale();
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
 
   if (!isValidUuid(id)) {
-    return { title: "গয়না পাওয়া যায়নি" };
+    return { title: t("product.notFoundTitle") };
   }
 
   const product = await getProductById(id);
 
   if (!product) {
-    return { title: "গয়না পাওয়া যায়নি" };
+    return { title: t("product.notFoundTitle") };
   }
 
+  const fallbackSpec = t("product.guarantees.hallmark");
   const description =
     product.description ||
-    `${product.title} (${product.code}) — ${product.weight_or_spec || "হলমার্ক সোনার গয়না"}। ${product.price_note || "মূল্য জানতে যোগাযোগ করুন"}।`;
+    `${product.title} (${product.code}) — ${product.weight_or_spec || fallbackSpec}. ${product.price_note || t("product.contactForPrice")}.`;
 
   return {
     title: product.title,
@@ -92,18 +101,21 @@ async function ProductDetail({ params }: { params: ProductParams }) {
 
   if (!isValidUuid(id)) notFound();
 
-  const [product, settings] = await Promise.all([
+  const [product, settings, locale] = await Promise.all([
     getProductById(id),
     getStoreSettings(),
+    getLocale(),
   ]);
 
   if (!product) notFound();
+
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
 
   const related = await getRelatedProducts(product.category_id, product.id, 4);
   const siteUrl = getSiteUrl();
   const whatsappHref = buildWhatsAppUrl(
     settings.whatsappNumber,
-    buildProductInquiry({ product, settings, siteUrl }),
+    buildProductInquiry({ product, settings, siteUrl, locale }),
   );
 
   const shortlistItem = {
@@ -124,7 +136,7 @@ async function ProductDetail({ params }: { params: ProductParams }) {
     image: product.image_url,
     description:
       product.description ||
-      `${product.title} — ${product.weight_or_spec || "হলমার্ক সোনার গয়না"}`,
+      `${product.title} — ${product.weight_or_spec || t("product.guarantees.hallmark")}`,
     category: product.category?.name,
     brand: {
       "@type": "Brand",
@@ -166,18 +178,18 @@ async function ProductDetail({ params }: { params: ProductParams }) {
       <div className="border-b border-gold-500/20 bg-cream-motif">
         <div className="container-lux py-5">
           <nav
-            aria-label="ব্রেডক্রাম্ব"
+            aria-label={t("common.breadcrumbAria")}
             className="flex flex-wrap items-center gap-1.5 text-[11px] text-ink-soft"
           >
             <Link href="/" className="transition hover:text-maroon-800">
-              হোম
+              {t("product.breadcrumbHome")}
             </Link>
             <ChevronRight className="h-3 w-3" aria-hidden="true" />
             <Link
               href="/products"
               className="transition hover:text-maroon-800"
             >
-              গয়নার সংগ্রহ
+              {t("product.breadcrumbProducts")}
             </Link>
             {product.category ? (
               <>
@@ -186,7 +198,7 @@ async function ProductDetail({ params }: { params: ProductParams }) {
                   href={`/products?category=${product.category.slug}`}
                   className="transition hover:text-maroon-800"
                 >
-                  {product.category.name}
+                  {categoryLabel(product.category, locale)}
                 </Link>
               </>
             ) : null}
@@ -213,18 +225,22 @@ async function ProductDetail({ params }: { params: ProductParams }) {
                   className="badge-gold hover:bg-gold-500/20"
                 >
                   <Gem className="h-3 w-3" aria-hidden="true" />
-                  {product.category.name}
+                  {categoryLabel(product.category, locale)}
                 </Link>
               ) : null}
               {product.is_featured ? (
-                <span className="badge-maroon">বিশেষ সংগ্রহ</span>
+                <span className="badge-maroon">
+                  {t("product.featuredCollection")}
+                </span>
               ) : null}
               <span
                 className={
                   product.is_available ? "badge-green" : "badge-muted"
                 }
               >
-                {product.is_available ? "স্টকে আছে" : "স্টকে নেই"}
+                {product.is_available
+                  ? t("product.inStock")
+                  : t("product.outOfStock")}
               </span>
             </div>
 
@@ -233,7 +249,7 @@ async function ProductDetail({ params }: { params: ProductParams }) {
             </h1>
 
             <p className="mt-2 text-xs text-ink-soft">
-              প্রোডাক্ট কোড:{" "}
+              {t("product.codeLabel")}{" "}
               <span className="font-semibold text-maroon-800">
                 {product.code}
               </span>
@@ -242,19 +258,19 @@ async function ProductDetail({ params }: { params: ProductParams }) {
             {product.price_note ? (
               <div className="mt-5 rounded-2xl border border-gold-500/30 bg-gradient-to-r from-cream-100 to-cream-50 px-4 py-3.5">
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-700">
-                  মূল্য
+                  {t("product.priceLabel")}
                 </p>
                 <p className="mt-1 font-display text-xl font-bold text-maroon-900 sm:text-2xl">
                   {product.price_note}
                 </p>
                 <p className="mt-1 text-[11px] text-ink-soft">
-                  মূল্য সোনার হার ও ওজনের ভিত্তিতে পরিবর্তিত হতে পারে।
+                  {t("product.priceNote")}
                 </p>
               </div>
             ) : (
               <div className="mt-5 rounded-2xl border border-gold-500/30 bg-cream-100 px-4 py-3.5">
                 <p className="text-sm font-semibold text-maroon-900">
-                  মূল্য জানতে আমাদের সাথে যোগাযোগ করুন
+                  {t("product.contactForPrice")}
                 </p>
               </div>
             )}
@@ -267,7 +283,7 @@ async function ProductDetail({ params }: { params: ProductParams }) {
                 />
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-gold-700">
-                    স্পেসিফিকেশন
+                    {t("product.specLabel")}
                   </p>
                   <p className="mt-0.5 text-sm text-ink">
                     {product.weight_or_spec}
@@ -279,7 +295,7 @@ async function ProductDetail({ params }: { params: ProductParams }) {
             {product.description ? (
               <div className="mt-5">
                 <h2 className="font-display text-base font-bold text-maroon-900">
-                  গয়নার বিবরণ
+                  {t("product.descriptionTitle")}
                 </h2>
                 <p className="mt-2 whitespace-pre-line text-sm leading-7 text-ink-soft">
                   {product.description}
@@ -295,14 +311,14 @@ async function ProductDetail({ params }: { params: ProductParams }) {
                 className="btn-maroon flex-1"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                WhatsApp-এ বুক করুন
+                {t("product.bookWhatsApp")}
               </a>
               <a
                 href={`tel:+${settings.whatsappNumber}`}
                 className="btn-ghost flex-1"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
-                কল করুন
+                {t("product.call")}
               </a>
             </div>
 
@@ -318,34 +334,33 @@ async function ProductDetail({ params }: { params: ProductParams }) {
                   className="h-3.5 w-3.5 text-gold-600"
                   aria-hidden="true"
                 />
-                হলমার্ক সোনা
+                {t("product.guarantees.hallmark")}
               </span>
               <span className="flex items-center gap-1.5 rounded-lg bg-cream-100 px-2.5 py-2">
                 <RefreshCw
                   className="h-3.5 w-3.5 text-gold-600"
                   aria-hidden="true"
                 />
-                পুরাতন সোনা বদল
+                {t("product.guarantees.exchange")}
               </span>
               <span className="flex items-center gap-1.5 rounded-lg bg-cream-100 px-2.5 py-2">
                 <CreditCard
                   className="h-3.5 w-3.5 text-gold-600"
                   aria-hidden="true"
                 />
-                সহজ কিস্তি
+                {t("product.guarantees.emi")}
               </span>
               <span className="flex items-center gap-1.5 rounded-lg bg-cream-100 px-2.5 py-2">
                 <Truck
                   className="h-3.5 w-3.5 text-gold-600"
                   aria-hidden="true"
                 />
-                নিরাপদ ডেলিভারি
+                {t("product.guarantees.delivery")}
               </span>
             </div>
 
             <p className="mt-4 text-[11px] leading-5 text-ink-soft/80">
-              * কোনো অনলাইন পেমেন্ট নেই। বুকিং ও মূল্য নিশ্চিত করতে WhatsApp
-              বা ফোনে যোগাযোগ করুন।
+              {t("product.disclaimer")}
             </p>
           </div>
         </div>
@@ -355,10 +370,10 @@ async function ProductDetail({ params }: { params: ProductParams }) {
             <div className="mb-5 flex items-end justify-between gap-3">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-700">
-                  একই সংগ্রহ থেকে
+                  {t("product.relatedBadge")}
                 </p>
                 <h2 className="mt-1 font-display text-2xl font-bold text-maroon-900">
-                  আরও গয়না দেখুন
+                  {t("product.relatedTitle")}
                 </h2>
               </div>
               {product.category ? (
@@ -366,7 +381,7 @@ async function ProductDetail({ params }: { params: ProductParams }) {
                   href={`/products?category=${product.category.slug}`}
                   className="link-underline shrink-0 text-xs font-semibold"
                 >
-                  সব দেখুন
+                  {t("product.viewAll")}
                   <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               ) : null}
@@ -374,7 +389,7 @@ async function ProductDetail({ params }: { params: ProductParams }) {
 
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
               {related.map((item) => (
-                <ProductCard key={item.id} product={item} />
+                <ProductCard key={item.id} product={item} locale={locale} />
               ))}
             </div>
           </section>

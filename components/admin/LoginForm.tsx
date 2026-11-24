@@ -4,11 +4,13 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Loader2, LockKeyhole, Mail } from "lucide-react";
 
+import { useT } from "@/lib/i18n/client";
 import { createClient } from "@/lib/supabase/client";
-import { loginSchema } from "@/lib/validations";
+import { createLoginSchema } from "@/lib/validations";
 
 export function LoginForm() {
   const router = useRouter();
+  const t = useT();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -23,7 +25,7 @@ export function LoginForm() {
     event.preventDefault();
     setError(null);
 
-    const result = loginSchema.safeParse({ email, password });
+    const result = createLoginSchema(t).safeParse({ email, password });
 
     if (!result.success) {
       const errors = result.error.flatten().fieldErrors;
@@ -46,8 +48,8 @@ export function LoginForm() {
     if (signInError) {
       setError(
         signInError.message.toLowerCase().includes("invalid")
-          ? "ইমেইল বা পাসওয়ার্ড সঠিক নয়। আবার চেষ্টা করুন।"
-          : "লগইন করা যায়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।",
+          ? t("adminLogin.invalid")
+          : t("adminLogin.failed"),
       );
       setLoading(false);
       return;
@@ -61,7 +63,7 @@ export function LoginForm() {
     <form onSubmit={onSubmit} className="space-y-4" noValidate>
       <div>
         <label htmlFor="admin-email" className="label-lux">
-          ইমেইল ঠিকানা
+          {t("adminLogin.email")}
         </label>
         <div className="relative">
           <Mail
@@ -92,7 +94,7 @@ export function LoginForm() {
 
       <div>
         <label htmlFor="admin-password" className="label-lux">
-          পাসওয়ার্ড
+          {t("adminLogin.password")}
         </label>
         <div className="relative">
           <LockKeyhole
@@ -117,7 +119,11 @@ export function LoginForm() {
             type="button"
             onClick={() => setShowPassword((value) => !value)}
             className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-ink-soft transition hover:bg-cream-100 hover:text-maroon-800"
-            aria-label={showPassword ? "পাসওয়ার্ড লুকান" : "পাসওয়ার্ড দেখুন"}
+            aria-label={
+              showPassword
+                ? t("adminLogin.hidePassword")
+                : t("adminLogin.showPassword")
+            }
           >
             {showPassword ? (
               <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -152,7 +158,7 @@ export function LoginForm() {
         ) : (
           <LockKeyhole className="h-4 w-4" aria-hidden="true" />
         )}
-        অ্যাডমিন প্যানেলে লগইন করুন
+        {t("adminLogin.submit")}
       </button>
     </form>
   );

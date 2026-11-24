@@ -2,11 +2,14 @@
 
 import { useRouter } from "next/navigation";
 
+import { useT } from "@/lib/i18n/client";
+
 type SortSelectProps = {
   value: string;
   query?: string;
   category?: string;
   featured?: boolean;
+  daily?: boolean;
 };
 
 export function SortSelect({
@@ -14,8 +17,10 @@ export function SortSelect({
   query,
   category,
   featured,
+  daily,
 }: SortSelectProps) {
   const router = useRouter();
+  const t = useT();
 
   function onChange(nextSort: string) {
     const params = new URLSearchParams();
@@ -23,6 +28,7 @@ export function SortSelect({
     if (category) params.set("category", category);
     if (query) params.set("q", query);
     if (featured) params.set("featured", "1");
+    if (daily) params.set("daily", "1");
     if (nextSort && nextSort !== "new") params.set("sort", nextSort);
 
     const search = params.toString();
@@ -31,15 +37,15 @@ export function SortSelect({
 
   return (
     <label className="flex items-center gap-2 text-xs text-ink-soft">
-      <span className="shrink-0 font-medium">সাজান:</span>
+      <span className="shrink-0 font-medium">{t("products.sortLabel")}</span>
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
         className="select-lux h-9 w-auto min-w-32 py-1.5 text-xs"
-        aria-label="গয়না সাজান"
+        aria-label={t("products.sortAria")}
       >
-        <option value="new">নতুন আগে</option>
-        <option value="featured">বিশেষ গয়না আগে</option>
+        <option value="new">{t("products.sortNew")}</option>
+        <option value="featured">{t("products.sortFeatured")}</option>
       </select>
     </label>
   );

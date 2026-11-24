@@ -9,23 +9,24 @@ import { MobileMenu } from "@/components/layout/MobileMenu";
 import { SearchBar } from "@/components/layout/SearchBar";
 import { ShortlistButton } from "@/components/layout/ShortlistButton";
 import { NAV_LINKS } from "@/lib/constants";
+import { translate, type Locale } from "@/lib/i18n/dictionary";
 import type { Category, StoreSettings } from "@/lib/types";
 
-function DesktopNavFallback() {
+function DesktopNavFallback({ locale }: { locale: Locale }) {
   return (
     <nav
-      aria-label="প্রধান নেভিগেশন"
+      aria-label={translate(locale, "nav.mainAria")}
       className="hidden border-y border-gold-500/35 bg-gradient-to-r from-maroon-950 via-maroon-900 to-maroon-950 lg:block"
     >
       <div className="container-lux flex h-12 items-center">
         <ul className="flex items-center gap-0.5">
           {NAV_LINKS.slice(0, 7).map((link) => (
-            <li key={link.label}>
+            <li key={link.key}>
               <Link
                 href={link.href}
                 className="inline-flex h-12 items-center px-3 text-[13px] font-medium tracking-wide text-cream-100/90 transition hover:text-gold-300"
               >
-                {link.label}
+                {translate(locale, link.key)}
               </Link>
             </li>
           ))}
@@ -38,10 +39,14 @@ function DesktopNavFallback() {
 export function Navbar({
   settings,
   categories,
+  locale,
 }: {
   settings: StoreSettings;
   categories: Category[];
+  locale: Locale;
 }) {
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+
   return (
     <header className="sticky top-0 z-40 border-b border-gold-500/25 bg-cream-50/95 shadow-[0_10px_30px_-24px_rgba(74,4,4,0.5)] backdrop-blur supports-[backdrop-filter]:bg-cream-50/90">
       <div className="container-lux flex flex-col gap-3 py-3 lg:flex-row lg:items-center lg:gap-5 lg:py-3.5">
@@ -49,7 +54,7 @@ export function Navbar({
           <Link
             href="/"
             className="group flex items-center gap-2.5"
-            aria-label={`${settings.storeName} হোমপেজ`}
+            aria-label={`${settings.storeName} ${t("nav.siteHomeAria")}`}
           >
             <Emblem
               id="navbar"
@@ -61,7 +66,7 @@ export function Navbar({
               </span>
               <span className="mt-0.5 flex items-center gap-1 text-[10px] font-medium tracking-wide text-gold-700 sm:text-[11px]">
                 <span className="hidden h-px w-4 bg-gold-500/70 sm:block" />
-                বিশ্বাসের গয়না, প্রজন্মের সঙ্গী
+                {t("footer.tagline")}
                 <span className="hidden h-px w-4 bg-gold-500/70 sm:block" />
               </span>
             </span>
@@ -85,11 +90,11 @@ export function Navbar({
               className="h-4 w-4 text-maroon-800 transition group-hover:scale-110"
               aria-hidden="true"
             />
-            অ্যাডমিন
+            {t("common.admin")}
           </Link>
           <ShortlistButton
             variant="labelled"
-            label="পছন্দের তালিকা"
+            label={t("shortlist.favorite")}
             className="hidden xl:inline-flex"
           />
           <BookingListButton />
@@ -100,14 +105,14 @@ export function Navbar({
           <Link
             href="/admin"
             className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-maroon-900/10 bg-white/70 text-maroon-900"
-            aria-label="অ্যাডমিন"
+            aria-label={t("nav.adminAria")}
           >
             <User className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>
 
-      <Suspense fallback={<DesktopNavFallback />}>
+      <Suspense fallback={<DesktopNavFallback locale={locale} />}>
         <DesktopNav categories={categories} />
       </Suspense>
     </header>

@@ -2,7 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { Hind_Siliguri, Noto_Serif_Bengali } from "next/font/google";
 
 import "./globals.css";
+import { LocaleProvider } from "@/lib/i18n/client";
+import { getLocale } from "@/lib/i18n/server";
 import { getSiteUrl } from "@/lib/supabase/env";
+
+// The locale cookie is read in this shared layout so <html lang> and every
+// surface (storefront and admin) stay in sync on the very first server render.
+export const instant = false;
 
 const hind = Hind_Siliguri({
   subsets: ["bengali", "latin"],
@@ -81,15 +87,20 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const locale = await getLocale();
+
   return (
-    <html lang="bn-IN" className={`${hind.variable} ${notoSerif.variable}`}>
+    <html
+      lang={locale === "bn" ? "bn-IN" : "en-IN"}
+      className={`${hind.variable} ${notoSerif.variable}`}
+    >
       <body className="min-h-screen bg-cream-50 font-sans text-ink antialiased">
-        {children}
+        <LocaleProvider locale={locale}>{children}</LocaleProvider>
       </body>
     </html>
   );

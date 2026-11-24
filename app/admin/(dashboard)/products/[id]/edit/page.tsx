@@ -4,15 +4,21 @@ import { connection } from "next/server";
 
 import { ProductForm } from "@/components/admin/ProductForm";
 import { getAdminCategories, getAdminProduct } from "@/lib/data/admin";
+import { translate } from "@/lib/i18n/dictionary";
+import { getLocale } from "@/lib/i18n/server";
 import type { Product } from "@/lib/types";
 import { isValidUuid } from "@/lib/utils";
 
 export const instant = false;
 
-export const metadata: Metadata = {
-  title: "পণ্য সম্পাদনা",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+
+  return {
+    title: translate(locale, "productForm.editTitle"),
+    robots: { index: false, follow: false },
+  };
+}
 
 type EditProductParams = Promise<{ id: string }>;
 

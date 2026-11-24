@@ -12,11 +12,15 @@ import {
   X,
 } from "lucide-react";
 
+import { useLocale, useT } from "@/lib/i18n/client";
+import { categoryLabel, formatNumber } from "@/lib/i18n/dictionary";
 import type { StoreSettings } from "@/lib/types";
 import { buildShortlistInquiry, buildWhatsAppUrl } from "@/lib/whatsapp";
 import { useShortlistStore } from "@/store/useShortlistStore";
 
 export function ShortlistDrawer({ settings }: { settings: StoreSettings }) {
+  const t = useT();
+  const locale = useLocale().locale;
   const items = useShortlistStore((state) => state.items);
   const isOpen = useShortlistStore((state) => state.isOpen);
   const closeDrawer = useShortlistStore((state) => state.closeDrawer);
@@ -49,7 +53,7 @@ export function ShortlistDrawer({ settings }: { settings: StoreSettings }) {
     typeof window !== "undefined" ? window.location.origin : "";
   const whatsappHref = buildWhatsAppUrl(
     settings.whatsappNumber,
-    buildShortlistInquiry({ items, settings, siteUrl }),
+    buildShortlistInquiry({ items, settings, siteUrl, locale }),
   );
 
   return (
@@ -58,7 +62,7 @@ export function ShortlistDrawer({ settings }: { settings: StoreSettings }) {
         type="button"
         className="absolute inset-0 bg-maroon-950/65 backdrop-blur-sm"
         onClick={closeDrawer}
-        aria-label="বুকিং লিস্ট বন্ধ করুন"
+        aria-label={t("shortlist.close")}
       />
 
       <aside
@@ -70,18 +74,20 @@ export function ShortlistDrawer({ settings }: { settings: StoreSettings }) {
         <div className="flex items-center justify-between border-b border-gold-500/30 bg-maroon-950 px-4 py-4 text-cream-50">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-400">
-              আপনার পছন্দ
+              {t("shortlist.eyebrow")}
             </p>
             <h2
               id="shortlist-title"
               className="font-display text-xl font-bold text-gold-300"
             >
-              বুকিং লিস্ট
+              {t("shortlist.title")}
             </h2>
             <p className="mt-0.5 text-[11px] text-cream-200/70">
               {items.length > 0
-                ? `${items.length}টি গয়না নির্বাচিত`
-                : "এখনো কোনো গয়না নির্বাচন করা হয়নি"}
+                ? t("shortlist.selected", {
+                    count: formatNumber(items.length, locale),
+                  })
+                : t("shortlist.noneSelected")}
             </p>
           </div>
           <button
@@ -89,7 +95,7 @@ export function ShortlistDrawer({ settings }: { settings: StoreSettings }) {
             type="button"
             onClick={closeDrawer}
             className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-500/30 text-gold-300 transition hover:bg-gold-500/10"
-            aria-label="বন্ধ করুন"
+            aria-label={t("common.close")}
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -104,18 +110,17 @@ export function ShortlistDrawer({ settings }: { settings: StoreSettings }) {
               />
             </span>
             <h3 className="font-display text-lg font-bold text-maroon-900">
-              আপনার পছন্দের তালিকা খালি
+              {t("shortlist.emptyTitle")}
             </h3>
             <p className="mt-2 text-sm leading-6 text-ink-soft">
-              গয়নার পাশে হার্ট আইকনে ক্লিক করে পছন্দের গয়না যোগ করুন। তারপর
-              একসাথে WhatsApp-এ বুকিংয়ের অনুরোধ পাঠাতে পারবেন।
+              {t("shortlist.emptyDescription")}
             </p>
             <Link
               href="/products"
               onClick={closeDrawer}
               className="btn-maroon mt-6"
             >
-              গয়নার সংগ্রহ দেখুন
+              {t("shortlist.browse")}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -151,8 +156,13 @@ export function ShortlistDrawer({ settings }: { settings: StoreSettings }) {
                         {item.title}
                       </Link>
                       <p className="mt-0.5 text-[11px] text-ink-soft">
-                        কোড: {item.code}
-                        {item.categoryName ? ` • ${item.categoryName}` : ""}
+                        {t("common.code")}: {item.code}
+                        {item.categoryName
+                          ? ` • ${categoryLabel(
+                              { name: item.categoryName },
+                              locale,
+                            )}`
+                          : ""}
                       </p>
                       {item.weightOrSpec ? (
                         <p className="mt-1 line-clamp-1 text-[11px] text-ink-soft">
@@ -170,7 +180,9 @@ export function ShortlistDrawer({ settings }: { settings: StoreSettings }) {
                       type="button"
                       onClick={() => removeItem(item.id)}
                       className="mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center self-start rounded-full text-ink-soft transition hover:bg-red-50 hover:text-red-700"
-                      aria-label={`${item.title} তালিকা থেকে সরান`}
+                      aria-label={t("shortlist.removeAria", {
+                        name: item.title,
+                      })}
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -181,17 +193,13 @@ export function ShortlistDrawer({ settings }: { settings: StoreSettings }) {
               <button
                 type="button"
                 onClick={() => {
-                  if (
-                    window.confirm(
-                      "আপনি কি বুকিং লিস্টের সব গয়না সরাতে চান?",
-                    )
-                  ) {
+                  if (window.confirm(t("shortlist.removeAllConfirm"))) {
                     clear();
                   }
                 }}
                 className="mt-4 w-full rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-100"
               >
-                সব গয়না সরান
+                {t("shortlist.removeAll")}
               </button>
             </div>
 
@@ -201,8 +209,7 @@ export function ShortlistDrawer({ settings }: { settings: StoreSettings }) {
                   className="mt-0.5 h-4 w-4 shrink-0 text-gold-600"
                   aria-hidden="true"
                 />
-                কোনো অনলাইন পেমেন্ট নেই। আপনার নির্বাচিত গয়নার তালিকা
-                WhatsApp-এ পাঠিয়ে বুকিংয়ের অনুরোধ করুন।
+                {t("shortlist.noPayment")}
               </p>
               <a
                 href={whatsappHref}
@@ -211,14 +218,14 @@ export function ShortlistDrawer({ settings }: { settings: StoreSettings }) {
                 className="btn-maroon w-full"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                WhatsApp-এ বুকিং অনুরোধ পাঠান
+                {t("shortlist.sendWhatsApp")}
               </a>
               <button
                 type="button"
                 onClick={closeDrawer}
                 className="mt-2 w-full rounded-full px-3 py-2 text-xs font-semibold text-maroon-900 transition hover:bg-cream-200/70"
               >
-                আরও গয়না দেখুন
+                {t("shortlist.more")}
               </button>
             </div>
           </>

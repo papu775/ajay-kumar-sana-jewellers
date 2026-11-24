@@ -3,16 +3,24 @@ import Link from "next/link";
 import { ArrowRight, MapPin, Phone, Sparkles } from "lucide-react";
 
 import { Emblem } from "@/components/brand/Emblem";
+import { translate, type Locale } from "@/lib/i18n/dictionary";
 import type { StoreSettings } from "@/lib/types";
 
-export function HeroSection({ settings }: { settings: StoreSettings }) {
+export function HeroSection({
+  settings,
+  locale,
+}: {
+  settings: StoreSettings;
+  locale: Locale;
+}) {
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
   const heroImage = settings.heroBannerUrl || "/images/hero.webp";
 
   return (
     <section className="relative isolate overflow-hidden bg-maroon-950">
       <Image
         src={heroImage}
-        alt="সোনার গয়না পরা বাঙালি নারী ও ঐতিহ্যবাহী গহনার সংগ্রহ"
+        alt={t("hero.imageAlt")}
         fill
         priority
         sizes="100vw"
@@ -26,39 +34,38 @@ export function HeroSection({ settings }: { settings: StoreSettings }) {
           <div className="mb-4 flex items-center justify-center gap-2 lg:justify-start">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-500/35 bg-maroon-950/45 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-gold-300 backdrop-blur">
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-              রাজবলহাট, হুগলি
+              {t("hero.location")}
             </span>
             <span className="hidden items-center gap-1 rounded-full border border-cream-200/20 bg-maroon-950/35 px-3 py-1.5 text-[11px] font-medium text-cream-200/80 backdrop-blur sm:inline-flex">
               <Sparkles className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" />
-              ৩০+ বছরের বিশ্বাস
+              {t("hero.years")}
             </span>
           </div>
 
           <h1 className="font-display text-[2.6rem] font-bold leading-[1.15] tracking-tight sm:text-5xl lg:text-[3.65rem]">
             <span className="text-gold-gradient text-gold-shadow block">
-              অজয় কুমার সানা
+              {t("hero.title1")}
             </span>
             <span className="mt-1 block text-gold-gradient text-gold-shadow">
-              জুয়েলার্স
+              {t("hero.title2")}
             </span>
           </h1>
 
           <div className="mx-auto mt-4 flex items-center justify-center gap-3 lg:mx-0 lg:justify-start">
             <span className="h-px w-10 bg-gold-500/70" />
             <span className="text-[11px] font-medium tracking-[0.18em] text-gold-300/90">
-              বিশ্বাসের গয়না, প্রজন্মের সঙ্গী
+              {t("hero.tagline")}
             </span>
             <span className="h-px w-10 bg-gold-500/70" />
           </div>
 
           <p className="mx-auto mt-5 max-w-md text-base leading-8 text-cream-100/90 sm:text-lg lg:mx-0">
-            সোনার গয়নায় বিশ্বাস ও ঐতিহ্যের একমাত্র ঠিকানা। হলমার্ক সোনার
-            নেকলেস, বালা, কানের দুল, আংটি ও বিয়ের গয়নার বিশাল সংগ্রহ।
+            {t("hero.description")}
           </p>
 
           <div className="mt-7 flex flex-col items-center gap-2.5 sm:flex-row sm:justify-center lg:justify-start">
             <Link href="/products" className="btn-gold w-full sm:w-auto">
-              আমাদের সংগ্রহ দেখুন
+              {t("hero.viewCollection")}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <a
@@ -68,12 +75,12 @@ export function HeroSection({ settings }: { settings: StoreSettings }) {
               className="btn-outline-gold w-full sm:w-auto"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
-              WhatsApp-এ যোগাযোগ
+              {t("hero.contactWhatsApp")}
             </a>
           </div>
 
           <p className="mt-5 text-[11px] font-medium tracking-wide text-cream-200/65">
-            হলমার্ক সোনা • পুরাতন সোনা বদল • সহজ কিস্তি • নিরাপদ ডেলিভারি
+            {t("hero.highlights")}
           </p>
         </div>
       </div>

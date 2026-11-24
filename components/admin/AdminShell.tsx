@@ -8,6 +8,7 @@ import {
   Gem,
   Menu,
   Package,
+  QrCode,
   Settings,
   Tags,
   X,
@@ -15,7 +16,9 @@ import {
 
 import { Emblem } from "@/components/brand/Emblem";
 import { LogoutButton } from "@/components/admin/LogoutButton";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { ADMIN_NAV } from "@/lib/constants";
+import { useT } from "@/lib/i18n/client";
 import { cn } from "@/lib/utils";
 
 const ICONS = {
@@ -34,6 +37,7 @@ export function AdminShell({
   storeName: string;
 }) {
   const pathname = usePathname();
+  const t = useT();
   const [menuState, setMenuState] = useState({
     open: false,
     path: pathname,
@@ -65,13 +69,16 @@ export function AdminShell({
               {storeName}
             </span>
             <span className="mt-0.5 block text-[10px] tracking-wide text-cream-200/55">
-              অ্যাডমিন প্যানেল
+              {t("admin.panel")}
             </span>
           </span>
         </Link>
       </div>
 
-      <nav className="flex-1 space-y-1 px-3 py-4" aria-label="অ্যাডমিন নেভিগেশন">
+      <nav
+        className="flex-1 space-y-1 px-3 py-4"
+        aria-label={t("admin.navAria")}
+      >
         {ADMIN_NAV.map((item) => {
           const Icon = ICONS[item.icon];
           const active =
@@ -90,7 +97,7 @@ export function AdminShell({
               )}
             >
               <Icon className="h-4 w-4" aria-hidden="true" />
-              {item.label}
+              {t(item.labelKey)}
             </Link>
           );
         })}
@@ -104,7 +111,19 @@ export function AdminShell({
         >
           <span className="flex items-center gap-3">
             <Gem className="h-4 w-4" aria-hidden="true" />
-            ওয়েবসাইট দেখুন
+            {t("admin.viewSite")}
+          </span>
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
+
+        <Link
+          href="/qr"
+          target="_blank"
+          className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium text-cream-100/60 transition hover:bg-cream-100/5 hover:text-gold-300"
+        >
+          <span className="flex items-center gap-3">
+            <QrCode className="h-4 w-4" aria-hidden="true" />
+            {t("admin.qr")}
           </span>
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
@@ -112,12 +131,17 @@ export function AdminShell({
 
       <div className="border-t border-gold-500/15 p-3">
         <div className="mb-2 rounded-xl border border-cream-200/10 bg-cream-100/5 px-3 py-2.5">
-          <p className="text-[10px] uppercase tracking-wider text-cream-200/45">
-            লগইন করা আছে
-          </p>
-          <p className="mt-0.5 truncate text-xs font-medium text-cream-100/80">
-            {userEmail || "Admin"}
-          </p>
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[10px] uppercase tracking-wider text-cream-200/45">
+                {t("admin.loggedIn")}
+              </p>
+              <p className="mt-0.5 truncate text-xs font-medium text-cream-100/80">
+                {userEmail || "Admin"}
+              </p>
+            </div>
+            <LanguageSwitcher variant="dark" showLabel={false} />
+          </div>
         </div>
         <LogoutButton />
       </div>
@@ -136,7 +160,7 @@ export function AdminShell({
             type="button"
             className="absolute inset-0 bg-maroon-950/65 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
-            aria-label="অ্যাডমিন মেনু বন্ধ করুন"
+            aria-label={t("admin.menuClose")}
           />
           <div className="absolute left-0 top-0 h-full w-[82%] max-w-xs">
             {sidebar}
@@ -144,7 +168,7 @@ export function AdminShell({
               type="button"
               onClick={() => setMobileOpen(false)}
               className="absolute -right-12 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold-500/30 bg-maroon-950/70 text-gold-300"
-              aria-label="মেনু বন্ধ করুন"
+              aria-label={t("common.close")}
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -158,18 +182,18 @@ export function AdminShell({
             type="button"
             onClick={() => setMobileOpen(true)}
             className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-maroon-900/15 bg-white text-maroon-900"
-            aria-label="অ্যাডমিন মেনু খুলুন"
+            aria-label={t("admin.menuOpen")}
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
           <span className="font-display text-sm font-bold text-maroon-900">
-            অ্যাডমিন প্যানেল
+            {t("admin.panel")}
           </span>
           <Link
             href="/"
             target="_blank"
             className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-maroon-900/15 bg-white text-maroon-900"
-            aria-label="ওয়েবসাইট দেখুন"
+            aria-label={t("admin.viewSite")}
           >
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>

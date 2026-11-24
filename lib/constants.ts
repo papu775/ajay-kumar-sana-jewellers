@@ -1,3 +1,5 @@
+import type { TranslationKey } from "@/lib/i18n/dictionary";
+
 export const STORE_FALLBACKS = {
   storeName: "অজয় কুমার সানা জুয়েলার্স",
   whatsappNumber: "919732457348",
@@ -8,73 +10,89 @@ export const STORE_FALLBACKS = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: "হোম", href: "/" },
-  { label: "গয়নার সংগ্রহ", href: "/products", hasDropdown: true },
-  { label: "বিয়ের গয়না", href: "/products?category=bridal" },
-  { label: "পূজা কালেকশন", href: "/products?category=puja" },
-  { label: "নতুন সংগ্রহ", href: "/products?sort=new" },
-  { label: "বিশেষ অফার", href: "/#offer" },
-  { label: "আমাদের সম্পর্কে", href: "/about" },
-  { label: "যোগাযোগ", href: "/contact" },
-] as const;
+  { key: "nav.home", href: "/" },
+  { key: "nav.collection", href: "/products", hasDropdown: true },
+  { key: "nav.bridal", href: "/products?category=bridal" },
+  { key: "nav.puja", href: "/products?category=puja" },
+  { key: "nav.new", href: "/products?sort=new" },
+  { key: "nav.offer", href: "/#offer" },
+  { key: "nav.about", href: "/about" },
+  { key: "nav.contact", href: "/contact" },
+] as const satisfies ReadonlyArray<{
+  key: TranslationKey;
+  href: string;
+  hasDropdown?: boolean;
+}>;
 
 export const TRUST_ITEMS = [
   {
-    title: "বিশুদ্ধতার নিশ্চয়তা",
-    subtitle: "হলমার্ক সোনা",
+    titleKey: "trust.purity.title",
+    subtitleKey: "trust.purity.subtitle",
     icon: "shield",
   },
   {
-    title: "আধুনিক ও ঐতিহ্যবাহী",
-    subtitle: "ডিজাইন",
+    titleKey: "trust.design.title",
+    subtitleKey: "trust.design.subtitle",
     icon: "gem",
   },
   {
-    title: "পুরাতন সোনা",
-    subtitle: "বদলের সুবিধা",
+    titleKey: "trust.exchange.title",
+    subtitleKey: "trust.exchange.subtitle",
     icon: "refresh",
   },
   {
-    title: "সহজ কিস্তিতে কেনার সুবিধা",
-    subtitle: "(EMI)",
+    titleKey: "trust.emi.title",
+    subtitleKey: "trust.emi.subtitle",
     icon: "card",
   },
   {
-    title: "নিরাপদ ডেলিভারি",
-    subtitle: "(নির্দিষ্ট এলাকায়)",
+    titleKey: "trust.delivery.title",
+    subtitleKey: "trust.delivery.subtitle",
     icon: "truck",
   },
-] as const;
+] as const satisfies ReadonlyArray<{
+  titleKey: TranslationKey;
+  subtitleKey: TranslationKey;
+  icon: string;
+}>;
 
 export const SERVICE_HIGHLIGHTS = [
   {
-    title: "পুরাতন সোনা বদল",
-    description: "পুরোনো গয়না দিয়ে নতুন গয়না নিন",
+    titleKey: "services.exchange.title",
+    descriptionKey: "services.exchange.description",
     icon: "refresh",
   },
   {
-    title: "কাস্টম ডিজাইন",
-    description: "আপনার পছন্দমতো গয়না তৈরি",
+    titleKey: "services.custom.title",
+    descriptionKey: "services.custom.description",
     icon: "scissors",
   },
   {
-    title: "গয়না আগে বুকিং",
-    description: "বিশেষ অনুষ্ঠানের জন্য আগে বুকিং করুন",
+    titleKey: "services.booking.title",
+    descriptionKey: "services.booking.description",
     icon: "calendar",
   },
   {
-    title: "EMI সুবিধা",
-    description: "সহজ কিস্তিতে গয়না কেনার সুযোগ",
+    titleKey: "services.emi.title",
+    descriptionKey: "services.emi.description",
     icon: "card",
   },
-] as const;
+] as const satisfies ReadonlyArray<{
+  titleKey: TranslationKey;
+  descriptionKey: TranslationKey;
+  icon: string;
+}>;
 
 export const TRUST_STATS = [
-  { value: "১০,০০০+", label: "সুখী গ্রাহক", icon: "gem" },
-  { value: "৩০+ বছর", label: "বিশ্বাসের ঐতিহ্য", icon: "crown" },
-  { value: "৫,০০০+", label: "ডিজাইনের সংগ্রহ", icon: "sparkles" },
-  { value: "নিয়মিত", label: "বিশেষ অফার", icon: "users" },
-] as const;
+  { valueKey: "stats.customers.value", labelKey: "stats.customers.label", icon: "gem" },
+  { valueKey: "stats.years.value", labelKey: "stats.years.label", icon: "crown" },
+  { valueKey: "stats.designs.value", labelKey: "stats.designs.label", icon: "sparkles" },
+  { valueKey: "stats.offers.value", labelKey: "stats.offers.label", icon: "users" },
+] as const satisfies ReadonlyArray<{
+  valueKey: TranslationKey;
+  labelKey: TranslationKey;
+  icon: string;
+}>;
 
 export const HOME_CATEGORY_SLUGS = [
   "necklace",
@@ -88,10 +106,14 @@ export const HOME_CATEGORY_SLUGS = [
 export const COLLECTION_SLUGS = ["bridal", "puja"] as const;
 
 export const ADMIN_NAV = [
-  { label: "পণ্য", href: "/admin/products", icon: "package" },
-  { label: "ক্যাটাগরি", href: "/admin/categories", icon: "tags" },
-  { label: "সেটিংস", href: "/admin/settings", icon: "settings" },
-] as const;
+  { labelKey: "adminProducts.title", href: "/admin/products", icon: "package" },
+  { labelKey: "adminCategories.title", href: "/admin/categories", icon: "tags" },
+  { labelKey: "adminSettings.title", href: "/admin/settings", icon: "settings" },
+] as const satisfies ReadonlyArray<{
+  labelKey: TranslationKey;
+  href: string;
+  icon: string;
+}>;
 
 export const CATEGORY_ICON: Record<string, string> = {
   necklace: "necklace",

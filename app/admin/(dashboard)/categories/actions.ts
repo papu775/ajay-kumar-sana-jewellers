@@ -3,15 +3,11 @@
 import { revalidatePath, updateTag } from "next/cache";
 
 import { getAdminUser } from "@/lib/auth";
+import { getTranslator } from "@/lib/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import type { ActionResult } from "@/lib/types";
 import { isValidUuid } from "@/lib/utils";
-import { categorySchema } from "@/lib/validations";
-
-const UNAUTHORIZED: ActionResult = {
-  success: false,
-  message: "আপনার সেশন শেষ হয়েছে। অনুগ্রহ করে আবার লগইন করুন।",
-};
+import { createCategorySchema } from "@/lib/validations";
 
 function revalidateCategoryPaths() {
   updateTag("categories");
@@ -27,9 +23,12 @@ export async function createCategoryAction(
   formData: FormData,
 ): Promise<ActionResult> {
   const user = await getAdminUser();
-  if (!user) return UNAUTHORIZED;
+  const { t } = await getTranslator();
+  if (!user) {
+    return { success: false, message: t("adminActions.sessionExpired") };
+  }
 
-  const parsed = categorySchema.safeParse({
+  const parsed = createCategorySchema(t).safeParse({
     name: String(formData.get("name") ?? ""),
     slug: String(formData.get("slug") ?? ""),
     display_order: Number(formData.get("display_order") ?? 0),
@@ -38,7 +37,7 @@ export async function createCategoryAction(
   if (!parsed.success) {
     return {
       success: false,
-      message: "ক্যাটাগরির তথ্য সঠিক নয়।",
+      message: t("adminActions.categoryDataInvalid"),
       fieldErrors: parsed.error.flatten().fieldErrors,
     };
   }
@@ -57,20 +56,20 @@ export async function createCategoryAction(
     if (error.code === "23505") {
       return {
         success: false,
-        message: "এই স্লাগটি আগে থেকেই ব্যবহৃত হয়েছে। অন্য স্লাগ দিন।",
-        fieldErrors: { slug: ["এই স্লাগটি ইতিমধ্যে ব্যবহৃত হয়েছে"] },
+        message: t("adminActions.duplicateSlug"),
+        fieldErrors: { slug: [t("adminActions.duplicateSlugField")] },
       };
     }
 
     return {
       success: false,
-      message: "ক্যাটাগরি যোগ করা যায়নি। আবার চেষ্টা করুন।",
+      message: t("adminActions.categoryAddFailed"),
     };
   }
 
   revalidateCategoryPaths();
 
-  return { success: true, message: "নতুন ক্যাটাগরি যোগ করা হয়েছে।" };
+  return { success: true, message: t("adminActions.categoryAdded") };
 }
 
 export async function toggleCategoryAction(
@@ -78,10 +77,13 @@ export async function toggleCategoryAction(
   nextValue: boolean,
 ): Promise<ActionResult> {
   const user = await getAdminUser();
-  if (!user) return UNAUTHORIZED;
+  const { t } = await getTranslator();
+  if (!user) {
+    return { success: false, message: t("adminActions.sessionExpired") };
+  }
 
   if (!isValidUuid(id)) {
-    return { success: false, message: "ক্যাটাগরির আইডি সঠিক নয়।" };
+    return { success: false, message: t("adminActions.invalidCategoryId") };
   }
 
   const supabase = await createClient();
@@ -94,7 +96,7 @@ export async function toggleCategoryAction(
     console.error("toggleCategoryAction:", error.message);
     return {
       success: false,
-      message: "ক্যাটাগরির অবস্থা পরিবর্তন করা যায়নি।",
+      message: t("adminActions.categoryToggleFailed"),
     };
   }
 
@@ -103,8 +105,8 @@ export async function toggleCategoryAction(
   return {
     success: true,
     message: nextValue
-      ? "ক্যাটাগরিটি এখন দৃশ্যমান।"
-      : "ক্যাটাগরিটি লুকানো হয়েছে।",
+      ? t("adminActions.categoryVisible")
+      : t("adminActions.categoryHidden"),
   };
 }
 
@@ -113,10 +115,13 @@ export async function moveCategoryAction(
   direction: "up" | "down",
 ): Promise<ActionResult> {
   const user = await getAdminUser();
-  if (!user) return UNAUTHORIZED;
+  const { t } = await getTranslator();
+  if (!user) {
+    return { success: false, message: t("adminActions.sessionExpired") };
+  }
 
   if (!isValidUuid(id)) {
-    return { success: false, message: "ক্যাটাগরির আইডি সঠিক নয়।" };
+    return { success: false, message: t("adminActions.invalidCategoryId") };
   }
 
   const supabase = await createClient();
@@ -128,14 +133,17 @@ export async function moveCategoryAction(
 
   if (error || !categories) {
     console.error("moveCategoryAction:", error?.message);
-    return { success: false, message: "ক্যাটাগরি তালিকা পাওয়া যায়নি।" };
+    return {
+      success: false,
+      message: t("adminActions.categoryListFailed"),
+    };
   }
 
   const index = categories.findIndex((category) => category.id === id);
   const targetIndex = direction === "up" ? index - 1 : index + 1;
 
   if (index === -1 || targetIndex < 0 || targetIndex >= categories.length) {
-    return { success: false, message: "এই দিকে সরানো সম্ভব নয়।" };
+    return { success: false, message: t("adminActions.moveBoundary") };
   }
 
   // Normalize all orders first so duplicate/null values cannot block the swap.
@@ -154,7 +162,10 @@ export async function moveCategoryAction(
 
   if (firstError) {
     console.error("moveCategoryAction first:", firstError.message);
-    return { success: false, message: "ক্রম পরিবর্তন করা যায়নি।" };
+    return {
+      success: false,
+      message: t("adminActions.categoryMoveFailed"),
+    };
   }
 
   const { error: secondError } = await supabase
@@ -164,7 +175,10 @@ export async function moveCategoryAction(
 
   if (secondError) {
     console.error("moveCategoryAction second:", secondError.message);
-    return { success: false, message: "ক্রম পরিবর্তন করা যায়নি।" };
+    return {
+      success: false,
+      message: t("adminActions.categoryMoveFailed"),
+    };
   }
 
   // Persist normalized positions if the list originally had duplicates.
@@ -187,15 +201,18 @@ export async function moveCategoryAction(
 
   revalidateCategoryPaths();
 
-  return { success: true, message: "ক্রম আপডেট করা হয়েছে।" };
+  return { success: true, message: t("adminActions.categoryOrderUpdated") };
 }
 
 export async function deleteCategoryAction(id: string): Promise<ActionResult> {
   const user = await getAdminUser();
-  if (!user) return UNAUTHORIZED;
+  const { t } = await getTranslator();
+  if (!user) {
+    return { success: false, message: t("adminActions.sessionExpired") };
+  }
 
   if (!isValidUuid(id)) {
-    return { success: false, message: "ক্যাটাগরির আইডি সঠিক নয়।" };
+    return { success: false, message: t("adminActions.invalidCategoryId") };
   }
 
   const supabase = await createClient();
@@ -207,14 +224,16 @@ export async function deleteCategoryAction(id: string): Promise<ActionResult> {
 
   if (countError) {
     console.error("deleteCategoryAction count:", countError.message);
-    return { success: false, message: "ক্যাটাগরি ব্যবহারের তথ্য পাওয়া যায়নি।" };
+    return {
+      success: false,
+      message: t("adminActions.categoryUsageFailed"),
+    };
   }
 
   if ((count ?? 0) > 0) {
     return {
       success: false,
-      message:
-        "এই ক্যাটাগরিতে পণ্য রয়েছে। আগে পণ্যগুলো অন্য ক্যাটাগরিতে সরান বা মুছে ফেলুন।",
+      message: t("adminActions.categoryHasProducts"),
     };
   }
 
@@ -222,10 +241,13 @@ export async function deleteCategoryAction(id: string): Promise<ActionResult> {
 
   if (error) {
     console.error("deleteCategoryAction:", error.message);
-    return { success: false, message: "ক্যাটাগরি মোছা যায়নি।" };
+    return {
+      success: false,
+      message: t("adminActions.categoryDeleteFailed"),
+    };
   }
 
   revalidateCategoryPaths();
 
-  return { success: true, message: "ক্যাটাগরি মুছে ফেলা হয়েছে।" };
+  return { success: true, message: t("adminActions.categoryDeleted") };
 }

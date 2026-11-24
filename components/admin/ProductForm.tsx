@@ -12,9 +12,10 @@ import {
 
 import { ImageUploader } from "@/components/admin/ImageUploader";
 import { saveProductAction } from "@/app/admin/(dashboard)/products/actions";
+import { useT } from "@/lib/i18n/client";
 import { uploadImage, removeUploadedImage } from "@/lib/upload";
 import type { ActionResult, Category, Product } from "@/lib/types";
-import { productSchema } from "@/lib/validations";
+import { createProductSchema } from "@/lib/validations";
 
 type ProductFormProps = {
   categories: Category[];
@@ -37,6 +38,7 @@ export function ProductForm({
   initialProduct,
   mode,
 }: ProductFormProps) {
+  const t = useT();
   const [state, formAction, isPending] = useActionState(
     saveProductAction,
     initialState,
@@ -85,7 +87,7 @@ export function ProductForm({
         ? previewUrl || "pending"
         : "";
 
-    const provisional = productSchema.safeParse({
+    const provisional = createProductSchema(t).safeParse({
       title: String(formData.get("title") ?? ""),
       code: String(formData.get("code") ?? ""),
       category_id: String(formData.get("category_id") ?? ""),
@@ -103,7 +105,7 @@ export function ProductForm({
     }
 
     if (!imageFile && !previewUrl) {
-      setLocalErrors({ image_url: ["গয়নার ছবি আপলোড করুন"] });
+      setLocalErrors({ image_url: [t("productForm.imageRequired")] });
       return;
     }
 
@@ -114,7 +116,7 @@ export function ProductForm({
       setUploading(true);
 
       try {
-        const uploaded = await uploadImage(imageFile, "products");
+        const uploaded = await uploadImage(imageFile, "products", t);
         imageUrl = uploaded.url;
         uploadedPath = uploaded.path;
         setPreviewUrl(uploaded.url);
@@ -122,7 +124,7 @@ export function ProductForm({
         setUploadError(
           error instanceof Error
             ? error.message
-            : "ছবি আপলোড করা যায়নি। আবার চেষ্টা করুন।",
+            : t("upload.failed"),
         );
         setUploading(false);
         return;
@@ -132,7 +134,7 @@ export function ProductForm({
     }
 
     if (!imageUrl) {
-      setLocalErrors({ image_url: ["গয়নার ছবি আপলোড করুন"] });
+      setLocalErrors({ image_url: [t("productForm.imageRequired")] });
       return;
     }
 
@@ -163,19 +165,21 @@ export function ProductForm({
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon-800 transition hover:text-maroon-700"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            পণ্যের তালিকায় ফিরুন
+            {t("productForm.back")}
           </Link>
           <h1 className="mt-2 font-display text-2xl font-bold text-maroon-900 sm:text-3xl">
-            {mode === "create" ? "নতুন পণ্য যোগ করুন" : "পণ্য সম্পাদনা করুন"}
+            {mode === "create"
+              ? t("productForm.createTitle")
+              : t("productForm.editTitle")}
           </h1>
           <p className="mt-1 text-xs text-ink-soft">
-            বাংলায় গয়নার তথ্য দিন। ছবি স্বয়ংক্রিয়ভাবে অপ্টিমাইজ হবে।
+            {t("productForm.description")}
           </p>
         </div>
 
         <div className="flex gap-2">
           <Link href="/admin/products" className="btn-ghost">
-            বাতিল
+            {t("productForm.cancel")}
           </Link>
           <button
             type="submit"
@@ -187,7 +191,7 @@ export function ProductForm({
             ) : (
               <Save className="h-4 w-4" aria-hidden="true" />
             )}
-            {uploading ? "ছবি আপলোড হচ্ছে..." : "সংরক্ষণ করুন"}
+            {uploading ? t("productForm.uploading") : t("productForm.save")}
           </button>
         </div>
       </div>
@@ -208,7 +212,7 @@ export function ProductForm({
       {state.success ? (
         <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-xs font-medium text-emerald-800">
           <Check className="h-4 w-4" aria-hidden="true" />
-          {state.message || "সফলভাবে সংরক্ষণ হয়েছে।"}
+          {state.message || t("productForm.saved")}
         </div>
       ) : null}
 
@@ -216,20 +220,21 @@ export function ProductForm({
         <div className="space-y-4">
           <section className="admin-card p-4 sm:p-5">
             <h2 className="font-display text-base font-bold text-maroon-900">
-              মূল তথ্য
+              {t("productForm.basicInfo")}
             </h2>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label htmlFor="product-title" className="label-lux">
-                  গয়নার নাম <span className="text-red-600">*</span>
+                  {t("productForm.titleLabel")}{" "}
+                  <span className="text-red-600">*</span>
                 </label>
                 <input
                   id="product-title"
                   name="title"
                   defaultValue={initialProduct?.title ?? ""}
                   className="input-lux"
-                  placeholder="যেমন: রাজকীয় সোনার নেকলেস"
+                  placeholder={t("productForm.titlePlaceholder")}
                   aria-invalid={Boolean(
                     fieldError(state, localErrors, "title"),
                   )}
@@ -249,7 +254,8 @@ export function ProductForm({
 
               <div>
                 <label htmlFor="product-code" className="label-lux">
-                  প্রোডাক্ট কোড <span className="text-red-600">*</span>
+                  {t("productForm.codeLabel")}{" "}
+                  <span className="text-red-600">*</span>
                 </label>
                 <input
                   id="product-code"
@@ -271,15 +277,14 @@ export function ProductForm({
                     {fieldError(state, localErrors, "code")}
                   </p>
                 ) : (
-                  <p className="hint-lux">
-                    ইংরেজি অক্ষর, সংখ্যা ও হাইফেন ব্যবহার করুন।
-                  </p>
+                  <p className="hint-lux">{t("productForm.codeHint")}</p>
                 )}
               </div>
 
               <div>
                 <label htmlFor="product-category" className="label-lux">
-                  ক্যাটাগরি <span className="text-red-600">*</span>
+                  {t("productForm.categoryLabel")}{" "}
+                  <span className="text-red-600">*</span>
                 </label>
                 <select
                   id="product-category"
@@ -291,7 +296,7 @@ export function ProductForm({
                   )}
                   disabled={busy}
                 >
-                  <option value="">ক্যাটাগরি নির্বাচন করুন</option>
+                  <option value="">{t("productForm.categoryPlaceholder")}</option>
                   {categories.map((category) => (
                     <option key={category.id} value={category.id}>
                       {category.name} ({category.slug})
@@ -307,14 +312,14 @@ export function ProductForm({
 
               <div>
                 <label htmlFor="product-spec" className="label-lux">
-                  ওজন / স্পেসিফিকেশন
+                  {t("productForm.specLabel")}
                 </label>
                 <input
                   id="product-spec"
                   name="weight_or_spec"
                   defaultValue={initialProduct?.weight_or_spec ?? ""}
                   className="input-lux"
-                  placeholder="২২ ক্যারেট হলমার্ক সোনা • ওজন ১৮.৫ গ্রাম"
+                  placeholder={t("productForm.specPlaceholder")}
                   disabled={busy}
                 />
                 {fieldError(state, localErrors, "weight_or_spec") ? (
@@ -326,14 +331,14 @@ export function ProductForm({
 
               <div>
                 <label htmlFor="product-price" className="label-lux">
-                  মূল্য নোট
+                  {t("productForm.priceLabel")}
                 </label>
                 <input
                   id="product-price"
                   name="price_note"
                   defaultValue={initialProduct?.price_note ?? ""}
                   className="input-lux"
-                  placeholder="₹১,২০,০০০ (আনুমানিক)"
+                  placeholder={t("productForm.pricePlaceholder")}
                   disabled={busy}
                 />
                 {fieldError(state, localErrors, "price_note") ? (
@@ -341,23 +346,20 @@ export function ProductForm({
                     {fieldError(state, localErrors, "price_note")}
                   </p>
                 ) : (
-                  <p className="hint-lux">
-                    এটি কার্ডে দেখানো হবে। খালি রাখলে “মূল্য জানতে যোগাযোগ
-                    করুন” দেখাবে।
-                  </p>
+                  <p className="hint-lux">{t("productForm.priceHint")}</p>
                 )}
               </div>
 
               <div className="sm:col-span-2">
                 <label htmlFor="product-description" className="label-lux">
-                  বিবরণ
+                  {t("productForm.descriptionLabel")}
                 </label>
                 <textarea
                   id="product-description"
                   name="description"
                   defaultValue={initialProduct?.description ?? ""}
                   className="textarea-lux min-h-36"
-                  placeholder="গয়নার ডিজাইন, কারিগরি, উপাদান ও অন্যান্য তথ্য লিখুন..."
+                  placeholder={t("productForm.descriptionPlaceholder")}
                   disabled={busy}
                 />
                 {fieldError(state, localErrors, "description") ? (
@@ -371,7 +373,7 @@ export function ProductForm({
 
           <section className="admin-card p-4 sm:p-5">
             <h2 className="font-display text-base font-bold text-maroon-900">
-              প্রকাশ ও স্টক
+              {t("productForm.publishing")}
             </h2>
             <div className="mt-3 space-y-3">
               <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-maroon-900/10 bg-cream-50 p-3 transition hover:border-gold-500/35">
@@ -384,10 +386,10 @@ export function ProductForm({
                 />
                 <span>
                   <span className="block text-sm font-semibold text-maroon-900">
-                    স্টকে আছে
+                    {t("productForm.availableTitle")}
                   </span>
                   <span className="mt-0.5 block text-[11px] text-ink-soft">
-                    বন্ধ রাখলে পণ্যটি পাবলিক ওয়েবসাইটে দেখাবে না।
+                    {t("productForm.availableDescription")}
                   </span>
                 </span>
               </label>
@@ -402,10 +404,10 @@ export function ProductForm({
                 />
                 <span>
                   <span className="block text-sm font-semibold text-maroon-900">
-                    বিশেষ গয়না হিসেবে দেখান
+                    {t("productForm.featuredTitle")}
                   </span>
                   <span className="mt-0.5 block text-[11px] text-ink-soft">
-                    হোমপেজের “বিশেষভাবে নির্বাচিত” বিভাগে দেখাবে।
+                    {t("productForm.featuredDescription")}
                   </span>
                 </span>
               </label>
@@ -416,11 +418,11 @@ export function ProductForm({
         <aside className="space-y-4">
           <section className="admin-card p-4 sm:p-5">
             <h2 className="font-display text-base font-bold text-maroon-900">
-              গয়নার ছবি <span className="text-red-600">*</span>
+              {t("productForm.imageTitle")}{" "}
+              <span className="text-red-600">*</span>
             </h2>
             <p className="mt-1 text-[11px] leading-5 text-ink-soft">
-              পরিষ্কার, ভালো আলোর ছবি দিন। ছবি আপলোডের আগে স্বয়ংক্রিয়ভাবে
-              WebP-তে কম্প্রেস হবে।
+              {t("productForm.imageDescription")}
             </p>
             <div className="mt-3">
               <ImageUploader
@@ -438,11 +440,13 @@ export function ProductForm({
           </section>
 
           <section className="rounded-2xl border border-gold-500/25 bg-cream-100/70 p-4 text-[11px] leading-5 text-ink-soft">
-            <p className="font-semibold text-maroon-900">টিপস</p>
+            <p className="font-semibold text-maroon-900">
+              {t("productForm.tipsTitle")}
+            </p>
             <ul className="mt-1.5 list-disc space-y-1 pl-4">
-              <li>প্রোডাক্ট কোড ইউনিক হতে হবে।</li>
-              <li>বাংলায় নাম ও বিবরণ দিলে গ্রাহক সহজে বুঝতে পারবেন।</li>
-              <li>ছবির পটভূমি গাঢ় হলে সোনার রং আরও ফুটে ওঠে।</li>
+              <li>{t("productForm.tip1")}</li>
+              <li>{t("productForm.tip2")}</li>
+              <li>{t("productForm.tip3")}</li>
             </ul>
           </section>
         </aside>

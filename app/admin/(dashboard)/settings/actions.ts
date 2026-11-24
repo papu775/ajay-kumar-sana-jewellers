@@ -3,23 +3,25 @@
 import { revalidatePath, updateTag } from "next/cache";
 
 import { getAdminUser } from "@/lib/auth";
+import { getTranslator } from "@/lib/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import type { ActionResult } from "@/lib/types";
-import { settingsSchema } from "@/lib/validations";
+import { createSettingsSchema } from "@/lib/validations";
 
 export async function updateSettingsAction(
   _previousState: ActionResult,
   formData: FormData,
 ): Promise<ActionResult> {
   const user = await getAdminUser();
+  const { t } = await getTranslator();
   if (!user) {
     return {
       success: false,
-      message: "আপনার সেশন শেষ হয়েছে। অনুগ্রহ করে আবার লগইন করুন।",
+      message: t("adminActions.sessionExpired"),
     };
   }
 
-  const parsed = settingsSchema.safeParse({
+  const parsed = createSettingsSchema(t).safeParse({
     store_name: String(formData.get("store_name") ?? ""),
     whatsapp_number: String(formData.get("whatsapp_number") ?? ""),
     opening_hours: String(formData.get("opening_hours") ?? ""),
@@ -31,7 +33,7 @@ export async function updateSettingsAction(
   if (!parsed.success) {
     return {
       success: false,
-      message: "কিছু তথ্য সঠিক নয়। নিচের ত্রুটিগুলো দেখুন।",
+      message: t("adminActions.formInvalid"),
       fieldErrors: parsed.error.flatten().fieldErrors,
     };
   }
@@ -55,7 +57,7 @@ export async function updateSettingsAction(
     console.error("updateSettingsAction:", error.message);
     return {
       success: false,
-      message: "সেটিংস সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।",
+      message: t("adminActions.settingsSaveFailed"),
     };
   }
 
@@ -64,5 +66,5 @@ export async function updateSettingsAction(
   revalidatePath("/admin/settings");
   revalidatePath("/contact");
 
-  return { success: true, message: "দোকানের সেটিংস সংরক্ষণ করা হয়েছে।" };
+  return { success: true, message: t("adminActions.settingsSaved") };
 }

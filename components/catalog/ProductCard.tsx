@@ -4,18 +4,27 @@ import { ArrowUpRight, Sparkles } from "lucide-react";
 
 import { AddToShortlistButton } from "@/components/catalog/AddToShortlistButton";
 import { PRODUCT_IMAGE_FALLBACK } from "@/lib/constants";
+import {
+  categoryLabel,
+  translate,
+  type Locale,
+} from "@/lib/i18n/dictionary";
 import type { ProductWithCategory, ShortlistItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export function ProductCard({
   product,
+  locale,
   priority = false,
   className,
 }: {
   product: ProductWithCategory;
+  locale: Locale;
   priority?: boolean;
   className?: string;
 }) {
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+
   const shortlistItem: ShortlistItem = {
     id: product.id,
     title: product.title,
@@ -37,7 +46,7 @@ export function ProductCard({
         <Link
           href={`/products/${product.id}`}
           className="absolute inset-0"
-          aria-label={`${product.title} বিস্তারিত দেখুন`}
+          aria-label={`${product.title} — ${t("common.details")}`}
         >
           <Image
             src={product.image_url || PRODUCT_IMAGE_FALLBACK}
@@ -55,11 +64,13 @@ export function ProductCard({
             {product.is_featured ? (
               <span className="badge-gold bg-cream-50/95 shadow-sm">
                 <Sparkles className="h-3 w-3" aria-hidden="true" />
-                বিশেষ
+                {t("common.featured")}
               </span>
             ) : null}
             {!product.is_available ? (
-              <span className="badge-muted bg-cream-50/95">স্টকে নেই</span>
+              <span className="badge-muted bg-cream-50/95">
+                {t("common.outOfStock")}
+              </span>
             ) : null}
           </div>
           <div className="pointer-events-auto">
@@ -71,7 +82,7 @@ export function ProductCard({
       <div className="flex flex-1 flex-col p-3.5 sm:p-4">
         {product.category ? (
           <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-700">
-            {product.category.name}
+            {categoryLabel(product.category, locale)}
           </p>
         ) : null}
 
@@ -85,7 +96,7 @@ export function ProductCard({
         </h3>
 
         <p className="mt-1 text-[11px] text-ink-soft">
-          কোড: {product.code}
+          {t("common.code")}: {product.code}
         </p>
 
         {product.weight_or_spec ? (
@@ -96,13 +107,13 @@ export function ProductCard({
 
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
           <p className="text-xs font-bold text-maroon-800 sm:text-sm">
-            {product.price_note || "মূল্য জানতে যোগাযোগ করুন"}
+            {product.price_note || t("common.contactForPrice")}
           </p>
           <Link
             href={`/products/${product.id}`}
             className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-semibold text-maroon-900 transition hover:text-maroon-700"
           >
-            বিস্তারিত
+            {t("common.details")}
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>

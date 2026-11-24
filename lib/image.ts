@@ -1,3 +1,5 @@
+import type { Translator } from "@/lib/i18n/dictionary";
+
 export const MAX_IMAGE_INPUT_BYTES = 8 * 1024 * 1024;
 export const MAX_IMAGE_OUTPUT_BYTES = 300 * 1024;
 
@@ -7,13 +9,23 @@ export function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-export function validateImageFile(file: File): string | null {
+export function validateImageFile(
+  file: File,
+  t?: Translator,
+): string | null {
   if (!file.type.startsWith("image/")) {
-    return "শুধু ছবি ফাইল আপলোড করুন (JPG, PNG বা WebP)।";
+    return (
+      t?.("validation.image.type") ??
+      "শুধু ছবি ফাইল আপলোড করুন (JPG, PNG বা WebP)।"
+    );
   }
 
   if (file.size > MAX_IMAGE_INPUT_BYTES) {
-    return `ছবির সাইজ ${formatBytes(MAX_IMAGE_INPUT_BYTES)}-এর কম হতে হবে।`;
+    return (
+      t?.("validation.image.size", {
+        size: formatBytes(MAX_IMAGE_INPUT_BYTES),
+      }) ?? `ছবির সাইজ ${formatBytes(MAX_IMAGE_INPUT_BYTES)}-এর কম হতে হবে।`
+    );
   }
 
   return null;
@@ -23,8 +35,11 @@ export function validateImageFile(file: File): string | null {
  * Compresses an image in the browser to a small WebP/JPEG before upload.
  * `browser-image-compression` is loaded lazily to keep the initial bundle small.
  */
-export async function compressImage(file: File): Promise<File> {
-  const validationError = validateImageFile(file);
+export async function compressImage(
+  file: File,
+  t?: Translator,
+): Promise<File> {
+  const validationError = validateImageFile(file, t);
   if (validationError) throw new Error(validationError);
 
   if (
@@ -59,7 +74,8 @@ export async function compressImage(file: File): Promise<File> {
 
   if (compressed.size > MAX_IMAGE_OUTPUT_BYTES) {
     throw new Error(
-      "ছবিটি ৩০০ KB-এর মধ্যে আনা যায়নি। অনুগ্রহ করে ছোট বা কম রেজোলিউশনের ছবি দিন।",
+      t?.("validation.image.compressFailed") ??
+        "ছবিটি ৩০০ KB-এর মধ্যে আনা যায়নি। অনুগ্রহ করে ছোট বা কম রেজোলিউশনের ছবি দিন।",
     );
   }
 

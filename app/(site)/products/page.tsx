@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ChevronRight, Gem, SearchX } from "lucide-react";
+import { ChevronRight, Feather, Gem, SearchX } from "lucide-react";
 
 import { CategoryFilter } from "@/components/catalog/CategoryFilter";
 import { ProductCard } from "@/components/catalog/ProductCard";
@@ -11,14 +11,24 @@ import {
   getActiveCategories,
   getProducts,
 } from "@/lib/data/public";
-import { toBengaliDigits } from "@/lib/utils";
+import {
+  categoryLabel,
+  formatNumber,
+  translate,
+  type Locale,
+} from "@/lib/i18n/dictionary";
+import { getLocale } from "@/lib/i18n/server";
+import { getPhoneticMatch, expandSearchQuery } from "@/lib/phonetic";
 
-export const metadata: Metadata = {
-  title: "গয়নার সংগ্রহ",
-  description:
-    "অজয় কুমার সানা জুয়েলার্সের সোনার নেকলেস, বালা, কানের দুল, আংটি, চুড়ি, মঙ্গলসূত্র, বিয়ের গয়না ও পূজা কালেকশন দেখুন।",
-  alternates: { canonical: "/products" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+
+  return {
+    title: translate(locale, "products.title"),
+    description: translate(locale, "products.description"),
+    alternates: { canonical: "/products" },
+  };
+}
 
 type ProductsSearchParams = Promise<{
   [key: string]: string | string[] | undefined;
@@ -38,43 +48,52 @@ export default function ProductsPage({
 }) {
   return (
     <div className="bg-cream-50">
-      <div className="border-b border-gold-500/20 bg-cream-motif">
-        <div className="container-lux py-8 sm:py-10">
-          <nav
-            aria-label="ব্রেডক্রাম্ব"
-            className="mb-3 flex items-center gap-1.5 text-[11px] text-ink-soft"
-          >
-            <Link href="/" className="transition hover:text-maroon-800">
-              হোম
-            </Link>
-            <ChevronRight className="h-3 w-3" aria-hidden="true" />
-            <span className="font-semibold text-maroon-900">গয়নার সংগ্রহ</span>
-          </nav>
-
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <div className="mb-2 flex items-center gap-2">
-                <Gem className="h-5 w-5 text-gold-600" aria-hidden="true" />
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700">
-                  Ajay Kumar Sana Jewellers
-                </span>
-              </div>
-              <h1 className="font-display text-3xl font-bold tracking-tight text-maroon-900 sm:text-4xl">
-                আমাদের গয়নার সংগ্রহ
-              </h1>
-              <p className="mt-2 max-w-2xl text-sm leading-7 text-ink-soft">
-                হলমার্ক সোনার ঐতিহ্যবাহী ও আধুনিক ডিজাইনের সম্পূর্ণ সংগ্রহ।
-                ক্যাটাগরি, নাম বা কোড দিয়ে আপনার পছন্দের গয়না খুঁজে নিন।
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
+      <ProductsHeader />
       <div className="container-lux py-8 sm:py-10">
         <Suspense fallback={<CatalogLoading />}>
           <CatalogResults searchParams={searchParams} />
         </Suspense>
+      </div>
+    </div>
+  );
+}
+
+async function ProductsHeader() {
+  const locale = await getLocale();
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+
+  return (
+    <div className="border-b border-gold-500/20 bg-cream-motif">
+      <div className="container-lux py-8 sm:py-10">
+        <nav
+          aria-label={t("common.breadcrumbAria")}
+          className="mb-3 flex items-center gap-1.5 text-[11px] text-ink-soft"
+        >
+          <Link href="/" className="transition hover:text-maroon-800">
+            {t("products.breadcrumbHome")}
+          </Link>
+          <ChevronRight className="h-3 w-3" aria-hidden="true" />
+          <span className="font-semibold text-maroon-900">
+            {t("products.breadcrumbCurrent")}
+          </span>
+        </nav>
+
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <div className="mb-2 flex items-center gap-2">
+              <Gem className="h-5 w-5 text-gold-600" aria-hidden="true" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700">
+                {t("products.eyebrow")}
+              </span>
+            </div>
+            <h1 className="font-display text-3xl font-bold tracking-tight text-maroon-900 sm:text-4xl">
+              {t("products.title")}
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm leading-7 text-ink-soft">
+              {t("products.description")}
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -86,57 +105,110 @@ async function CatalogResults({
   searchParams: ProductsSearchParams;
 }) {
   const params = await searchParams;
+  const locale = await getLocale();
+  const t = (
+    key: Parameters<typeof translate>[1],
+    values?: Record<string, string | number>,
+  ) => translate(locale, key, values);
   const query = readParam(params.q)?.trim() ?? "";
   const categorySlug = readParam(params.category)?.trim() ?? "";
   const sort = readParam(params.sort) === "featured" ? "featured" : "new";
   const featured = readParam(params.featured) === "1";
+  const daily = readParam(params.daily) === "1";
 
   const categories = await getActiveCategories();
   const activeCategory = categorySlug
     ? categories.find((category) => category.slug === categorySlug)
     : undefined;
 
+  const phonetic = getPhoneticMatch(query, locale);
+  const queries = expandSearchQuery(query, locale);
+
   const products = await getProducts({
     categoryId: activeCategory?.id ?? null,
     query,
+    queries,
     sort,
     featured,
+    dailyWear: daily,
     limit: 100,
   });
 
-  const hasFilters = Boolean(query || categorySlug || featured);
-  const resultLabel =
-    products.length === 1
-      ? "১টি গয়না পাওয়া গেছে"
-      : `${toBengaliDigits(products.length)}টি গয়না পাওয়া গেছে`;
+  const hasFilters = Boolean(query || categorySlug || featured || daily);
+  const narrowedDaily = daily && Boolean(query || categorySlug || featured);
+  const resultLabel = daily
+    ? t("products.resultCountDaily", {
+        count: formatNumber(products.length, locale),
+      })
+    : t("products.resultCount", {
+        count: formatNumber(products.length, locale),
+      });
 
   return (
     <div className="space-y-5">
       <div className="flex flex-col gap-4 rounded-2xl border border-gold-500/20 bg-cream-50 p-3 shadow-[0_16px_40px_-34px_rgba(74,4,4,0.5)] sm:p-4">
         <CategoryFilter
           categories={categories}
+          locale={locale}
           activeSlug={activeCategory?.slug}
           query={query}
           sort={sort}
           featured={featured}
+          daily={daily}
         />
+
+        {daily ? (
+          <p className="flex items-start gap-2 rounded-xl border border-gold-500/25 bg-gold-500/8 px-3 py-2.5 text-[11px] leading-5 text-maroon-800">
+            <Feather
+              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-700"
+              aria-hidden="true"
+            />
+            {t("products.dailyInfo")}
+          </p>
+        ) : null}
+
+        {phonetic?.bengali ? (
+          <p className="flex flex-wrap items-center gap-2 rounded-xl border border-gold-500/25 bg-cream-100/70 px-3 py-2.5 text-[11px] leading-5 text-maroon-900">
+            <span className="font-semibold text-gold-700">
+              {t("products.phoneticPrefix")}:
+            </span>
+            <span>
+              {t("products.phoneticHint", {
+                query: phonetic.original,
+                bengali: phonetic.bengali,
+              })}
+            </span>
+            <Link
+              href={`/products?q=${encodeURIComponent(phonetic.bengali)}`}
+              className="font-semibold text-maroon-800 underline decoration-gold-500/50 underline-offset-4 transition hover:text-maroon-700"
+            >
+              {t("products.phoneticAction", { bengali: phonetic.bengali })}
+            </Link>
+          </p>
+        ) : null}
 
         <div className="flex flex-col justify-between gap-3 border-t border-gold-500/15 pt-3 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-2 text-xs text-ink-soft">
             <span className="font-semibold text-maroon-900">{resultLabel}</span>
             {query ? (
               <span className="rounded-full bg-cream-200/70 px-2.5 py-1">
-                খোঁজ: “{query}”
+                {t("products.searchChip", { query })}
               </span>
             ) : null}
             {activeCategory ? (
               <span className="rounded-full bg-cream-200/70 px-2.5 py-1">
-                {activeCategory.name}
+                {categoryLabel(activeCategory, locale)}
               </span>
             ) : null}
             {featured ? (
               <span className="rounded-full bg-gold-500/15 px-2.5 py-1 text-gold-700">
-                বিশেষ গয়না
+                {t("products.featuredChip")}
+              </span>
+            ) : null}
+            {daily ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-gold-500/15 px-2.5 py-1 text-gold-700">
+                <Feather className="h-3 w-3" aria-hidden="true" />
+                {t("products.dailyChip")}
               </span>
             ) : null}
             {hasFilters ? (
@@ -144,7 +216,7 @@ async function CatalogResults({
                 href="/products"
                 className="font-semibold text-maroon-800 underline decoration-gold-500/50 underline-offset-4 transition hover:text-maroon-700"
               >
-                ফিল্টার মুছুন
+                {t("products.clearFilters")}
               </Link>
             ) : null}
           </div>
@@ -154,32 +226,60 @@ async function CatalogResults({
             query={query || undefined}
             category={activeCategory?.slug}
             featured={featured}
+            daily={daily}
           />
         </div>
       </div>
 
       {products.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-gold-500/25 bg-cream-50 px-6 py-16 text-center">
-          <span className="mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-gold-500/30 bg-cream-100">
-            <SearchX className="h-7 w-7 text-gold-600" aria-hidden="true" />
-          </span>
-          <h2 className="font-display text-xl font-bold text-maroon-900">
-            কোনো গয়না পাওয়া যায়নি
-          </h2>
-          <p className="mt-2 max-w-md text-sm leading-6 text-ink-soft">
-            আপনার খোঁজা নাম, কোড বা ক্যাটাগরিতে কোনো গয়না নেই। অন্য কিছু দিয়ে
-            খুঁজুন অথবা সম্পূর্ণ সংগ্রহ দেখুন।
-          </p>
-          <Link href="/products" className="btn-maroon mt-6">
-            সম্পূর্ণ সংগ্রহ দেখুন
-          </Link>
-        </div>
+        daily ? (
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-gold-500/25 bg-cream-50 px-6 py-16 text-center">
+            <span className="mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-gold-500/30 bg-cream-100">
+              <Feather className="h-7 w-7 text-gold-600" aria-hidden="true" />
+            </span>
+            <h2 className="font-display text-xl font-bold text-maroon-900">
+              {t("products.emptyDailyTitle")}
+            </h2>
+            <p className="mt-2 max-w-md text-sm leading-6 text-ink-soft">
+              {narrowedDaily
+                ? t("products.emptyDailyNarrow")
+                : t("products.emptyDailyNone")}
+            </p>
+            <div className="mt-6 flex w-full flex-col justify-center gap-2 sm:w-auto sm:flex-row">
+              {narrowedDaily ? (
+                <Link href="/products?daily=1" className="btn-gold">
+                  <Feather className="h-4 w-4" aria-hidden="true" />
+                  {t("products.showAllDaily")}
+                </Link>
+              ) : null}
+              <Link href="/products" className="btn-maroon">
+                {t("products.showAll")}
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-gold-500/25 bg-cream-50 px-6 py-16 text-center">
+            <span className="mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-gold-500/30 bg-cream-100">
+              <SearchX className="h-7 w-7 text-gold-600" aria-hidden="true" />
+            </span>
+            <h2 className="font-display text-xl font-bold text-maroon-900">
+              {t("products.emptyTitle")}
+            </h2>
+            <p className="mt-2 max-w-md text-sm leading-6 text-ink-soft">
+              {t("products.emptyDescription")}
+            </p>
+            <Link href="/products" className="btn-maroon mt-6">
+              {t("products.showAll")}
+            </Link>
+          </div>
+        )
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {products.map((product, index) => (
             <ProductCard
               key={product.id}
               product={product}
+              locale={locale}
               priority={index < 4}
             />
           ))}
