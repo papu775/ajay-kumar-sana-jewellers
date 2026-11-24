@@ -1,0 +1,73 @@
+"use client";
+
+import { Heart } from "lucide-react";
+
+import type { ShortlistItem } from "@/lib/types";
+import { cn } from "@/lib/utils";
+import { useShortlistStore } from "@/store/useShortlistStore";
+
+type AddToShortlistButtonProps = {
+  item: ShortlistItem;
+  variant?: "icon" | "full";
+  className?: string;
+};
+
+export function AddToShortlistButton({
+  item,
+  variant = "icon",
+  className,
+}: AddToShortlistButtonProps) {
+  const items = useShortlistStore((state) => state.items);
+  const hasHydrated = useShortlistStore((state) => state.hasHydrated);
+  const toggleItem = useShortlistStore((state) => state.toggleItem);
+  const isSaved =
+    hasHydrated && items.some((existing) => existing.id === item.id);
+
+  if (variant === "full") {
+    return (
+      <button
+        type="button"
+        onClick={() => toggleItem(item)}
+        aria-pressed={isSaved}
+        className={cn(
+          "btn",
+          isSaved
+            ? "border border-maroon-800 bg-maroon-800 text-cream-50 hover:bg-maroon-900"
+            : "border border-maroon-900/15 bg-white text-maroon-900 hover:border-gold-500/50 hover:bg-cream-100",
+          className,
+        )}
+      >
+        <Heart
+          className={cn("h-4 w-4", isSaved && "fill-gold-300 text-gold-300")}
+          aria-hidden="true"
+        />
+        {isSaved ? "তালিকায় আছে" : "পছন্দের তালিকায় যোগ করুন"}
+      </button>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => toggleItem(item)}
+      aria-pressed={isSaved}
+      aria-label={
+        isSaved
+          ? `${item.title} পছন্দের তালিকা থেকে সরান`
+          : `${item.title} পছন্দের তালিকায় যোগ করুন`
+      }
+      className={cn(
+        "inline-flex h-9 w-9 items-center justify-center rounded-full border bg-cream-50/95 shadow-sm backdrop-blur transition hover:scale-105",
+        isSaved
+          ? "border-maroon-700 bg-maroon-700 text-gold-300"
+          : "border-gold-500/30 text-maroon-900 hover:border-gold-500 hover:text-maroon-700",
+        className,
+      )}
+    >
+      <Heart
+        className={cn("h-4 w-4", isSaved && "fill-gold-300")}
+        aria-hidden="true"
+      />
+    </button>
+  );
+}

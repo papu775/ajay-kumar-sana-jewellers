@@ -1,0 +1,325 @@
+"use client";
+
+import Image from "next/image";
+import { useActionState, useEffect, useRef, useState } from "react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  ImageIcon,
+  Loader2,
+  Save,
+  Upload,
+  X,
+} from "lucide-react";
+
+import { updateSettingsAction } from "@/app/admin/(dashboard)/settings/actions";
+import { uploadImage } from "@/lib/upload";
+import type { ActionResult, StoreSettings } from "@/lib/types";
+
+const initialState: ActionResult = { success: false };
+
+function errorFor(
+  state: ActionResult,
+  field: string,
+): string | undefined {
+  return state.fieldErrors?.[field]?.[0];
+}
+
+export function SettingsForm({ settings }: { settings: StoreSettings }) {
+  const [state, formAction, isPending] = useActionState(
+    updateSettingsAction,
+    initialState,
+  );
+  const [heroUrl, setHeroUrl] = useState(settings.heroBannerUrl ?? "");
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (state.success) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [state.success]);
+
+  async function onFileChange(file: File | undefined) {
+    if (!file) return;
+
+    setUploadError(null);
+    setUploading(true);
+
+    try {
+      const uploaded = await uploadImage(file, "settings");
+      setHeroUrl(uploaded.url);
+    } catch (error) {
+      setUploadError(
+        error instanceof Error
+          ? error.message
+          : "ছবি আপলোড করা যায়নি। আবার চেষ্টা করুন।",
+      );
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  const busy = isPending || uploading;
+
+  return (
+    <form action={formAction} className="space-y-5" noValidate>
+      {state.success ? (
+        <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-xs font-medium text-emerald-800">
+          <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+          {state.message}
+        </div>
+      ) : null}
+
+      {state.message && !state.success ? (
+        <div
+          className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-xs leading-5 text-red-700"
+          role="alert"
+        >
+          <AlertCircle
+            className="mt-0.5 h-4 w-4 shrink-0"
+            aria-hidden="true"
+          />
+          {state.message}
+        </div>
+      ) : null}
+
+      <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
+        <div className="space-y-4">
+          <section className="admin-card p-4 sm:p-5">
+            <h2 className="font-display text-base font-bold text-maroon-900">
+              দোকানের তথ্য
+            </h2>
+
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="sm:col-span-2">
+                <label htmlFor="store-name" className="label-lux">
+                  দোকানের নাম <span className="text-red-600">*</span>
+                </label>
+                <input
+                  id="store-name"
+                  name="store_name"
+                  defaultValue={settings.storeName}
+                  className="input-lux"
+                  disabled={busy}
+                  aria-invalid={Boolean(errorFor(state, "store_name"))}
+                />
+                {errorFor(state, "store_name") ? (
+                  <p className="field-error">{errorFor(state, "store_name")}</p>
+                ) : null}
+              </div>
+
+              <div>
+                <label htmlFor="whatsapp-number" className="label-lux">
+                  WhatsApp নম্বর <span className="text-red-600">*</span>
+                </label>
+                <input
+                  id="whatsapp-number"
+                  name="whatsapp_number"
+                  defaultValue={settings.whatsappNumber}
+                  className="input-lux"
+                  placeholder="919732457348"
+                  inputMode="tel"
+                  disabled={busy}
+                  aria-invalid={Boolean(errorFor(state, "whatsapp_number"))}
+                />
+                {errorFor(state, "whatsapp_number") ? (
+                  <p className="field-error">
+                    {errorFor(state, "whatsapp_number")}
+                  </p>
+                ) : (
+                  <p className="hint-lux">
+                    দেশের কোড সহ (যেমন ৯১...) অথবা ১০ সংখ্যার নম্বর দিন।
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="opening-hours" className="label-lux">
+                  খোলার সময় <span className="text-red-600">*</span>
+                </label>
+                <input
+                  id="opening-hours"
+                  name="opening_hours"
+                  defaultValue={settings.openingHours}
+                  className="input-lux"
+                  placeholder="প্রতিদিন সকাল ১০টা – রাত ৮টা"
+                  disabled={busy}
+                  aria-invalid={Boolean(errorFor(state, "opening_hours"))}
+                />
+                {errorFor(state, "opening_hours") ? (
+                  <p className="field-error">
+                    {errorFor(state, "opening_hours")}
+                  </p>
+                ) : null}
+              </div>
+
+              <div className="sm:col-span-2">
+                <label htmlFor="address" className="label-lux">
+                  ঠিকানা <span className="text-red-600">*</span>
+                </label>
+                <textarea
+                  id="address"
+                  name="address"
+                  defaultValue={settings.address}
+                  className="textarea-lux min-h-20"
+                  placeholder="রাজবলহাট, হুগলি, পশ্চিমবঙ্গ"
+                  disabled={busy}
+                  aria-invalid={Boolean(errorFor(state, "address"))}
+                />
+                {errorFor(state, "address") ? (
+                  <p className="field-error">{errorFor(state, "address")}</p>
+                ) : null}
+              </div>
+
+              <div className="sm:col-span-2">
+                <label htmlFor="offer-text" className="label-lux">
+                  অফারের লেখা
+                </label>
+                <textarea
+                  id="offer-text"
+                  name="offer_text"
+                  defaultValue={settings.offerText ?? ""}
+                  className="textarea-lux min-h-20"
+                  placeholder="নতুন সংগ্রহে বিশেষ ছাড় ও পুরাতন সোনা বদলের সুবিধা"
+                  disabled={busy}
+                  aria-invalid={Boolean(errorFor(state, "offer_text"))}
+                />
+                {errorFor(state, "offer_text") ? (
+                  <p className="field-error">
+                    {errorFor(state, "offer_text")}
+                  </p>
+                ) : (
+                  <p className="hint-lux">
+                    হোমপেজের বিশেষ অফার ব্যানারে দেখানো হবে। খালি রাখলে ডিফল্ট
+                    লেখা দেখাবে।
+                  </p>
+                )}
+              </div>
+            </div>
+          </section>
+
+          <section className="admin-card p-4 sm:p-5">
+            <h2 className="font-display text-base font-bold text-maroon-900">
+              হোমপেজের হিরো ব্যানার
+            </h2>
+            <p className="mt-1 text-[11px] leading-5 text-ink-soft">
+              চাইলে নতুন ব্যানার আপলোড করুন অথবা সরাসরি ছবির URL দিন। খালি রাখলে
+              ডিফল্ট ব্যানার ব্যবহার হবে।
+            </p>
+
+            <div className="mt-3">
+              <label htmlFor="hero-banner-url" className="label-lux">
+                ব্যানার URL
+              </label>
+              <input
+                id="hero-banner-url"
+                name="hero_banner_url"
+                value={heroUrl}
+                onChange={(event) => setHeroUrl(event.target.value)}
+                className="input-lux"
+                placeholder="/images/hero.webp অথবা https://..."
+                disabled={busy}
+                aria-invalid={Boolean(errorFor(state, "hero_banner_url"))}
+              />
+              {errorFor(state, "hero_banner_url") ? (
+                <p className="field-error">
+                  {errorFor(state, "hero_banner_url")}
+                </p>
+              ) : null}
+            </div>
+
+            <input
+              ref={inputRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              className="sr-only"
+              onChange={(event) => {
+                void onFileChange(event.target.files?.[0]);
+                event.currentTarget.value = "";
+              }}
+              disabled={busy}
+            />
+
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => inputRef.current?.click()}
+                disabled={busy}
+                className="btn-ghost"
+              >
+                {uploading ? (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Upload className="h-4 w-4" aria-hidden="true" />
+                )}
+                {uploading ? "আপলোড হচ্ছে..." : "ব্যানার আপলোড করুন"}
+              </button>
+
+              {heroUrl ? (
+                <button
+                  type="button"
+                  onClick={() => setHeroUrl("")}
+                  disabled={busy}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold text-red-700 transition hover:bg-red-50"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  ব্যানার সরান
+                </button>
+              ) : null}
+            </div>
+
+            {uploadError ? (
+              <p className="field-error" role="alert">
+                {uploadError}
+              </p>
+            ) : null}
+          </section>
+        </div>
+
+        <aside className="space-y-4">
+          <section className="admin-card overflow-hidden">
+            <div className="relative aspect-video bg-maroon-950">
+              {heroUrl ? (
+                <Image
+                  src={heroUrl}
+                  alt="হিরো ব্যানারের প্রিভিউ"
+                  fill
+                  sizes="340px"
+                  className="object-cover"
+                  unoptimized={heroUrl.startsWith("blob:")}
+                />
+              ) : (
+                <div className="flex h-full flex-col items-center justify-center gap-2 text-cream-200/60">
+                  <ImageIcon className="h-8 w-8" aria-hidden="true" />
+                  <span className="text-[11px]">ডিফল্ট ব্যানার ব্যবহার হবে</span>
+                </div>
+              )}
+              <span className="absolute left-3 top-3 rounded-full border border-gold-500/30 bg-maroon-950/70 px-2.5 py-1 text-[10px] font-semibold text-gold-300">
+                প্রিভিউ
+              </span>
+            </div>
+            <div className="p-3 text-[11px] leading-5 text-ink-soft">
+              ওয়াইড ছবি (১৬:৯) ব্যবহার করুন। টেক্সট বাঁ দিকে থাকলে সবচেয়ে ভালো
+              দেখায়।
+            </div>
+          </section>
+
+          <button type="submit" className="btn-maroon w-full" disabled={busy}>
+            {busy ? (
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <Save className="h-4 w-4" aria-hidden="true" />
+            )}
+            সেটিংস সংরক্ষণ করুন
+          </button>
+
+          <p className="text-center text-[11px] leading-5 text-ink-soft">
+            সংরক্ষণ করলে ওয়েবসাইটের সব পাতা সর্বশেষ তথ্য দিয়ে আপডেট হবে।
+          </p>
+        </aside>
+      </div>
+    </form>
+  );
+}

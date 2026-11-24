@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+import { connection } from "next/server";
+import { ExternalLink } from "lucide-react";
+
+import { SettingsForm } from "@/components/admin/SettingsForm";
+import { getAdminSettings } from "@/lib/data/admin";
+import { toStoreSettings } from "@/lib/data/public";
+import { formatBengaliDate } from "@/lib/utils";
+
+export const instant = false;
+
+export const metadata: Metadata = {
+  title: "দোকানের সেটিংস",
+  robots: { index: false, follow: false },
+};
+
+export default async function AdminSettingsPage() {
+  await connection();
+
+  const row = await getAdminSettings();
+  const settings = toStoreSettings(row);
+
+  return (
+    <div className="space-y-5">
+      <div>
+        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700">
+          অ্যাডমিন
+        </p>
+        <h1 className="mt-1 font-display text-2xl font-bold text-maroon-900 sm:text-3xl">
+          দোকানের সেটিংস
+        </h1>
+        <p className="mt-1 text-xs text-ink-soft">
+          এখানে দেওয়া তথ্য পুরো ওয়েবসাইটে ব্যবহৃত হয়—হেডার, ফুটার, যোগাযোগ ও
+          WhatsApp লিংকে।
+        </p>
+      </div>
+
+      <SettingsForm settings={settings} />
+
+      <div className="flex flex-col justify-between gap-2 border-t border-maroon-900/10 pt-3 text-[11px] text-ink-soft sm:flex-row sm:items-center">
+        <span>
+          সর্বশেষ আপডেট: {formatBengaliDate(row?.updated_at ?? settings.updatedAt)}
+        </span>
+        <a
+          href="/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 font-semibold text-maroon-800 transition hover:text-maroon-700"
+        >
+          ওয়েবসাইটে পরিবর্তন দেখুন
+          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  );
+}

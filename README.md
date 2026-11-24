@@ -1,36 +1,179 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# অজয় কুমার সানা জুয়েলার্স — অনলাইন ক্যাটালগ ও বুকিং
 
-## Getting Started
+রাজবলহাট, হুগলির সোনার গয়নার দোকানের জন্য তৈরি একটি দ্বিভাষিক (বাংলা-প্রধান)
+ক্যাটালগ, পছন্দের তালিকা (shortlist) ও WhatsApp বুকিং ওয়েবসাইট। কোনো অনলাইন
+পেমেন্ট নেই—গ্রাহক গয়না পছন্দ করে সরাসরি WhatsApp-এ বুকিংয়ের অনুরোধ পাঠান।
 
-First, run the development server:
+## প্রযুক্তি
+
+- Next.js 16 (App Router, React 19, Cache Components)
+- TypeScript, Tailwind CSS v4
+- Supabase (Postgres, Auth, Storage)
+- Zod, Zustand (localStorage shortlist)
+- `browser-image-compression` + Supabase Storage
+
+## প্রধান ফিচার
+
+**গ্রাহকদের জন্য**
+
+- বাংলা টাইপোগ্রাফি ও মোবাইল-ফার্স্ট লাক্সারি ডিজাইন
+- লাইভ সার্চ (নাম/কোড), ক্যাটাগরি ফিল্টার, সর্টিং
+- পছন্দের তালিকা localStorage-এ সংরক্ষিত; একসাথে একাধিক গয়নার WhatsApp ইনকোয়ারি
+- একক পণ্যের WhatsApp বুকিং, ফোন কল, ছবি জুম ও লাইটবক্স
+- বিয়ে ও পূজা কালেকশন, নতুন সংগ্রহ, বিশেষ গয়না
+- SEO: মেটাডেটা, Open Graph, JSON-LD, sitemap, robots
+
+**অ্যাডমিনদের জন্য (`/admin`)**
+
+- Supabase Auth দিয়ে সুরক্ষিত লগইন (proxy + layout + server action-এ যাচাই)
+- পণ্য যোগ/সম্পাদনা/মুছে ফেলা, স্টক টগল, বিশেষ গয়না চিহ্নিত করা
+- ছবি আপলোডের আগে ব্রাউজারে ৩০০ KB-এর মধ্যে WebP কম্প্রেশন
+- পণ্য মুছলে বা ছবি বদলালে পুরনো Storage ফাইল পরিষ্কার
+- ক্যাটাগরি যোগ, লুকানো/দেখানো, ক্রম পরিবর্তন, নিরাপদ ডিলিট
+- দোকানের নাম, WhatsApp, ঠিকানা, সময়, অফার ও হিরো ব্যানার সম্পাদনা
+
+## শুরু করুন
+
+### ১. প্রয়োজনীয়তা
+
+- Node.js 20+
+- Docker (লোকাল Supabase-এর জন্য) অথবা একটি Supabase ক্লাউড প্রজেক্ট
+- Supabase CLI
+
+### ২. ইনস্টল
+
+```bash
+npm install
+cp .env.example .env.local
+```
+
+`.env.local`-এ Supabase URL ও publishable key দিন:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_DEFAULT_WHATSAPP=919732457348
+```
+
+> `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` না থাকলে
+> `NEXT_PUBLIC_SUPABASE_ANON_KEY` ফলব্যাক হিসেবে ব্যবহৃত হয়।
+
+### ৩. ডেটাবেস ও সিড
+
+```bash
+supabase start          # লোকাল স্ট্যাক চালু
+supabase db reset       # মাইগ্রেশন + supabase/seed.sql প্রয়োগ
+```
+
+ক্লাউড প্রজেক্টে:
+
+```bash
+supabase link --project-ref <your-project-ref>
+supabase db push
+# চাইলে Studio → SQL Editor-এ supabase/seed.sql চালান
+```
+
+সিডে ৮টি ক্যাটাগরি, ১৮টি ডেমো পণ্য ও দোকানের সেটিংস রয়েছে। পুনরায় চালালেও
+ডুপ্লিকেট হবে না (slug/code ভিত্তিক upsert)।
+
+### ৪. অ্যাডমিন অ্যাকাউন্ট তৈরি
+
+Supabase Dashboard → **Authentication → Users → Add user** থেকে ইমেইল ও
+পাসওয়ার্ড দিয়ে অ্যাডমিন তৈরি করুন। লোকাল স্টুডিও: `http://127.0.0.1:54323`।
+
+CLI/Admin API দিয়ে:
+
+```bash
+curl -X POST "$NEXT_PUBLIC_SUPABASE_URL/auth/v1/admin/users" \
+  -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+  -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@example.com","password":"<strong-password>","email_confirm":true}'
+```
+
+`SUPABASE_SERVICE_ROLE_KEY` শুধু নিজের টার্মিনালে ব্যবহার করুন—কখনো
+`NEXT_PUBLIC_` ভেরিয়েবল বা Git-এ রাখবেন না।
+
+### ৫. চালু করুন
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- ওয়েবসাইট: <http://localhost:3000>
+- অ্যাডমিন: <http://localhost:3000/admin>
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## যাচাই
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
 
-## Learn More
+## ডেটাবেস স্কিমা
 
-To learn more about Next.js, take a look at the following resources:
+বিদ্যমান স্কিমা অপরিবর্তিত রাখা হয়েছে:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| টেবিল | কাজ |
+| --- | --- |
+| `categories` | নাম, slug, ক্রম, সক্রিয়/নিষ্ক্রিয় |
+| `products` | নাম, ইউনিক কোড, ক্যাটাগরি, বিবরণ, স্পেসিফিকেশন, মূল্য নোট, ছবি, স্টক, ফিচার্ড |
+| `store_settings` | একক সারি (`id = 1`): দোকানের তথ্য ও হিরো ব্যানার |
+| Storage bucket `product-images` | পাবলিক রিড, শুধু authenticated রাইট |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+RLS চালু আছে: পাবলিক শুধু সক্রিয় ক্যাটাগরি, স্টকে থাকা পণ্য ও সেটিংস পড়তে
+পারে; সব লেখা authenticated অ্যাডমিনের জন্য।
 
-## Deploy on Vercel
+## ছবি
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- হিরো/ব্যানার/ক্যাটাগরি ডেমো ছবি `public/images/`-এ রাখা আছে।
+- অ্যাডমিন প্যানেল থেকে আপলোড করা ছবি Supabase Storage-এর
+  `product-images` বাকেটে যায়।
+- `next.config.ts`-এ লোকাল Supabase (`127.0.0.1:54321`, `localhost:54321`) ও
+  `*.supabase.co` স্টোরেজ হোস্ট অনুমোদিত। অন্য ডোমেইন ব্যবহার করলে
+  `images.remotePatterns`-এ যোগ করুন।
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## নিরাপত্তা নোট
+
+- `proxy.ts` শুধু session রিফ্রেশ ও প্রাথমিক রিডাইরেক্ট করে; প্রতিটি
+  প্রশাসনিক server action-এ `getAdminUser()` দিয়ে পুনরায় যাচাই হয়।
+- পাবলিক পেজ ক্যাশড (`use cache`, `cacheTag`); অ্যাডমিন পরিবর্তনের পরে
+  `updateTag`/`revalidatePath` দিয়ে ক্যাশ পরিষ্কার হয়।
+- সার্চ ইনপুট PostgREST ফিল্টার-সিনট্যাক্স থেকে পরিষ্কার করা হয়।
+- কোনো গোপন key ক্লায়েন্ট বান্ডলে যায় না।
+
+## ডিপ্লয়মেন্ট (Vercel)
+
+1. GitHub-এ পুশ করুন।
+2. Vercel-এ ইমপোর্ট করে environment variables দিন:
+   `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`,
+   `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_DEFAULT_WHATSAPP`।
+3. Supabase-এ Hosted project চালু রেখে `supabase db push` ও সিড চালান।
+4. অ্যাডমিন ব্যবহারকারী তৈরি করুন এবং `/admin`-এ লগইন করে তথ্য যাচাই করুন।
+
+## ফোল্ডার কাঠামো
+
+```
+app/
+  (site)/               পাবলিক স্টোরফ্রন্ট (হোম, পণ্য, বিস্তারিত, সম্পর্কে, যোগাযোগ)
+  admin/login/          অ্যাডমিন লগইন
+  admin/(dashboard)/    সুরক্ষিত ড্যাশবোর্ড (পণ্য, ক্যাটাগরি, সেটিংস)
+  sitemap.ts, robots.ts
+components/
+  admin/  brand/  catalog/  contact/  home/  layout/
+lib/
+  data/          cached public + live admin queries
+  supabase/      browser/server/public clients ও middleware helper
+  validations.ts zod স্কিমা
+  whatsapp.ts    বাংলা WhatsApp বার্তা বিল্ডার
+store/           Zustand shortlist
+supabase/        migration + seed
+proxy.ts         Next.js 16 admin route guard
+```
+
+## লাইসেন্স
+
+ব্যক্তিগত/বাণিজ্যিক ব্যবহারের জন্য তৈরি। ডেমো ছবিগুলো AI-জেনারেটেড এবং
+প্রতীকী; বাস্তব পণ্যের ছবি দিয়ে প্রতিস্থাপন করুন।

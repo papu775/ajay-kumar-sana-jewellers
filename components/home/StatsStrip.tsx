@@ -1,0 +1,42 @@
+import { Crown, Gem, Sparkles, Users } from "lucide-react";
+
+import { TRUST_STATS } from "@/lib/constants";
+
+const ICONS = {
+  gem: Gem,
+  crown: Crown,
+  sparkles: Sparkles,
+  users: Users,
+} as const;
+
+export function StatsStrip() {
+  return (
+    <section className="relative overflow-hidden border-y border-gold-500/30 bg-maroon-motif py-9 text-cream-50 sm:py-10">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-400/70 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-400/70 to-transparent" />
+
+      <div className="container-lux grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4">
+        {TRUST_STATS.map((stat) => {
+          const Icon = ICONS[stat.icon];
+
+          return (
+            <div
+              key={stat.label}
+              className="flex flex-col items-center text-center"
+            >
+              <span className="mb-2 flex h-11 w-11 items-center justify-center rounded-full border border-gold-500/30 bg-gold-500/8 text-gold-300">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <p className="font-display text-xl font-bold text-gold-300 sm:text-2xl">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-[11px] font-medium tracking-wide text-cream-200/70 sm:text-xs">
+                {stat.label}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,112 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Sparkles } from "lucide-react";
+
+import { AddToShortlistButton } from "@/components/catalog/AddToShortlistButton";
+import { PRODUCT_IMAGE_FALLBACK } from "@/lib/constants";
+import type { ProductWithCategory, ShortlistItem } from "@/lib/types";
+import { cn } from "@/lib/utils";
+
+export function ProductCard({
+  product,
+  priority = false,
+  className,
+}: {
+  product: ProductWithCategory;
+  priority?: boolean;
+  className?: string;
+}) {
+  const shortlistItem: ShortlistItem = {
+    id: product.id,
+    title: product.title,
+    code: product.code,
+    imageUrl: product.image_url || PRODUCT_IMAGE_FALLBACK,
+    priceNote: product.price_note,
+    weightOrSpec: product.weight_or_spec,
+    categoryName: product.category?.name ?? null,
+  };
+
+  return (
+    <article
+      className={cn(
+        "group relative flex flex-col overflow-hidden rounded-2xl border border-gold-500/20 bg-cream-50 shadow-[0_18px_40px_-30px_rgba(74,4,4,0.55)] transition duration-300 hover:-translate-y-1 hover:border-gold-500/55 hover:shadow-lux",
+        className,
+      )}
+    >
+      <div className="relative aspect-[4/5] overflow-hidden bg-maroon-950">
+        <Link
+          href={`/products/${product.id}`}
+          className="absolute inset-0"
+          aria-label={`${product.title} বিস্তারিত দেখুন`}
+        >
+          <Image
+            src={product.image_url || PRODUCT_IMAGE_FALLBACK}
+            alt={product.title}
+            fill
+            priority={priority}
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-cover transition duration-700 group-hover:scale-105"
+          />
+          <span className="absolute inset-0 bg-gradient-to-t from-maroon-950/45 via-transparent to-transparent opacity-70" />
+        </Link>
+
+        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-2.5">
+          <div className="pointer-events-auto flex flex-col items-start gap-1.5">
+            {product.is_featured ? (
+              <span className="badge-gold bg-cream-50/95 shadow-sm">
+                <Sparkles className="h-3 w-3" aria-hidden="true" />
+                বিশেষ
+              </span>
+            ) : null}
+            {!product.is_available ? (
+              <span className="badge-muted bg-cream-50/95">স্টকে নেই</span>
+            ) : null}
+          </div>
+          <div className="pointer-events-auto">
+            <AddToShortlistButton item={shortlistItem} />
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
+        {product.category ? (
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-700">
+            {product.category.name}
+          </p>
+        ) : null}
+
+        <h3 className="mt-1 line-clamp-2 font-display text-base font-bold leading-snug text-maroon-900 sm:text-[17px]">
+          <Link
+            href={`/products/${product.id}`}
+            className="transition hover:text-maroon-700"
+          >
+            {product.title}
+          </Link>
+        </h3>
+
+        <p className="mt-1 text-[11px] text-ink-soft">
+          কোড: {product.code}
+        </p>
+
+        {product.weight_or_spec ? (
+          <p className="mt-1 line-clamp-1 text-[11px] text-ink-soft/85">
+            {product.weight_or_spec}
+          </p>
+        ) : null}
+
+        <div className="mt-auto flex items-end justify-between gap-2 pt-3">
+          <p className="text-xs font-bold text-maroon-800 sm:text-sm">
+            {product.price_note || "মূল্য জানতে যোগাযোগ করুন"}
+          </p>
+          <Link
+            href={`/products/${product.id}`}
+            className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-semibold text-maroon-900 transition hover:text-maroon-700"
+          >
+            বিস্তারিত
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+}

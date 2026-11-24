@@ -1,0 +1,68 @@
+import { Gem } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+
+type SectionHeadingProps = {
+  title: string;
+  subtitle?: string;
+  align?: "center" | "left";
+  light?: boolean;
+  className?: string;
+  id?: string;
+};
+
+export function SectionHeading({
+  title,
+  subtitle,
+  align = "center",
+  light = false,
+  className,
+  id,
+}: SectionHeadingProps) {
+  return (
+    <div
+      className={cn(
+        "mb-8 sm:mb-10",
+        align === "center" ? "text-center" : "text-left",
+        className,
+      )}
+    >
+      <div
+        className={cn(
+          "gold-divider mb-3",
+          align === "left" && "justify-start before:hidden",
+        )}
+      >
+        <Gem
+          className={cn(
+            "h-4 w-4 shrink-0",
+            light ? "text-gold-400" : "text-gold-600",
+          )}
+          aria-hidden="true"
+        />
+      </div>
+
+      <h2
+        id={id}
+        className={cn(
+          "font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-[2.1rem]",
+          light ? "text-gold-300" : "text-maroon-900",
+        )}
+      >
+        {title}
+      </h2>
+
+      {subtitle ? (
+        <p
+          className={cn(
+            "mx-auto mt-2 max-w-2xl text-sm leading-7 sm:text-base",
+            align === "left" && "mx-0",
+            light ? "text-cream-200/80" : "text-ink-soft",
+          )}
+        >
+          {subtitle}
+        </p>
+      ) : null}
+    </div>
+  );
+}
