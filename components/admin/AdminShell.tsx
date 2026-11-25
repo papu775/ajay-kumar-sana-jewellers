@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
+  BadgePercent,
   Gem,
   Menu,
   Package,
@@ -25,6 +26,7 @@ import { cn } from "@/lib/utils";
 const ICONS = {
   package: Package,
   tags: Tags,
+  tag: BadgePercent,
   settings: Settings,
 } as const;
 

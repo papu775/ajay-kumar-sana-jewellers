@@ -1,10 +1,12 @@
 import "server-only";
 
-import { toHeroSlide } from "@/lib/data/public";
+import { toHeroSlide, toOffer, toProduct } from "@/lib/data/public";
 import { createClient } from "@/lib/supabase/server";
 import type {
   Category,
   HeroSlide,
+  Offer,
+  ProductImageRow,
   ProductWithCategory,
   StoreSettingsRow,
 } from "@/lib/types";
@@ -13,6 +15,7 @@ import { sanitizeSearchTerm } from "@/lib/utils";
 type AdminCategoryRow = {
   id: string;
   name: string;
+  name_en: string | null;
   slug: string;
   display_order: number | null;
   is_active: boolean | null;
@@ -35,6 +38,7 @@ export async function getAdminCategories(): Promise<Category[]> {
   return ((data ?? []) as AdminCategoryRow[]).map((row) => ({
     id: row.id,
     name: row.name,
+    name_en: row.name_en,
     slug: row.slug,
     display_order: row.display_order ?? 0,
     is_active: row.is_active ?? true,
@@ -50,12 +54,14 @@ export async function getAdminProducts(
 
   let query = supabase
     .from("products")
-    .select("*, category:categories(id,name,slug)")
+    .select("*, category:categories(id,name,name_en,slug), product_images(*)")
     .order("created_at", { ascending: false })
     .limit(200);
 
   if (term) {
-    query = query.or(`title.ilike.%${term}%,code.ilike.%${term}%`);
+    query = query.or(
+      `title.ilike.%${term}%,title_en.ilike.%${term}%,code.ilike.%${term}%`,
+    );
   }
 
   const { data, error } = await query;
@@ -65,33 +71,18 @@ export async function getAdminProducts(
     return [];
   }
 
-  return (data ?? []).map((row) => {
-    const category = Array.isArray(row.category)
-      ? (row.category[0] ?? null)
-      : (row.category ?? null);
-
-    return {
-      id: row.id,
-      title: row.title,
-      code: row.code,
-      category_id: row.category_id,
-      description: row.description,
-      weight_or_spec: row.weight_or_spec,
-      price_note: row.price_note,
-      image_url: row.image_url,
-      is_available: row.is_available ?? true,
-      is_featured: row.is_featured ?? false,
-      created_at: row.created_at,
-      category,
-    };
-  });
+  return (data ?? []).map((row) =>
+    toProduct(row as Parameters<typeof toProduct>[0]),
+  );
 }
 
-export async function getAdminProduct(id: string) {
+export async function getAdminProduct(
+  id: string,
+): Promise<ProductWithCategory | null> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("products")
-    .select("*")
+    .select("*, category:categories(id,name,name_en,slug), product_images(*)")
     .eq("id", id)
     .maybeSingle();
 
@@ -100,7 +91,26 @@ export async function getAdminProduct(id: string) {
     return null;
   }
 
-  return data;
+  return data ? toProduct(data as Parameters<typeof toProduct>[0]) : null;
+}
+
+export async function getAdminProductImages(
+  productId: string,
+): Promise<ProductImageRow[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("product_images")
+    .select("*")
+    .eq("product_id", productId)
+    .order("display_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error("getAdminProductImages:", error.message);
+    return [];
+  }
+
+  return data ?? [];
 }
 
 export async function getAdminCategoryCounts(): Promise<
@@ -153,6 +163,22 @@ export async function getAdminHeroSlides(): Promise<HeroSlide[]> {
   }
 
   return (data ?? []).map(toHeroSlide);
+}
+
+export async function getAdminOffers(): Promise<Offer[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("offers")
+    .select("*")
+    .order("display_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error("getAdminOffers:", error.message);
+    return [];
+  }
+
+  return (data ?? []).map(toOffer);
 }
 
 export async function getAdminStats() {

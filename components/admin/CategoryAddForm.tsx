@@ -17,25 +17,22 @@ export function CategoryAddForm() {
     initialState,
   );
   const [name, setName] = useState("");
+  const [nameEn, setNameEn] = useState("");
   const [slug, setSlug] = useState("");
   const [slugEdited, setSlugEdited] = useState(false);
 
-  function onNameChange(value: string) {
-    setName(value);
+  function onNameEnChange(value: string) {
+    setNameEn(value);
 
+    // Bengali names cannot be transliterated, so the slug follows the English
+    // name until the owner edits it manually.
     if (!slugEdited) {
-      // Bengali names cannot be transliterated automatically; keep the slug
-      // manual but strip unsafe characters from whatever is typed.
       setSlug(slugify(value));
     }
   }
 
   return (
-    <form
-      action={formAction}
-      className="admin-card p-4 sm:p-5"
-      noValidate
-    >
+    <form action={formAction} className="admin-card p-4 sm:p-5" noValidate>
       <h2 className="font-display text-base font-bold text-maroon-900">
         {t("adminCategories.addTitle")}
       </h2>
@@ -43,7 +40,7 @@ export function CategoryAddForm() {
         {t("adminCategories.addDescription")}
       </p>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_110px_auto]">
+      <div className="mt-4 grid gap-3 md:grid-cols-3">
         <div>
           <label htmlFor="category-name" className="label-lux">
             {t("adminCategories.name")}{" "}
@@ -53,7 +50,7 @@ export function CategoryAddForm() {
             id="category-name"
             name="name"
             value={name}
-            onChange={(event) => onNameChange(event.target.value)}
+            onChange={(event) => setName(event.target.value)}
             className="input-lux"
             placeholder={t("adminCategories.namePlaceholder")}
             disabled={isPending}
@@ -61,6 +58,26 @@ export function CategoryAddForm() {
           />
           {state.fieldErrors?.name?.[0] ? (
             <p className="field-error">{state.fieldErrors.name[0]}</p>
+          ) : null}
+        </div>
+
+        <div>
+          <label htmlFor="category-name-en" className="label-lux">
+            {t("adminCategories.nameEn")}{" "}
+            <span className="text-red-600">*</span>
+          </label>
+          <input
+            id="category-name-en"
+            name="name_en"
+            value={nameEn}
+            onChange={(event) => onNameEnChange(event.target.value)}
+            className="input-lux"
+            placeholder={t("adminCategories.nameEnPlaceholder")}
+            disabled={isPending}
+            aria-invalid={Boolean(state.fieldErrors?.name_en)}
+          />
+          {state.fieldErrors?.name_en?.[0] ? (
+            <p className="field-error">{state.fieldErrors.name_en[0]}</p>
           ) : null}
         </div>
 
@@ -88,37 +105,24 @@ export function CategoryAddForm() {
             <p className="hint-lux">{t("adminCategories.slugHint")}</p>
           )}
         </div>
+      </div>
 
-        <div>
-          <label htmlFor="category-order" className="label-lux">
-            {t("adminCategories.order")}
-          </label>
-          <input
-            id="category-order"
-            name="display_order"
-            type="number"
-            min={0}
-            max={999}
-            defaultValue={0}
-            className="input-lux"
-            disabled={isPending}
-          />
-        </div>
-
-        <div className="flex items-end">
-          <button
-            type="submit"
-            className="btn-maroon w-full sm:w-auto"
-            disabled={isPending}
-          >
-            {isPending ? (
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-            ) : (
-              <Plus className="h-4 w-4" aria-hidden="true" />
-            )}
-            {t("adminCategories.add")}
-          </button>
-        </div>
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-[11px] leading-5 text-ink-soft">
+          {t("adminCategories.orderHint")}
+        </p>
+        <button
+          type="submit"
+          className="btn-maroon w-full shrink-0 sm:w-auto"
+          disabled={isPending}
+        >
+          {isPending ? (
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+          ) : (
+            <Plus className="h-4 w-4" aria-hidden="true" />
+          )}
+          {t("adminCategories.add")}
+        </button>
       </div>
 
       {state.message ? (

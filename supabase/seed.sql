@@ -6,18 +6,19 @@
 -- ============================================================
 
 -- ১. ক্যাটাগরি
-INSERT INTO public.categories (name, slug, display_order, is_active)
+INSERT INTO public.categories (name, name_en, slug, display_order, is_active)
 VALUES
-  ('নেকলেস',        'necklace',   0, true),
-  ('বালা',          'bala',       1, true),
-  ('কানের দুল',     'earrings',   2, true),
-  ('আংটি',          'rings',      3, true),
-  ('চুড়ি',          'churi',      4, true),
-  ('মঙ্গলসূত্র',     'mangalsutra',5, true),
-  ('বিয়ের গয়না',   'bridal',     6, true),
-  ('পূজা কালেকশন',  'puja',       7, true)
+  ('নেকলেস',        'Necklace',        'necklace',   0, true),
+  ('বালা',          'Bangles',         'bala',       1, true),
+  ('কানের দুল',     'Earrings',        'earrings',   2, true),
+  ('আংটি',          'Rings',           'rings',      3, true),
+  ('চুড়ি',          'Bracelets',       'churi',      4, true),
+  ('মঙ্গলসূত্র',     'Mangalsutra',     'mangalsutra',5, true),
+  ('বিয়ের গয়না',   'Bridal',          'bridal',     6, true),
+  ('পূজা কালেকশন',  'Puja Collection', 'puja',       7, true)
 ON CONFLICT (slug) DO UPDATE SET
   name = EXCLUDED.name,
+  name_en = EXCLUDED.name_en,
   display_order = EXCLUDED.display_order,
   is_active = EXCLUDED.is_active;
 
@@ -236,6 +237,53 @@ ON CONFLICT (code) DO UPDATE SET
   is_available = EXCLUDED.is_available,
   is_featured = EXCLUDED.is_featured;
 
+-- ২ক. পণ্যের ইংরেজি নাম/স্পেসিফিকেশন (কোড অনুযায়ী; শুধু খালি থাকলে পূরণ হবে)
+UPDATE public.products AS p SET
+  title_en = v.title_en,
+  weight_or_spec_en = v.spec_en,
+  description_en = v.desc_en,
+  price_note_en = v.price_en
+FROM (
+  VALUES
+    ('AKSJ-NK-001', 'Royal Gold Necklace', '22K hallmark gold • 24.5 g', 'A regal Bengali gold necklace with intricate filigree work and a flawless polish—perfect for special occasions.', '₹1,25,000 (approx.)'),
+    ('AKSJ-NK-002', 'Traditional Bengali Necklace', '22K hallmark gold • 18.2 g', 'A classic Bengali necklace in white and gold. Ideal for annaprashan, puja and family occasions.', '₹95,000 (approx.)'),
+    ('AKSJ-NK-003', 'Meenakari Gold Necklace', '22K hallmark gold • 21.0 g', 'A gold necklace with colourful meenakari enamel work, blending traditional design with a modern touch.', '₹1,10,000 (approx.)'),
+    ('AKSJ-BL-001', 'Parijat Gold Bangles', '22K hallmark gold • 32.5 g (pair)', 'Traditional broad Bengali bangles with carved paisley motifs and a touch of red stone.', '₹1,50,000 (approx.)'),
+    ('AKSJ-BL-002', 'Designer Bangle Pair', '22K hallmark gold • 22.8 g (pair)', 'Lightweight bangles with fine engraving—ideal for everyday wear and gifting.', '₹1,05,000 (approx.)'),
+    ('AKSJ-ER-001', 'Jhumka Earrings', '22K hallmark gold • 11.4 g (pair)', 'Gold filigree jhumka earrings with pearl drops and red stone accents for a festive look.', '₹55,000 (approx.)'),
+    ('AKSJ-ER-002', 'Kundal Jhumka', '22K hallmark gold • 9.8 g (pair)', 'Traditional kundal-shaped jhumkas, specially crafted for weddings and puja.', '₹48,000 (approx.)'),
+    ('AKSJ-RG-001', 'Ruby Polished Ring', '22K hallmark gold • 4.6 g', 'A gold ring set with a deep red ruby, featuring a floral setting and smooth polish.', '₹24,500 (approx.)'),
+    ('AKSJ-RG-002', 'Floral Design Ring', '22K hallmark gold • 3.2 g', 'A light gold ring with delicate floral engraving, comfortable for daily wear.', '₹17,500 (approx.)'),
+    ('AKSJ-CH-001', 'Gold Bracelet Set', '22K hallmark gold • 28.0 g (set)', 'A four-piece gold bracelet set with fine engraving and a comfortable fit—ideal for festivals.', '₹1,35,000 (approx.)'),
+    ('AKSJ-CH-002', 'Filigree Bracelet', '22K hallmark gold • 14.5 g (pair)', 'Light filigree bracelets that can be stacked in layers.', '₹70,000 (approx.)'),
+    ('AKSJ-MS-001', 'Gold Mangalsutra', '22K hallmark gold • 12.8 g', 'A mangalsutra with a black-bead chain and an ornate gold pendant—a sacred symbol of marriage.', '₹62,000 (approx.)'),
+    ('AKSJ-MS-002', 'Black Bead Mangalsutra', '22K hallmark gold • 8.4 g', 'A simple, lightweight mangalsutra, comfortable and durable for everyday wear.', '₹42,000 (approx.)'),
+    ('AKSJ-BR-001', 'Bridal Gold Set', '22K hallmark gold • 68.0 g (set)', 'A complete bridal gold set—necklace, earrings and bangles—crafted in traditional Bengali design.', '₹3,40,000 (approx.)'),
+    ('AKSJ-BR-002', 'Bridal Gold Necklace', '22K hallmark gold • 35.5 g', 'A heavy, regal gold necklace designed for the wedding ceremony.', '₹1,80,000 (approx.)'),
+    ('AKSJ-PJ-001', 'Puja Gold Necklace', '22K hallmark gold • 15.0 g', 'A gold necklace with auspicious motifs for Durga Puja and family worship—light and comfortable.', '₹78,000 (approx.)'),
+    ('AKSJ-PJ-002', 'Deity Jewellery Set', '22K hallmark gold • 22.0 g (set)', 'A gold set used as an ornament for the deity during puja—suitable for small idols and shrines.', '₹1,10,000 (approx.)'),
+    ('AKSJ-NK-004', 'New Design Gold Necklace', '22K hallmark gold • 13.5 g', 'A newly arrived modern, lightweight gold necklace—well suited to office and daily wear.', '₹72,000 (approx.)')
+) AS v(code, title_en, spec_en, desc_en, price_en)
+WHERE p.code = v.code
+  AND (p.title_en IS NULL OR p.title_en = '');
+
+-- ২খ. পণ্যের অতিরিক্ত কোণ (গ্যালারি) — নমুনা
+INSERT INTO public.product_images (product_id, image_url, display_order)
+SELECT p.id, v.image_url, v.display_order
+FROM (
+  VALUES
+    ('AKSJ-NK-001', '/images/categories/necklace.webp', 0),
+    ('AKSJ-NK-001', '/images/hero.webp', 1),
+    ('AKSJ-BR-001', '/images/bridal.webp', 0),
+    ('AKSJ-BR-001', '/images/categories/bala.webp', 1),
+    ('AKSJ-PJ-001', '/images/puja.webp', 0)
+) AS v(code, image_url, display_order)
+JOIN public.products p ON p.code = v.code
+WHERE NOT EXISTS (
+  SELECT 1 FROM public.product_images pi
+  WHERE pi.product_id = p.id AND pi.image_url = v.image_url
+);
+
 -- ৩. দোকানের সেটিংস (একক সারি)
 INSERT INTO public.store_settings
   (id, store_name, whatsapp_number, offer_text,
@@ -321,4 +369,35 @@ ON CONFLICT (id) DO UPDATE SET
   cta_label_bn = EXCLUDED.cta_label_bn,
   cta_label_en = EXCLUDED.cta_label_en,
   display_order = EXCLUDED.display_order,
+  updated_at = now();
+
+-- ৫. অফার ও প্রচার (হোমপেজে দেখানো হবে)
+INSERT INTO public.offers (
+  id, title_bn, title_en, description_bn, description_en,
+  image_url, href, display_order, is_active
+) VALUES
+  (
+    'aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa',
+    'নতুন সংগ্রহে বিশেষ ছাড়',
+    'Special discount on the new collection',
+    'নতুন ডিজাইনের সোনার গয়নায় বিশেষ ছাড়। সীমিত সময়ের জন্য—আজই দেখে নিন।',
+    'Special savings on the new-design gold jewellery. For a limited time—visit us today.',
+    NULL, '/products?sort=new', 0, true
+  ),
+  (
+    'bbbbbbbb-2222-4222-8222-bbbbbbbbbbbb',
+    'পুরাতন সোনা বদলে অতিরিক্ত সুবিধা',
+    'Extra value on old gold exchange',
+    'পুরাতন সোনা বদলে নতুন গয়না নিন—স্বচ্ছ ওজন ও ন্যায্য মূল্যে।',
+    'Exchange your old gold for new jewellery—with transparent weighing and fair value.',
+    NULL, '/contact', 1, true
+  )
+ON CONFLICT (id) DO UPDATE SET
+  title_bn = EXCLUDED.title_bn,
+  title_en = EXCLUDED.title_en,
+  description_bn = EXCLUDED.description_bn,
+  description_en = EXCLUDED.description_en,
+  href = EXCLUDED.href,
+  display_order = EXCLUDED.display_order,
+  is_active = EXCLUDED.is_active,
   updated_at = now();

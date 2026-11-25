@@ -24,6 +24,11 @@ export function createProductSchema(t: Translator) {
       .trim()
       .min(2, t("validation.product.titleMin"))
       .max(160, t("validation.product.titleMax")),
+    title_en: z
+      .string()
+      .trim()
+      .min(2, t("validation.product.titleEnMin"))
+      .max(160, t("validation.product.titleEnMax")),
     code: z
       .string()
       .trim()
@@ -36,8 +41,14 @@ export function createProductSchema(t: Translator) {
       2000,
       t("validation.product.descriptionMax"),
     ),
+    description_en: optionalText(
+      2000,
+      t("validation.product.descriptionMax"),
+    ),
     weight_or_spec: optionalText(200, t("validation.product.specMax")),
+    weight_or_spec_en: optionalText(200, t("validation.product.specMax")),
     price_note: optionalText(120, t("validation.product.priceMax")),
+    price_note_en: optionalText(120, t("validation.product.priceMax")),
     image_url: z
       .string()
       .trim()
@@ -55,18 +66,17 @@ export function createCategorySchema(t: Translator) {
       .trim()
       .min(2, t("validation.category.nameMin"))
       .max(60, t("validation.category.nameMax")),
+    name_en: z
+      .string()
+      .trim()
+      .min(2, t("validation.category.nameEnMin"))
+      .max(60, t("validation.category.nameEnMax")),
     slug: z
       .string()
       .trim()
       .min(2, t("validation.category.slugMin"))
       .max(60, t("validation.category.slugMax"))
       .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, t("validation.category.slugFormat")),
-    display_order: z
-      .number({ error: t("validation.category.orderNumber") })
-      .int(t("validation.category.orderInt"))
-      .min(0, t("validation.category.orderMin"))
-      .max(999, t("validation.category.orderMax"))
-      .optional(),
   });
 }
 
@@ -130,6 +140,21 @@ export function createHeroSlideSchema(t: Translator) {
     badge_en: optionalText(200, t("validation.heroSlide.badgeMax")),
     cta_label_bn: optionalText(60, t("validation.heroSlide.ctaMax")),
     cta_label_en: optionalText(60, t("validation.heroSlide.ctaMax")),
+  });
+}
+
+export function createOfferSchema(t: Translator) {
+  return z.object({
+    title_bn: z
+      .string()
+      .trim()
+      .min(2, t("validation.offer.titleMin"))
+      .max(140, t("validation.offer.titleMax")),
+    title_en: optionalText(140, t("validation.offer.titleMax")),
+    description_bn: optionalText(300, t("validation.offer.descriptionMax")),
+    description_en: optionalText(300, t("validation.offer.descriptionMax")),
+    image_url: optionalText(1000, t("validation.offer.imageInvalid")),
+    href: optionalText(500, t("validation.offer.hrefInvalid")),
   });
 }
 

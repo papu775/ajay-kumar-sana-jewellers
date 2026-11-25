@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { BookingListButton } from "@/components/layout/BookingListButton";
 import { DesktopNav } from "@/components/layout/DesktopNav";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { SearchBar } from "@/components/layout/SearchBar";
@@ -87,9 +86,8 @@ export function Navbar({
           <ShortlistButton
             variant="labelled"
             label={t("shortlist.favorite")}
-            className="hidden shrink-0 whitespace-nowrap xl:inline-flex"
+            className="shrink-0 whitespace-nowrap"
           />
-          <BookingListButton className="shrink-0 whitespace-nowrap" />
         </div>
       </div>
 

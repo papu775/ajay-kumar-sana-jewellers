@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "categories": {
                   Row: {
-                    "created_at": string | null,"display_order": number | null,"id": string,"is_active": boolean | null,"name": string,"slug": string
+                    "created_at": string | null,"display_order": number | null,"id": string,"is_active": boolean | null,"name": string,"name_en": string | null,"slug": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string | null,"display_order"?: number | null,"id"?: string,"is_active"?: boolean | null,"name": string,"slug": string
+                    "created_at"?: string | null,"display_order"?: number | null,"id"?: string,"is_active"?: boolean | null,"name": string,"name_en"?: string | null,"slug": string
                   }
                   Update: {
-                    "created_at"?: string | null,"display_order"?: number | null,"id"?: string,"is_active"?: boolean | null,"name"?: string,"slug"?: string
+                    "created_at"?: string | null,"display_order"?: number | null,"id"?: string,"is_active"?: boolean | null,"name"?: string,"name_en"?: string | null,"slug"?: string
                   }
                   Relationships: [
                     
@@ -51,16 +51,50 @@ export type Database = {
                   Relationships: [
                     
                   ]
-                },"products": {
+                },"offers": {
                   Row: {
-                    "category_id": string | null,"code": string,"created_at": string | null,"description": string | null,"id": string,"image_url": string,"is_available": boolean | null,"is_featured": boolean | null,"price_note": string | null,"title": string,"weight_or_spec": string | null
+                    "created_at": string | null,"description_bn": string | null,"description_en": string | null,"display_order": number,"href": string | null,"id": string,"image_url": string | null,"is_active": boolean,"title_bn": string,"title_en": string | null,"updated_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "category_id"?: string | null,"code": string,"created_at"?: string | null,"description"?: string | null,"id"?: string,"image_url": string,"is_available"?: boolean | null,"is_featured"?: boolean | null,"price_note"?: string | null,"title": string,"weight_or_spec"?: string | null
+                    "created_at"?: string | null,"description_bn"?: string | null,"description_en"?: string | null,"display_order"?: number,"href"?: string | null,"id"?: string,"image_url"?: string | null,"is_active"?: boolean,"title_bn": string,"title_en"?: string | null,"updated_at"?: string | null
                   }
                   Update: {
-                    "category_id"?: string | null,"code"?: string,"created_at"?: string | null,"description"?: string | null,"id"?: string,"image_url"?: string,"is_available"?: boolean | null,"is_featured"?: boolean | null,"price_note"?: string | null,"title"?: string,"weight_or_spec"?: string | null
+                    "created_at"?: string | null,"description_bn"?: string | null,"description_en"?: string | null,"display_order"?: number,"href"?: string | null,"id"?: string,"image_url"?: string | null,"is_active"?: boolean,"title_bn"?: string,"title_en"?: string | null,"updated_at"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"product_images": {
+                  Row: {
+                    "created_at": string | null,"display_order": number,"id": string,"image_url": string,"product_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string | null,"display_order"?: number,"id"?: string,"image_url": string,"product_id": string
+                  }
+                  Update: {
+                    "created_at"?: string | null,"display_order"?: number,"id"?: string,"image_url"?: string,"product_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "product_images_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"products": {
+                  Row: {
+                    "category_id": string | null,"code": string,"created_at": string | null,"description": string | null,"description_en": string | null,"id": string,"image_url": string,"is_available": boolean | null,"is_featured": boolean | null,"price_note": string | null,"price_note_en": string | null,"title": string,"title_en": string | null,"weight_or_spec": string | null,"weight_or_spec_en": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category_id"?: string | null,"code": string,"created_at"?: string | null,"description"?: string | null,"description_en"?: string | null,"id"?: string,"image_url": string,"is_available"?: boolean | null,"is_featured"?: boolean | null,"price_note"?: string | null,"price_note_en"?: string | null,"title": string,"title_en"?: string | null,"weight_or_spec"?: string | null,"weight_or_spec_en"?: string | null
+                  }
+                  Update: {
+                    "category_id"?: string | null,"code"?: string,"created_at"?: string | null,"description"?: string | null,"description_en"?: string | null,"id"?: string,"image_url"?: string,"is_available"?: boolean | null,"is_featured"?: boolean | null,"price_note"?: string | null,"price_note_en"?: string | null,"title"?: string,"title_en"?: string | null,"weight_or_spec"?: string | null,"weight_or_spec_en"?: string | null
                   }
                   Relationships: [
                     {

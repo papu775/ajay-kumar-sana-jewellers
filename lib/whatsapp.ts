@@ -3,6 +3,9 @@ import {
   createTranslator,
   DEFAULT_LOCALE,
   formatNumber,
+  productPriceNote,
+  productSpec,
+  productTitle,
   type Locale,
 } from "@/lib/i18n/dictionary";
 import type {
@@ -48,12 +51,16 @@ export function buildProductInquiry({
 }): string {
   const t = createTranslator(locale);
 
+  const title = productTitle(product, locale) || product.title;
+  const spec = productSpec(product, locale);
+  const price = productPriceNote(product, locale);
+
   const lines = [
     t("whatsapp.greeting", { store: settings.storeName }),
     "",
     t("whatsapp.productIntro"),
     "",
-    t("whatsapp.product", { title: product.title }),
+    t("whatsapp.product", { title }),
     t("whatsapp.code", { code: product.code }),
   ];
 
@@ -62,12 +69,12 @@ export function buildProductInquiry({
     lines.push(t("whatsapp.category", { category: categoryName }));
   }
 
-  if (product.weight_or_spec) {
-    lines.push(t("whatsapp.spec", { spec: product.weight_or_spec }));
+  if (spec) {
+    lines.push(t("whatsapp.spec", { spec }));
   }
 
-  if (product.price_note) {
-    lines.push(t("whatsapp.price", { price: product.price_note }));
+  if (price) {
+    lines.push(t("whatsapp.price", { price }));
   }
 
   lines.push(

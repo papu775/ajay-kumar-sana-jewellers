@@ -30,8 +30,8 @@ export async function createCategoryAction(
 
   const parsed = createCategorySchema(t).safeParse({
     name: String(formData.get("name") ?? ""),
+    name_en: String(formData.get("name_en") ?? ""),
     slug: String(formData.get("slug") ?? ""),
-    display_order: Number(formData.get("display_order") ?? 0),
   });
 
   if (!parsed.success) {
@@ -43,10 +43,20 @@ export async function createCategoryAction(
   }
 
   const supabase = await createClient();
+
+  // Place new categories at the end; order is adjusted later with the arrows.
+  const { data: last } = await supabase
+    .from("categories")
+    .select("display_order")
+    .order("display_order", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
   const { error } = await supabase.from("categories").insert({
     name: parsed.data.name,
+    name_en: parsed.data.name_en,
     slug: parsed.data.slug,
-    display_order: parsed.data.display_order ?? 0,
+    display_order: (last?.display_order ?? -1) + 1,
     is_active: true,
   });
 

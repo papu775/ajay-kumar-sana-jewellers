@@ -15,8 +15,11 @@ import type {
   CategorySummary,
   HeroSlide,
   HeroSlideRow,
+  Offer,
+  OfferRow,
   Product,
   ProductFilters,
+  ProductImageRow,
   ProductWithCategory,
   StoreSettings,
   StoreSettingsRow,
@@ -26,6 +29,7 @@ import { sanitizeSearchTerm } from "@/lib/utils";
 type CategoryRowLike = {
   id: string;
   name: string;
+  name_en: string | null;
   slug: string;
   display_order: number | null;
   is_active: boolean | null;
@@ -35,22 +39,28 @@ type CategoryRowLike = {
 type ProductRowLike = {
   id: string;
   title: string;
+  title_en: string | null;
   code: string;
   category_id: string | null;
   description: string | null;
+  description_en: string | null;
   weight_or_spec: string | null;
+  weight_or_spec_en: string | null;
   price_note: string | null;
+  price_note_en: string | null;
   image_url: string;
   is_available: boolean | null;
   is_featured: boolean | null;
   created_at: string | null;
   category?: CategorySummary | CategorySummary[] | null;
+  product_images?: ProductImageRow[] | null;
 };
 
 function toCategory(row: CategoryRowLike): Category {
   return {
     id: row.id,
     name: row.name,
+    name_en: row.name_en,
     slug: row.slug,
     display_order: row.display_order ?? 0,
     is_active: row.is_active ?? true,
@@ -58,26 +68,40 @@ function toCategory(row: CategoryRowLike): Category {
   };
 }
 
-function toProduct(row: ProductRowLike): ProductWithCategory {
+export function toProduct(row: ProductRowLike): ProductWithCategory {
   const category = Array.isArray(row.category)
     ? (row.category[0] ?? null)
     : (row.category ?? null);
 
+  const gallery = (row.product_images ?? [])
+    .slice()
+    .sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0))
+    .map((image) => ({
+      id: image.id,
+      productId: image.product_id,
+      imageUrl: image.image_url,
+      displayOrder: image.display_order ?? 0,
+    }));
+
   const product: Product = {
     id: row.id,
     title: row.title,
+    title_en: row.title_en,
     code: row.code,
     category_id: row.category_id,
     description: row.description,
+    description_en: row.description_en,
     weight_or_spec: row.weight_or_spec,
+    weight_or_spec_en: row.weight_or_spec_en,
     price_note: row.price_note,
+    price_note_en: row.price_note_en,
     image_url: row.image_url || CATEGORY_IMAGE_FALLBACK,
     is_available: row.is_available ?? true,
     is_featured: row.is_featured ?? false,
     created_at: row.created_at,
   };
 
-  return { ...product, category };
+  return { ...product, category, gallery };
 }
 
 export function toStoreSettings(
@@ -140,6 +164,43 @@ export async function getHeroSlides(): Promise<HeroSlide[]> {
   }
 
   return (data ?? []).map(toHeroSlide);
+}
+
+export function toOffer(row: OfferRow): Offer {
+  return {
+    id: row.id,
+    titleBn: row.title_bn,
+    titleEn: row.title_en,
+    descriptionBn: row.description_bn,
+    descriptionEn: row.description_en,
+    imageUrl: row.image_url,
+    href: row.href,
+    isActive: row.is_active,
+    displayOrder: row.display_order,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+export async function getActiveOffers(): Promise<Offer[]> {
+  "use cache";
+  cacheTag("offers");
+  cacheLife("hours");
+
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from("offers")
+    .select("*")
+    .eq("is_active", true)
+    .order("display_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error("getActiveOffers:", error.message);
+    return [];
+  }
+
+  return (data ?? []).map(toOffer);
 }
 
 export async function getStoreSettings(): Promise<StoreSettings> {
@@ -220,7 +281,7 @@ export async function getProducts(
 
   let query = supabase
     .from("products")
-    .select("*, category:categories(id,name,slug)")
+    .select("*, category:categories(id,name,name_en,slug), product_images(*)")
     .eq("is_available", true)
     .limit(fetchLimit);
 
@@ -241,10 +302,13 @@ export async function getProducts(
   ).slice(0, 6);
 
   if (terms.length > 0) {
+    // Match both languages so a search works whichever language the customer
+    // types in, regardless of the active site language.
     query = query.or(
       terms
         .flatMap((term) => [
           `title.ilike.%${term}%`,
+          `title_en.ilike.%${term}%`,
           `code.ilike.%${term}%`,
         ])
         .join(","),
@@ -285,7 +349,7 @@ export async function getProductById(
   const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("products")
-    .select("*, category:categories(id,name,slug)")
+    .select("*, category:categories(id,name,name_en,slug), product_images(*)")
     .eq("id", id)
     .eq("is_available", true)
     .maybeSingle();
@@ -312,7 +376,7 @@ export async function getRelatedProducts(
   const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("products")
-    .select("*, category:categories(id,name,slug)")
+    .select("*, category:categories(id,name,name_en,slug), product_images(*)")
     .eq("is_available", true)
     .eq("category_id", categoryId)
     .neq("id", excludeId)
@@ -392,7 +456,13 @@ export async function getCategoryShowcase(): Promise<CategoryShowcase[]> {
 
 export async function getHomepageData() {
   "use cache";
-  cacheTag("products", "categories", "store-settings", "hero-slides");
+  cacheTag(
+    "products",
+    "categories",
+    "store-settings",
+    "hero-slides",
+    "offers",
+  );
   cacheLife("minutes");
 
   const [
@@ -403,6 +473,7 @@ export async function getHomepageData() {
     newArrivals,
     dailyWear,
     heroSlides,
+    offers,
   ] = await Promise.all([
     getStoreSettings(),
     getActiveCategories(),
@@ -411,6 +482,7 @@ export async function getHomepageData() {
     getProducts({ sort: "new", limit: 8 }),
     getProducts({ dailyWear: true, sort: "featured", limit: 4 }),
     getHeroSlides(),
+    getActiveOffers(),
   ]);
 
   return {
@@ -421,5 +493,6 @@ export async function getHomepageData() {
     newArrivals,
     dailyWear,
     heroSlides,
+    offers,
   };
 }

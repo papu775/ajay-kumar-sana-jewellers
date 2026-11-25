@@ -13,9 +13,11 @@ import { cn, sanitizeSearchTerm } from "@/lib/utils";
 type Suggestion = {
   id: string;
   title: string;
+  title_en: string | null;
   code: string;
   image_url: string;
   price_note: string | null;
+  price_note_en: string | null;
 };
 
 export function SearchBar({ className }: { className?: string }) {
@@ -75,12 +77,13 @@ export function SearchBar({ className }: { className?: string }) {
       const supabase = createClient();
       const { data, error } = await supabase
         .from("products")
-        .select("id,title,code,image_url,price_note")
+        .select("id,title,title_en,code,image_url,price_note,price_note_en")
         .eq("is_available", true)
         .or(
           terms
             .flatMap((value) => [
               `title.ilike.%${value}%`,
+              `title_en.ilike.%${value}%`,
               `code.ilike.%${value}%`,
             ])
             .join(","),
@@ -262,11 +265,21 @@ export function SearchBar({ className }: { className?: string }) {
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-semibold text-maroon-900">
-                          {result.title}
+                          {locale === "en"
+                            ? result.title_en || result.title
+                            : result.title}
                         </span>
                         <span className="mt-0.5 block truncate text-[11px] text-ink-soft">
                           {result.code}
-                          {result.price_note ? ` • ${result.price_note}` : ""}
+                          {(locale === "en"
+                            ? result.price_note_en || result.price_note
+                            : result.price_note)
+                            ? ` • ${
+                                locale === "en"
+                                  ? result.price_note_en || result.price_note
+                                  : result.price_note
+                              }`
+                            : ""}
                         </span>
                       </span>
                     </button>

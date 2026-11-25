@@ -90,7 +90,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const [
     locale,
-    { settings, showcase, featured, newArrivals, dailyWear, heroSlides },
+    { settings, showcase, featured, newArrivals, dailyWear, heroSlides, offers },
   ] = await Promise.all([getLocale(), getHomepageData()]);
 
   const siteUrl = getSiteUrl();
@@ -122,7 +122,7 @@ export default async function HomePage() {
         locale={locale}
       />
       <ServiceHighlights locale={locale} />
-      <OfferRibbon settings={settings} locale={locale} />
+      <OfferRibbon settings={settings} offers={offers} locale={locale} />
       <ProductShowcase
         title={t("homeShowcase.featured.title")}
         subtitle={t("homeShowcase.featured.subtitle")}

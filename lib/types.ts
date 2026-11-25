@@ -7,10 +7,14 @@ export type StoreSettingsRow =
   Database["public"]["Tables"]["store_settings"]["Row"];
 export type HeroSlideRow =
   Database["public"]["Tables"]["hero_slides"]["Row"];
+export type ProductImageRow =
+  Database["public"]["Tables"]["product_images"]["Row"];
+export type OfferRow = Database["public"]["Tables"]["offers"]["Row"];
 
 export type Category = {
   id: string;
   name: string;
+  name_en: string | null;
   slug: string;
   display_order: number;
   is_active: boolean;
@@ -20,21 +24,33 @@ export type Category = {
 export type Product = {
   id: string;
   title: string;
+  title_en: string | null;
   code: string;
   category_id: string | null;
   description: string | null;
+  description_en: string | null;
   weight_or_spec: string | null;
+  weight_or_spec_en: string | null;
   price_note: string | null;
+  price_note_en: string | null;
   image_url: string;
   is_available: boolean;
   is_featured: boolean;
   created_at: string | null;
 };
 
-export type CategorySummary = Pick<Category, "id" | "name" | "slug">;
+export type CategorySummary = Pick<Category, "id" | "name" | "name_en" | "slug">;
+
+export type ProductImage = {
+  id: string;
+  productId: string;
+  imageUrl: string;
+  displayOrder: number;
+};
 
 export type ProductWithCategory = Product & {
   category: CategorySummary | null;
+  gallery?: ProductImage[];
 };
 
 export type StoreSettings = {
@@ -68,6 +84,20 @@ export type HeroSlide = {
   ctaLabelEn: string | null;
   displayOrder: number;
   isActive: boolean;
+};
+
+export type Offer = {
+  id: string;
+  titleBn: string;
+  titleEn: string | null;
+  descriptionBn: string | null;
+  descriptionEn: string | null;
+  imageUrl: string | null;
+  href: string | null;
+  isActive: boolean;
+  displayOrder: number;
+  createdAt: string | null;
+  updatedAt: string | null;
 };
 
 export type ProductFilters = {

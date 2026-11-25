@@ -1,3 +1,12 @@
+import {
+  categoryLabel,
+  DEFAULT_LOCALE,
+  productDescription,
+  productPriceNote,
+  productSpec,
+  productTitle,
+  type Locale,
+} from "@/lib/i18n/dictionary";
 import type { ProductWithCategory, StoreSettings } from "@/lib/types";
 
 function formatTelephone(phone: string): string {
@@ -179,23 +188,37 @@ export function getProductJsonLd({
   product,
   settings,
   siteUrl,
+  locale,
 }: {
   product: ProductWithCategory;
   settings: StoreSettings;
   siteUrl: string;
+  locale?: Locale;
 }) {
   const telephone = formatTelephone(settings.whatsappNumber);
-  const imageUrl = ensureAbsoluteUrl(
-    product.image_url,
-    siteUrl,
-    "/images/categories/necklace.webp",
-  );
-  const numericPrice = extractNumericPrice(product.price_note);
+  const title = productTitle(product, locale ?? DEFAULT_LOCALE) || product.title;
+  const spec = productSpec(product, locale ?? DEFAULT_LOCALE);
+  const priceNote = productPriceNote(product, locale ?? DEFAULT_LOCALE);
+  const description = productDescription(product, locale ?? DEFAULT_LOCALE);
 
-  const fallbackDescription = `${product.title} (${product.code}) — ${
-    product.weight_or_spec || "২২ ক্যারেট হলমার্ক সোনা"
+  const galleryImages = [
+    product.image_url,
+    ...(product.gallery ?? []).map((image) => image.imageUrl),
+  ]
+    .filter(Boolean)
+    .map((url) =>
+      ensureAbsoluteUrl(url, siteUrl, "/images/categories/necklace.webp"),
+    );
+
+  const imageUrl =
+    galleryImages[0] ??
+    ensureAbsoluteUrl(null, siteUrl, "/images/categories/necklace.webp");
+  const numericPrice = extractNumericPrice(priceNote);
+
+  const fallbackDescription = `${title} (${product.code}) — ${
+    spec || "২২ ক্যারেট হলমার্ক সোনা"
   }. ${
-    product.price_note || "বর্তমান সোনার দর ও মজুরি জানতে যোগাযোগ করুন"
+    priceNote || "বর্তমান সোনার দর ও মজুরি জানতে যোগাযোগ করুন"
   }। অজয় কুমার সানা জুয়েলার্স, রাজবলহাট, হুগলি।`;
 
   const additionalProperty: Array<{
@@ -225,11 +248,11 @@ export function getProductJsonLd({
     },
   ];
 
-  if (product.weight_or_spec) {
+  if (spec) {
     additionalProperty.unshift({
       "@type": "PropertyValue",
       name: "Specification / Weight",
-      value: product.weight_or_spec,
+      value: spec,
     });
   }
 
@@ -237,12 +260,13 @@ export function getProductJsonLd({
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": `${siteUrl}/products/${product.id}#product`,
-    name: product.title,
+    name: title,
     sku: product.code,
     mpn: product.code,
-    image: [imageUrl],
-    description: product.description || fallbackDescription,
-    category: product.category?.name || "Jewellery",
+    image: galleryImages.length > 0 ? galleryImages : [imageUrl],
+    description: description || fallbackDescription,
+    category:
+      categoryLabel(product.category, locale ?? DEFAULT_LOCALE) || "Jewellery",
     brand: {
       "@type": "Brand",
       name: settings.storeName,
@@ -264,7 +288,7 @@ export function getProductJsonLd({
         url: siteUrl,
       },
       description:
-        product.price_note ||
+        priceNote ||
         "Zero-payment inquiry: Contact on WhatsApp for today's gold rate and making charges. No upfront online payment required.",
     },
     additionalProperty,

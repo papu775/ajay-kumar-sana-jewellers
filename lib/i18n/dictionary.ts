@@ -304,6 +304,9 @@ const bn = {
   "product.zoomBadge": "বড় করে দেখুন",
   "product.galleryHint":
     "ছবির উপর মাউস রাখলে জুম হবে • ক্লিক করলে বড় ছবি দেখতে পাবেন",
+  "product.galleryThumbsAria": "গয়নার অন্যান্য ছবি",
+  "product.galleryThumbAria":
+    "ছবি {current} / {total} দেখুন",
   "product.lightboxClose": "বড় ছবি বন্ধ করুন",
   "product.invalid": "গয়নার আইডি সঠিক নয়",
 
@@ -548,21 +551,34 @@ const bn = {
   "productForm.uploading": "ছবি আপলোড হচ্ছে...",
   "productForm.saved": "সফলভাবে সংরক্ষণ হয়েছে।",
   "productForm.basicInfo": "মূল তথ্য",
-  "productForm.titleLabel": "গয়নার নাম",
+  "productForm.bnSection": "বাংলা তথ্য",
+  "productForm.enSection": "ইংরেজি তথ্য",
+  "productForm.titleLabel": "গয়নার নাম (বাংলা)",
   "productForm.titlePlaceholder": "যেমন: রাজকীয় সোনার নেকলেস",
+  "productForm.titleEnLabel": "গয়নার নাম (English)",
+  "productForm.titleEnPlaceholder": "e.g. Royal gold necklace",
   "productForm.codeLabel": "প্রোডাক্ট কোড",
   "productForm.codeHint": "ইংরেজি অক্ষর, সংখ্যা ও হাইফেন ব্যবহার করুন।",
   "productForm.categoryLabel": "ক্যাটাগরি",
   "productForm.categoryPlaceholder": "ক্যাটাগরি নির্বাচন করুন",
-  "productForm.specLabel": "ওজন / স্পেসিফিকেশন",
+  "productForm.specLabel": "ওজন / স্পেসিফিকেশন (বাংলা)",
   "productForm.specPlaceholder": "২২ ক্যারেট হলমার্ক সোনা • ওজন ১৮.৫ গ্রাম",
-  "productForm.priceLabel": "মূল্য নোট",
+  "productForm.specEnLabel": "ওজন / স্পেসিফিকেশন (English)",
+  "productForm.specEnPlaceholder": "22K hallmark gold • 18.5 g",
+  "productForm.priceLabel": "মূল্য নোট (বাংলা)",
   "productForm.pricePlaceholder": "₹১,২০,০০০ (আনুমানিক)",
+  "productForm.priceEnLabel": "মূল্য নোট (English)",
+  "productForm.priceEnPlaceholder": "₹1,20,000 (approx.)",
   "productForm.priceHint":
     "এটি কার্ডে দেখানো হবে। খালি রাখলে “মূল্য জানতে যোগাযোগ করুন” দেখাবে।",
-  "productForm.descriptionLabel": "বিবরণ",
+  "productForm.descriptionLabel": "বিবরণ (বাংলা)",
   "productForm.descriptionPlaceholder":
     "গয়নার ডিজাইন, কারিগরি, উপাদান ও অন্যান্য তথ্য লিখুন...",
+  "productForm.descriptionEnLabel": "বিবরণ (English)",
+  "productForm.descriptionEnPlaceholder":
+    "Describe the design, craftsmanship and materials...",
+  "productForm.enHint":
+    "ইংরেজি খালি রাখলে ইংরেজি মোডে বাংলা লেখাই দেখানো হবে।",
   "productForm.publishing": "প্রকাশ ও স্টক",
   "productForm.availableTitle": "স্টকে আছে",
   "productForm.availableDescription":
@@ -570,12 +586,22 @@ const bn = {
   "productForm.featuredTitle": "বিশেষ গয়না হিসেবে দেখান",
   "productForm.featuredDescription":
     "হোমপেজের “বিশেষভাবে নির্বাচিত” বিভাগে দেখাবে।",
-  "productForm.imageTitle": "গয়নার ছবি",
+  "productForm.imageTitle": "প্রধান ছবি",
   "productForm.imageDescription":
     "পরিষ্কার, ভালো আলোর ছবি দিন। ছবি আপলোডের আগে স্বয়ংক্রিয়ভাবে WebP-তে কম্প্রেস হবে।",
+  "productForm.galleryTitle": "অন্যান্য কোণ থেকে ছবি",
+  "productForm.galleryDescription":
+    "গ্রাহক যেন সব দিক থেকে গয়নাটি দেখতে পারে—সামনে, পাশে, ক্লোজ-আপ ও পেছনের ছবি যোগ করুন। প্রথমে যোগ করা ছবিগুলো আগে দেখাবে।",
+  "productForm.galleryAdd": "ছবি যোগ করুন",
+  "productForm.galleryRemove": "ছবি সরান",
+  "productForm.galleryEmpty":
+    "এখনো কোনো অতিরিক্ত ছবি নেই। একাধিক কোণের ছবি যোগ করে গ্রাহককে আরও ভালোভাবে দেখান।",
+  "productForm.gallerySaveHint":
+    "অতিরিক্ত ছবি পণ্য সংরক্ষণের সাথে সাথেই আপডেট হবে।",
   "productForm.tipsTitle": "টিপস",
   "productForm.tip1": "প্রোডাক্ট কোড ইউনিক হতে হবে।",
-  "productForm.tip2": "বাংলায় নাম ও বিবরণ দিলে গ্রাহক সহজে বুঝতে পারবেন।",
+  "productForm.tip2":
+    "বাংলা ও ইংরেজি—দুই ভাষার নাম ও বিবরণ দিলে সব গ্রাহক সহজে বুঝতে পারবেন।",
   "productForm.tip3": "ছবির পটভূমি গাঢ় হলে সোনার রং আরও ফুটে ওঠে।",
   "productForm.imageRequired": "গয়নার ছবি আপলোড করুন",
 
@@ -584,13 +610,15 @@ const bn = {
     "{count}টি ক্যাটাগরি • {active}টি ওয়েবসাইটে দৃশ্যমান",
   "adminCategories.addTitle": "নতুন ক্যাটাগরি যোগ করুন",
   "adminCategories.addDescription":
-    "ক্যাটাগরির নাম বাংলায় দিন এবং একটি ইংরেজি স্লাগ (URL-এ ব্যবহৃত হবে) লিখুন।",
-  "adminCategories.name": "নাম",
+    "ক্যাটাগরির নাম বাংলা ও ইংরেজি—দুই ভাষাতেই দিন এবং একটি ইংরেজি স্লাগ (URL-এ ব্যবহৃত হবে) লিখুন।",
+  "adminCategories.name": "নাম (বাংলা)",
   "adminCategories.namePlaceholder": "যেমন: নেকলেস",
+  "adminCategories.nameEn": "নাম (English)",
+  "adminCategories.nameEnPlaceholder": "e.g. Necklace",
   "adminCategories.slug": "স্লাগ",
   "adminCategories.slugHint": "শুধু ছোট ইংরেজি অক্ষর, সংখ্যা ও হাইফেন",
-  "adminCategories.order": "ক্রম",
   "adminCategories.add": "যোগ করুন",
+  "adminCategories.orderHint": "নতুন ক্যাটাগরি তালিকার শেষে যোগ হবে; পরে তীর চিহ্ন দিয়ে ক্রম বদলাতে পারবেন।",
   "adminCategories.emptyTitle": "এখনো কোনো ক্যাটাগরি নেই",
   "adminCategories.emptyDescription":
     "উপরের ফর্ম থেকে প্রথম ক্যাটাগরি যোগ করুন। যেমন: নেকলেস, বালা, কানের দুল, আংটি, চুড়ি বা মঙ্গলসূত্র।",
@@ -618,6 +646,43 @@ const bn = {
   "adminCategories.hasProducts":
     "এই ক্যাটাগরিতে পণ্য রয়েছে। আগে পণ্যগুলো সরান বা মুছে ফেলুন।",
   "adminCategories.actionFailed": "কাজটি সম্পন্ন করা যায়নি।",
+
+  "adminOffers.title": "অফার ও প্রচার",
+  "adminOffers.subtitle":
+    "এখানে যোগ করা অফার হোমপেজে দেখানো হবে। শুধু সক্রিয় অফারগুলো ওয়েবসাইটে দেখা যায়।",
+  "adminOffers.addTitle": "নতুন অফার যোগ করুন",
+  "adminOffers.addDescription":
+    "অফারের শিরোনাম ও বিবরণ বাংলা এবং (ঐচ্ছিকভাবে) ইংরেজিতে লিখুন। ছবি ও লিংক যোগ করতে পারেন।",
+  "adminOffers.emptyTitle": "এখনো কোনো অফার নেই",
+  "adminOffers.emptyDescription":
+    "উপরের ফর্ম থেকে প্রথম অফার যোগ করুন। যেমন: দুর্গাপূজা বিশেষ ছাড়, পুরাতন সোনা বদলে অতিরিক্ত সুবিধা।",
+  "adminOffers.count": "{count}টি অফার • {active}টি সক্রিয়",
+  "adminOffers.titleBn": "শিরোনাম (বাংলা)",
+  "adminOffers.titleBnPlaceholder": "দুর্গাপূজা বিশেষ ছাড়",
+  "adminOffers.titleEn": "শিরোনাম (English)",
+  "adminOffers.titleEnPlaceholder": "Durga Puja special discount",
+  "adminOffers.descriptionBn": "বিবরণ (বাংলা)",
+  "adminOffers.descriptionEn": "বিবরণ (English)",
+  "adminOffers.hrefLabel": "লিংক (ঐচ্ছিক)",
+  "adminOffers.hrefHint": "যেমন: /products?category=bridal অথবা /contact",
+  "adminOffers.href": "লিংক",
+  "adminOffers.image": "অফারের ছবি (ঐচ্ছিক)",
+  "adminOffers.imageHint": "ওয়াইড ছবি ব্যবহার করুন। ছবি না দিলে শুধু লেখা দেখাবে।",
+  "adminOffers.uploadImage": "ছবি আপলোড করুন",
+  "adminOffers.changeImage": "ছবি বদলান",
+  "adminOffers.removeImage": "ছবি সরান",
+  "adminOffers.add": "অফার যোগ করুন",
+  "adminOffers.save": "অফার সংরক্ষণ করুন",
+  "adminOffers.edit": "সম্পাদনা",
+  "adminOffers.delete": "অফার মুছে ফেলুন",
+  "adminOffers.deleteConfirm": "এই অফারটি কি স্থায়ীভাবে মুছে ফেলবেন?",
+  "adminOffers.hide": "অফার লুকান",
+  "adminOffers.show": "অফার সক্রিয় করুন",
+  "adminOffers.moveUp": "অফার উপরে সরান",
+  "adminOffers.moveDown": "অফার নিচে সরান",
+  "adminOffers.active": "সক্রিয়",
+  "adminOffers.inactive": "নিষ্ক্রিয়",
+  "adminOffers.actionFailed": "কাজটি সম্পন্ন করা যায়নি।",
 
   "adminSettings.title": "দোকানের সেটিংস",
   "adminSettings.subtitle":
@@ -698,6 +763,8 @@ const bn = {
 
   "validation.product.titleMin": "গয়নার নাম কমপক্ষে ২ অক্ষরের হতে হবে",
   "validation.product.titleMax": "গয়নার নাম ১৬০ অক্ষরের মধ্যে হতে হবে",
+  "validation.product.titleEnMin": "গয়নার ইংরেজি নাম কমপক্ষে ২ অক্ষরের হতে হবে",
+  "validation.product.titleEnMax": "ইংরেজি নাম ১৬০ অক্ষরের মধ্যে হতে হবে",
   "validation.product.codeMin": "প্রোডাক্ট কোড কমপক্ষে ২ অক্ষরের হতে হবে",
   "validation.product.codeMax": "প্রোডাক্ট কোড ৪০ অক্ষরের মধ্যে হতে হবে",
   "validation.product.codeFormat":
@@ -710,14 +777,17 @@ const bn = {
   "validation.product.imageInvalid": "ছবির URL সঠিক নয়",
   "validation.category.nameMin": "ক্যাটাগরির নাম কমপক্ষে ২ অক্ষরের হতে হবে",
   "validation.category.nameMax": "ক্যাটাগরির নাম ৬০ অক্ষরের মধ্যে হতে হবে",
+  "validation.category.nameEnMin": "ক্যাটাগরির ইংরেজি নাম কমপক্ষে ২ অক্ষরের হতে হবে",
+  "validation.category.nameEnMax": "ইংরেজি নাম ৬০ অক্ষরের মধ্যে হতে হবে",
   "validation.category.slugMin": "স্লাগ কমপক্ষে ২ অক্ষরের হতে হবে",
   "validation.category.slugMax": "স্লাগ ৬০ অক্ষরের মধ্যে হতে হবে",
   "validation.category.slugFormat":
     "স্লাগে শুধু ছোট ইংরেজি অক্ষর, সংখ্যা ও হাইফেন ব্যবহার করুন",
-  "validation.category.orderNumber": "ক্রম একটি সংখ্যা হতে হবে",
-  "validation.category.orderInt": "ক্রম পূর্ণসংখ্যা হতে হবে",
-  "validation.category.orderMin": "ক্রম ০ বা তার বেশি হতে হবে",
-  "validation.category.orderMax": "ক্রম ৯৯৯-এর মধ্যে হতে হবে",
+  "validation.offer.titleMin": "অফারের শিরোনাম কমপক্ষে ২ অক্ষরের হতে হবে",
+  "validation.offer.titleMax": "অফারের শিরোনাম ১৪০ অক্ষরের মধ্যে হতে হবে",
+  "validation.offer.descriptionMax": "অফারের বিবরণ ৩০০ অক্ষরের মধ্যে হতে হবে",
+  "validation.offer.imageInvalid": "ছবির URL সঠিক নয়",
+  "validation.offer.hrefInvalid": "লিংক সঠিক নয়",
   "validation.settings.storeNameMin": "দোকানের নাম কমপক্ষে ২ অক্ষরের হতে হবে",
   "validation.settings.storeNameMax": "দোকানের নাম ১২০ অক্ষরের মধ্যে হতে হবে",
   "validation.settings.whatsappInvalid":
@@ -837,6 +907,25 @@ const bn = {
   "adminActions.heroSlideOrderUpdated": "স্লাইডের ক্রম আপডেট হয়েছে।",
   "adminActions.heroSlideDeleteFailed": "স্লাইড মোছা যায়নি।",
   "adminActions.heroSlideDeleted": "স্লাইড মুছে ফেলা হয়েছে।",
+  "adminActions.invalidOfferId": "অফারের আইডি সঠিক নয়।",
+  "adminActions.offerNotFound": "অফারটি পাওয়া যায়নি।",
+  "adminActions.offerFetchFailed": "অফারের তথ্য পাওয়া যায়নি।",
+  "adminActions.offerAdded": "নতুন অফার যোগ করা হয়েছে।",
+  "adminActions.offerAddFailed":
+    "অফার যোগ করা যায়নি। আবার চেষ্টা করুন।",
+  "adminActions.offerSaved": "অফার সংরক্ষণ করা হয়েছে।",
+  "adminActions.offerSaveFailed":
+    "অফার সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।",
+  "adminActions.offerToggleFailed": "অফারের অবস্থা পরিবর্তন করা যায়নি।",
+  "adminActions.offerActivated": "অফারটি সক্রিয় করা হয়েছে।",
+  "adminActions.offerDeactivated": "অফারটি নিষ্ক্রিয় করা হয়েছে।",
+  "adminActions.offerListFailed": "অফার তালিকা পাওয়া যায়নি।",
+  "adminActions.offerMoveFailed": "অফারের ক্রম পরিবর্তন করা যায়নি।",
+  "adminActions.offerOrderUpdated": "অফারের ক্রম আপডেট হয়েছে।",
+  "adminActions.offerDeleteFailed": "অফার মোছা যায়নি।",
+  "adminActions.offerDeleted": "অফার মুছে ফেলা হয়েছে।",
+  "adminActions.productImagesSaveFailed":
+    "পণ্যের অতিরিক্ত ছবি সংরক্ষণ করা যায়নি।",
   "adminActions.categoryRequired": "আগে একটি ক্যাটাগরি যোগ করুন",
   "adminActions.categoryRequiredHint":
     "নতুন পণ্য যোগ করার জন্য কমপক্ষে একটি সক্রিয় ক্যাটাগরি থাকতে হবে।",
@@ -1168,6 +1257,8 @@ const en: Dictionary = {
   "product.zoomBadge": "View larger",
   "product.galleryHint":
     "Hover over the image to zoom • Click to open the full image",
+  "product.galleryThumbsAria": "More images of the piece",
+  "product.galleryThumbAria": "View image {current} of {total}",
   "product.lightboxClose": "Close full image",
   "product.invalid": "Invalid jewellery ID",
 
@@ -1414,21 +1505,34 @@ const en: Dictionary = {
   "productForm.uploading": "Uploading image...",
   "productForm.saved": "Saved successfully.",
   "productForm.basicInfo": "Basic information",
-  "productForm.titleLabel": "Jewellery name",
+  "productForm.bnSection": "Bengali content",
+  "productForm.enSection": "English content",
+  "productForm.titleLabel": "Jewellery name (Bengali)",
   "productForm.titlePlaceholder": "e.g. Royal gold necklace",
+  "productForm.titleEnLabel": "Jewellery name (English)",
+  "productForm.titleEnPlaceholder": "e.g. Royal gold necklace",
   "productForm.codeLabel": "Product code",
   "productForm.codeHint": "Use English letters, numbers and hyphens.",
   "productForm.categoryLabel": "Category",
   "productForm.categoryPlaceholder": "Select a category",
-  "productForm.specLabel": "Weight / specification",
-  "productForm.specPlaceholder": "22 carat hallmark gold • weight 18.5 grams",
-  "productForm.priceLabel": "Price note",
-  "productForm.pricePlaceholder": "₹1,20,000 (approximate)",
+  "productForm.specLabel": "Weight / specification (Bengali)",
+  "productForm.specPlaceholder": "২২ ক্যারেট হলমার্ক সোনা • ওজন ১৮.৫ গ্রাম",
+  "productForm.specEnLabel": "Weight / specification (English)",
+  "productForm.specEnPlaceholder": "22K hallmark gold • 18.5 g",
+  "productForm.priceLabel": "Price note (Bengali)",
+  "productForm.pricePlaceholder": "₹১,২০,০০০ (আনুমানিক)",
+  "productForm.priceEnLabel": "Price note (English)",
+  "productForm.priceEnPlaceholder": "₹1,20,000 (approximate)",
   "productForm.priceHint":
     "Shown on the product card. Leave blank to display “Contact us for price”.",
-  "productForm.descriptionLabel": "Description",
+  "productForm.descriptionLabel": "Description (Bengali)",
   "productForm.descriptionPlaceholder":
+    "গয়নার ডিজাইন, কারিগরি, উপাদান ও অন্যান্য তথ্য লিখুন...",
+  "productForm.descriptionEnLabel": "Description (English)",
+  "productForm.descriptionEnPlaceholder":
     "Describe the design, craftsmanship, materials and other details...",
+  "productForm.enHint":
+    "If English is left blank, the Bengali text is shown in English mode.",
   "productForm.publishing": "Publishing & stock",
   "productForm.availableTitle": "In stock",
   "productForm.availableDescription":
@@ -1436,12 +1540,22 @@ const en: Dictionary = {
   "productForm.featuredTitle": "Show as featured",
   "productForm.featuredDescription":
     "Appears in the “Featured jewellery” section on the homepage.",
-  "productForm.imageTitle": "Jewellery image",
+  "productForm.imageTitle": "Main image",
   "productForm.imageDescription":
     "Use a clear, well-lit photo. Images are automatically compressed to WebP before upload.",
+  "productForm.galleryTitle": "Additional angle images",
+  "productForm.galleryDescription":
+    "Let customers see the piece from every side—add front, side, close-up and back shots. Images added first are shown first.",
+  "productForm.galleryAdd": "Add image",
+  "productForm.galleryRemove": "Remove image",
+  "productForm.galleryEmpty":
+    "No extra images yet. Add multiple angles so customers can see the piece from every side.",
+  "productForm.gallerySaveHint":
+    "Extra images are updated as soon as you save the product.",
   "productForm.tipsTitle": "Tips",
   "productForm.tip1": "The product code must be unique.",
-  "productForm.tip2": "Bengali names and descriptions are easiest for customers.",
+  "productForm.tip2":
+    "Add names and descriptions in both Bengali and English so every customer understands.",
   "productForm.tip3": "A darker background makes the gold colour stand out.",
   "productForm.imageRequired": "Please upload a jewellery image",
 
@@ -1450,13 +1564,15 @@ const en: Dictionary = {
     "{count} categories • {active} visible on the website",
   "adminCategories.addTitle": "Add a new category",
   "adminCategories.addDescription":
-    "Enter the category name in Bengali and an English slug (used in the URL).",
-  "adminCategories.name": "Name",
-  "adminCategories.namePlaceholder": "e.g. Necklace",
+    "Enter the category name in both Bengali and English, plus an English slug (used in the URL).",
+  "adminCategories.name": "Name (Bengali)",
+  "adminCategories.namePlaceholder": "e.g. নেকলেস",
+  "adminCategories.nameEn": "Name (English)",
+  "adminCategories.nameEnPlaceholder": "e.g. Necklace",
   "adminCategories.slug": "Slug",
   "adminCategories.slugHint": "Lowercase English letters, numbers and hyphens only",
-  "adminCategories.order": "Order",
   "adminCategories.add": "Add",
+  "adminCategories.orderHint": "New categories are added at the end of the list; reorder them later with the arrow buttons.",
   "adminCategories.emptyTitle": "No categories yet",
   "adminCategories.emptyDescription":
     "Add your first category using the form above. For example: necklace, bangles, earrings, rings, bracelets or mangalsutra.",
@@ -1484,6 +1600,43 @@ const en: Dictionary = {
   "adminCategories.hasProducts":
     "This category contains products. Move or delete those products first.",
   "adminCategories.actionFailed": "The action could not be completed.",
+
+  "adminOffers.title": "Offers & promotions",
+  "adminOffers.subtitle":
+    "Offers added here appear on the homepage. Only active offers are shown on the website.",
+  "adminOffers.addTitle": "Add a new offer",
+  "adminOffers.addDescription":
+    "Enter the offer title and description in Bengali and (optionally) English. You can add an image and a link.",
+  "adminOffers.emptyTitle": "No offers yet",
+  "adminOffers.emptyDescription":
+    "Add your first offer using the form above. For example: Durga Puja special discount, extra value on old gold exchange.",
+  "adminOffers.count": "{count} offers • {active} active",
+  "adminOffers.titleBn": "Title (Bengali)",
+  "adminOffers.titleBnPlaceholder": "দুর্গাপূজা বিশেষ ছাড়",
+  "adminOffers.titleEn": "Title (English)",
+  "adminOffers.titleEnPlaceholder": "Durga Puja special discount",
+  "adminOffers.descriptionBn": "Description (Bengali)",
+  "adminOffers.descriptionEn": "Description (English)",
+  "adminOffers.hrefLabel": "Link (optional)",
+  "adminOffers.hrefHint": "e.g. /products?category=bridal or /contact",
+  "adminOffers.href": "Link",
+  "adminOffers.image": "Offer image (optional)",
+  "adminOffers.imageHint": "Use a wide image. Without an image, only the text is shown.",
+  "adminOffers.uploadImage": "Upload image",
+  "adminOffers.changeImage": "Change image",
+  "adminOffers.removeImage": "Remove image",
+  "adminOffers.add": "Add offer",
+  "adminOffers.save": "Save offer",
+  "adminOffers.edit": "Edit",
+  "adminOffers.delete": "Delete offer",
+  "adminOffers.deleteConfirm": "Delete this offer permanently?",
+  "adminOffers.hide": "Hide offer",
+  "adminOffers.show": "Activate offer",
+  "adminOffers.moveUp": "Move offer up",
+  "adminOffers.moveDown": "Move offer down",
+  "adminOffers.active": "Active",
+  "adminOffers.inactive": "Inactive",
+  "adminOffers.actionFailed": "The action could not be completed.",
 
   "adminSettings.title": "Store settings",
   "adminSettings.subtitle":
@@ -1579,8 +1732,29 @@ const en: Dictionary = {
   "adminActions.heroSlideOrderUpdated": "The slide order was updated.",
   "adminActions.heroSlideDeleteFailed": "The slide could not be deleted.",
   "adminActions.heroSlideDeleted": "The slide has been deleted.",
+  "adminActions.invalidOfferId": "The offer id is not valid.",
+  "adminActions.offerNotFound": "The offer was not found.",
+  "adminActions.offerFetchFailed": "The offer data could not be loaded.",
+  "adminActions.offerAdded": "New offer added.",
+  "adminActions.offerAddFailed":
+    "The offer could not be added. Please try again.",
+  "adminActions.offerSaved": "Offer saved.",
+  "adminActions.offerSaveFailed":
+    "The offer could not be saved. Please try again.",
+  "adminActions.offerToggleFailed": "The offer status could not be changed.",
+  "adminActions.offerActivated": "The offer is now active.",
+  "adminActions.offerDeactivated": "The offer has been deactivated.",
+  "adminActions.offerListFailed": "The offer list could not be loaded.",
+  "adminActions.offerMoveFailed": "The offer order could not be changed.",
+  "adminActions.offerOrderUpdated": "The offer order was updated.",
+  "adminActions.offerDeleteFailed": "The offer could not be deleted.",
+  "adminActions.offerDeleted": "The offer has been deleted.",
+  "adminActions.productImagesSaveFailed":
+    "The extra product images could not be saved.",
   "validation.product.titleMin": "Jewellery name must be at least 2 characters",
   "validation.product.titleMax": "Jewellery name must be within 160 characters",
+  "validation.product.titleEnMin": "English jewellery name must be at least 2 characters",
+  "validation.product.titleEnMax": "English name must be within 160 characters",
   "validation.product.codeMin": "Product code must be at least 2 characters",
   "validation.product.codeMax": "Product code must be within 40 characters",
   "validation.product.codeFormat":
@@ -1593,14 +1767,17 @@ const en: Dictionary = {
   "validation.product.imageInvalid": "The image URL is not valid",
   "validation.category.nameMin": "Category name must be at least 2 characters",
   "validation.category.nameMax": "Category name must be within 60 characters",
+  "validation.category.nameEnMin": "English category name must be at least 2 characters",
+  "validation.category.nameEnMax": "English name must be within 60 characters",
   "validation.category.slugMin": "Slug must be at least 2 characters",
   "validation.category.slugMax": "Slug must be within 60 characters",
   "validation.category.slugFormat":
     "Use only lowercase English letters, numbers and hyphens in the slug",
-  "validation.category.orderNumber": "Order must be a number",
-  "validation.category.orderInt": "Order must be a whole number",
-  "validation.category.orderMin": "Order must be 0 or more",
-  "validation.category.orderMax": "Order must be within 999",
+  "validation.offer.titleMin": "Offer title must be at least 2 characters",
+  "validation.offer.titleMax": "Offer title must be within 140 characters",
+  "validation.offer.descriptionMax": "Offer description must be within 300 characters",
+  "validation.offer.imageInvalid": "The image URL is not valid",
+  "validation.offer.hrefInvalid": "The link is not valid",
   "validation.settings.storeNameMin": "Store name must be at least 2 characters",
   "validation.settings.storeNameMax": "Store name must be within 120 characters",
   "validation.settings.whatsappInvalid":
@@ -1815,15 +1992,84 @@ const CATEGORY_LABELS_EN: Record<string, string> = {
 };
 
 export function categoryLabel(
-  category: { name: string; slug?: string | null } | null | undefined,
+  category:
+    | { name: string; name_en?: string | null; slug?: string | null }
+    | null
+    | undefined,
   locale: Locale,
 ): string {
   if (!category) return "";
   if (locale === "bn") return category.name;
+
+  const english = category.name_en?.trim();
+  if (english) return english;
+
   return (
     (category.slug ? CATEGORY_LABELS_EN[category.slug] : undefined) ??
     category.name
   );
+}
+
+type BilingualProduct = {
+  title: string;
+  title_en?: string | null;
+  description?: string | null;
+  description_en?: string | null;
+  weight_or_spec?: string | null;
+  weight_or_spec_en?: string | null;
+  price_note?: string | null;
+  price_note_en?: string | null;
+};
+
+/**
+ * Picks a product field for the active locale. Bengali is the primary
+ * language, so English mode falls back to the Bengali value when no English
+ * translation has been entered.
+ */
+function productField(
+  bn: string | null | undefined,
+  en: string | null | undefined,
+  locale: Locale,
+): string | null {
+  if (locale === "en") {
+    const english = en?.trim();
+    if (english) return english;
+  }
+
+  return bn?.trim() || en?.trim() || null;
+}
+
+export function productTitle(product: BilingualProduct, locale: Locale): string {
+  return productField(product.title, product.title_en, locale) ?? "";
+}
+
+export function productDescription(
+  product: BilingualProduct,
+  locale: Locale,
+): string | null {
+  return productField(
+    product.description,
+    product.description_en,
+    locale,
+  );
+}
+
+export function productSpec(
+  product: BilingualProduct,
+  locale: Locale,
+): string | null {
+  return productField(
+    product.weight_or_spec,
+    product.weight_or_spec_en,
+    locale,
+  );
+}
+
+export function productPriceNote(
+  product: BilingualProduct,
+  locale: Locale,
+): string | null {
+  return productField(product.price_note, product.price_note_en, locale);
 }
 
 /**

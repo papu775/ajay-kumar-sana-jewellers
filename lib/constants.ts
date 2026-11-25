@@ -107,6 +107,7 @@ export const COLLECTION_SLUGS = ["bridal", "puja"] as const;
 export const ADMIN_NAV = [
   { labelKey: "adminProducts.title", href: "/admin/products", icon: "package" },
   { labelKey: "adminCategories.title", href: "/admin/categories", icon: "tags" },
+  { labelKey: "adminOffers.title", href: "/admin/offers", icon: "tag" },
   { labelKey: "adminSettings.title", href: "/admin/settings", icon: "settings" },
 ] as const satisfies ReadonlyArray<{
   labelKey: TranslationKey;

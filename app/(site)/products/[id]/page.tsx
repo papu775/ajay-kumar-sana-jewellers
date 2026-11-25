@@ -24,6 +24,10 @@ import {
 } from "@/lib/data/public";
 import {
   categoryLabel,
+  productDescription,
+  productPriceNote,
+  productSpec,
+  productTitle,
   translate,
 } from "@/lib/i18n/dictionary";
 import { getLocale } from "@/lib/i18n/server";
@@ -66,23 +70,31 @@ export async function generateMetadata({
   const siteUrl = getSiteUrl();
   const isBn = locale === "bn";
   const fallbackSpec = t("product.guarantees.hallmark");
+  const localizedTitle = productTitle(product, locale) || product.title;
+  const localizedDescription = productDescription(product, locale);
+  const localizedSpec = productSpec(product, locale);
+  const localizedPrice = productPriceNote(product, locale);
   const description =
-    product.description ||
-    `${product.title} (${product.code}) — ${product.weight_or_spec || fallbackSpec}. ${product.price_note || t("product.contactForPrice")}. ${settings.storeName}, ${settings.address}। জিরো-পেমেন্ট WhatsApp ইনকোয়ারি ও বুকিং।`;
+    localizedDescription ||
+    `${localizedTitle} (${product.code}) — ${localizedSpec || fallbackSpec}. ${localizedPrice || t("product.contactForPrice")}. ${settings.storeName}, ${settings.address}। জিরো-পেমেন্ট WhatsApp ইনকোয়ারি ও বুকিং।`;
 
-  const imageUrl = product.image_url?.startsWith("http")
-    ? product.image_url
-    : `${siteUrl}${product.image_url || "/images/categories/necklace.webp"}`;
+  const heroImageUrl = product.image_url;
+  const imageUrl = heroImageUrl?.startsWith("http")
+    ? heroImageUrl
+    : `${siteUrl}${heroImageUrl || "/images/categories/necklace.webp"}`;
 
-  const title = `${product.title} (${product.code}) | ${settings.storeName}`;
+  const title = `${localizedTitle} (${product.code}) | ${settings.storeName}`;
 
   return {
     title,
     description: truncate(description, 160),
     keywords: [
+      localizedTitle,
       product.title,
+      product.title_en,
       product.code,
       product.category?.name,
+      product.category?.name_en,
       settings.storeName,
       "Ajay Kumar Sana Jewellers",
       "হলমার্ক সোনার গয়না",
@@ -102,7 +114,7 @@ export async function generateMetadata({
           url: imageUrl,
           width: 800,
           height: 800,
-          alt: product.title,
+          alt: localizedTitle,
         },
       ],
     },
@@ -152,6 +164,16 @@ async function ProductDetail({ params }: { params: ProductParams }) {
 
   const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
 
+  const title = productTitle(product, locale) || product.title;
+  const description = productDescription(product, locale);
+  const spec = productSpec(product, locale);
+  const priceNote = productPriceNote(product, locale);
+
+  const galleryImages = [
+    product.image_url,
+    ...(product.gallery ?? []).map((image) => image.imageUrl),
+  ].filter(Boolean);
+
   const related = await getRelatedProducts(product.category_id, product.id, 4);
   const siteUrl = getSiteUrl();
   const whatsappHref = buildWhatsAppUrl(
@@ -161,18 +183,21 @@ async function ProductDetail({ params }: { params: ProductParams }) {
 
   const shortlistItem = {
     id: product.id,
-    title: product.title,
+    title,
     code: product.code,
     imageUrl: product.image_url,
-    priceNote: product.price_note,
-    weightOrSpec: product.weight_or_spec,
-    categoryName: product.category?.name ?? null,
+    priceNote,
+    weightOrSpec: spec,
+    categoryName: product.category
+      ? categoryLabel(product.category, locale)
+      : null,
   };
 
   const productJsonLd = getProductJsonLd({
     product,
     settings,
     siteUrl,
+    locale,
   });
 
   const breadcrumbs = [
@@ -188,7 +213,7 @@ async function ProductDetail({ params }: { params: ProductParams }) {
   }
 
   breadcrumbs.push({
-    name: product.title,
+    name: title,
     url: `${siteUrl}/products/${product.id}`,
   });
 
@@ -227,7 +252,7 @@ async function ProductDetail({ params }: { params: ProductParams }) {
             ) : null}
             <ChevronRight className="h-3 w-3" aria-hidden="true" />
             <span className="max-w-[16rem] truncate font-semibold text-maroon-900">
-              {product.title}
+              {title}
             </span>
           </nav>
         </div>
@@ -236,8 +261,8 @@ async function ProductDetail({ params }: { params: ProductParams }) {
       <div className="container-lux min-w-0 py-7 sm:py-10">
         <div className="grid min-w-0 gap-7 lg:grid-cols-2 lg:gap-10">
           <ProductGallery
-            imageUrl={product.image_url}
-            title={product.title}
+            images={galleryImages}
+            title={title}
           />
 
           <div className="min-w-0">
@@ -271,7 +296,7 @@ async function ProductDetail({ params }: { params: ProductParams }) {
               itemProp="name"
               className="mt-3 break-words font-display text-2xl font-bold leading-tight tracking-tight text-maroon-900 sm:text-3xl lg:text-4xl"
             >
-              {product.title}
+              {title}
             </h1>
 
             <p className="mt-2 text-xs text-ink-soft">
@@ -281,13 +306,13 @@ async function ProductDetail({ params }: { params: ProductParams }) {
               </span>
             </p>
 
-            {product.price_note ? (
+            {priceNote ? (
               <div className="mt-5 rounded-2xl border border-gold-500/30 bg-gradient-to-r from-cream-100 to-cream-50 px-4 py-3.5">
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-700">
                   {t("product.priceLabel")}
                 </p>
                 <p className="mt-1 font-display text-xl font-bold text-maroon-900 sm:text-2xl">
-                  {product.price_note}
+                  {priceNote}
                 </p>
                 <p className="mt-1 text-[11px] text-ink-soft">
                   {t("product.priceNote")}
@@ -301,7 +326,7 @@ async function ProductDetail({ params }: { params: ProductParams }) {
               </div>
             )}
 
-            {product.weight_or_spec ? (
+            {spec ? (
               <dl className="mt-3 flex items-start gap-2.5 rounded-xl border border-maroon-900/10 bg-white/70 px-3.5 py-3">
                 <dt className="sr-only">{t("product.specLabel")}</dt>
                 <ShieldCheck
@@ -313,13 +338,13 @@ async function ProductDetail({ params }: { params: ProductParams }) {
                     {t("product.specLabel")}
                   </p>
                   <dd className="mt-0.5 break-words text-sm font-medium text-ink">
-                    {product.weight_or_spec}
+                    {spec}
                   </dd>
                 </div>
               </dl>
             ) : null}
 
-            {product.description ? (
+            {description ? (
               <div className="mt-5">
                 <h2 className="font-display text-base font-bold text-maroon-900">
                   {t("product.descriptionTitle")}
@@ -328,7 +353,7 @@ async function ProductDetail({ params }: { params: ProductParams }) {
                   itemProp="description"
                   className="mt-2 break-words whitespace-pre-line text-sm leading-7 text-ink-soft"
                 >
-                  {product.description}
+                  {description}
                 </p>
               </div>
             ) : null}

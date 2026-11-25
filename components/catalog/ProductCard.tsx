@@ -6,9 +6,13 @@ import { AddToShortlistButton } from "@/components/catalog/AddToShortlistButton"
 import { PRODUCT_IMAGE_FALLBACK } from "@/lib/constants";
 import {
   categoryLabel,
+  productPriceNote,
+  productSpec,
+  productTitle,
   translate,
   type Locale,
 } from "@/lib/i18n/dictionary";
+import { skipImageOptimization } from "@/lib/image";
 import type { ProductWithCategory, ShortlistItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -25,14 +29,21 @@ export function ProductCard({
 }) {
   const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
 
+  const title = productTitle(product, locale) || product.title;
+  const spec = productSpec(product, locale);
+  const priceNote = productPriceNote(product, locale);
+  const imageUrl = product.image_url || PRODUCT_IMAGE_FALLBACK;
+
   const shortlistItem: ShortlistItem = {
     id: product.id,
-    title: product.title,
+    title,
     code: product.code,
-    imageUrl: product.image_url || PRODUCT_IMAGE_FALLBACK,
-    priceNote: product.price_note,
-    weightOrSpec: product.weight_or_spec,
-    categoryName: product.category?.name ?? null,
+    imageUrl,
+    priceNote,
+    weightOrSpec: spec,
+    categoryName: product.category
+      ? categoryLabel(product.category, locale)
+      : null,
   };
 
   return (
@@ -46,15 +57,16 @@ export function ProductCard({
         <Link
           href={`/products/${product.id}`}
           className="absolute inset-0"
-          aria-label={`${product.title} — ${t("common.details")}`}
+          aria-label={`${title} — ${t("common.details")}`}
         >
           <Image
-            src={product.image_url || PRODUCT_IMAGE_FALLBACK}
-            alt={product.title}
+            src={imageUrl}
+            alt={title}
             fill
             priority={priority}
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             className="object-cover transition duration-700 group-hover:scale-105"
+            unoptimized={skipImageOptimization(imageUrl)}
           />
           <span className="absolute inset-0 bg-gradient-to-t from-maroon-950/45 via-transparent to-transparent opacity-70" />
         </Link>
@@ -91,7 +103,7 @@ export function ProductCard({
             href={`/products/${product.id}`}
             className="transition hover:text-maroon-700"
           >
-            {product.title}
+            {title}
           </Link>
         </h3>
 
@@ -100,16 +112,16 @@ export function ProductCard({
           <span className="font-semibold text-maroon-800">{product.code}</span>
         </p>
 
-        {product.weight_or_spec ? (
+        {spec ? (
           <p className="mt-1 line-clamp-1 break-words text-[11px] text-ink-soft/85">
             <span className="sr-only">{t("common.weightSpec")}: </span>
-            {product.weight_or_spec}
+            {spec}
           </p>
         ) : null}
 
         <div className="mt-auto flex min-w-0 flex-wrap items-end justify-between gap-x-2 gap-y-1 pt-3">
           <p className="min-w-0 break-words text-xs font-bold text-maroon-800 sm:text-sm">
-            {product.price_note || t("common.contactForPrice")}
+            {priceNote || t("common.contactForPrice")}
           </p>
           <Link
             href={`/products/${product.id}`}
