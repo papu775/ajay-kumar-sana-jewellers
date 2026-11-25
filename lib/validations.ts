@@ -96,11 +96,40 @@ export function createSettingsSchema(t: Translator) {
       .min(2, t("validation.settings.addressRequired"))
       .max(300, t("validation.settings.addressMax")),
     offer_text: optionalText(220, t("validation.settings.offerMax")),
-    hero_banner_url: optionalText(
-      1000,
-      t("validation.settings.bannerUrlInvalid"),
-    ),
     logo_url: optionalText(1000, t("validation.settings.logoUrlInvalid")),
+  });
+}
+
+export function createHeroSlideSchema(t: Translator) {
+  return z.object({
+    image_url: z
+      .string()
+      .trim()
+      .min(1, t("validation.heroSlide.imageRequired"))
+      .max(1000, t("validation.heroSlide.imageInvalid")),
+    href: z
+      .string()
+      .trim()
+      .min(1, t("validation.heroSlide.hrefRequired"))
+      .max(500, t("validation.heroSlide.hrefInvalid")),
+    eyebrow_bn: optionalText(80, t("validation.heroSlide.eyebrowMax")),
+    eyebrow_en: optionalText(80, t("validation.heroSlide.eyebrowMax")),
+    title1_bn: z
+      .string()
+      .trim()
+      .min(1, t("validation.heroSlide.titleRequired"))
+      .max(80, t("validation.heroSlide.titleMax")),
+    title1_en: optionalText(80, t("validation.heroSlide.titleMax")),
+    title2_bn: optionalText(80, t("validation.heroSlide.titleMax")),
+    title2_en: optionalText(80, t("validation.heroSlide.titleMax")),
+    tagline_bn: optionalText(140, t("validation.heroSlide.taglineMax")),
+    tagline_en: optionalText(140, t("validation.heroSlide.taglineMax")),
+    description_bn: optionalText(400, t("validation.heroSlide.descriptionMax")),
+    description_en: optionalText(400, t("validation.heroSlide.descriptionMax")),
+    badge_bn: optionalText(200, t("validation.heroSlide.badgeMax")),
+    badge_en: optionalText(200, t("validation.heroSlide.badgeMax")),
+    cta_label_bn: optionalText(60, t("validation.heroSlide.ctaMax")),
+    cta_label_en: optionalText(60, t("validation.heroSlide.ctaMax")),
   });
 }
 

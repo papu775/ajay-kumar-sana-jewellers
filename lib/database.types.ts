@@ -37,6 +37,20 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"hero_slides": {
+                  Row: {
+                    "badge_bn": string | null,"badge_en": string | null,"created_at": string | null,"cta_label_bn": string | null,"cta_label_en": string | null,"description_bn": string | null,"description_en": string | null,"display_order": number,"eyebrow_bn": string | null,"eyebrow_en": string | null,"href": string,"id": string,"image_url": string,"is_active": boolean,"tagline_bn": string | null,"tagline_en": string | null,"title1_bn": string,"title1_en": string | null,"title2_bn": string | null,"title2_en": string | null,"updated_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "badge_bn"?: string | null,"badge_en"?: string | null,"created_at"?: string | null,"cta_label_bn"?: string | null,"cta_label_en"?: string | null,"description_bn"?: string | null,"description_en"?: string | null,"display_order"?: number,"eyebrow_bn"?: string | null,"eyebrow_en"?: string | null,"href"?: string,"id"?: string,"image_url": string,"is_active"?: boolean,"tagline_bn"?: string | null,"tagline_en"?: string | null,"title1_bn": string,"title1_en"?: string | null,"title2_bn"?: string | null,"title2_en"?: string | null,"updated_at"?: string | null
+                  }
+                  Update: {
+                    "badge_bn"?: string | null,"badge_en"?: string | null,"created_at"?: string | null,"cta_label_bn"?: string | null,"cta_label_en"?: string | null,"description_bn"?: string | null,"description_en"?: string | null,"display_order"?: number,"eyebrow_bn"?: string | null,"eyebrow_en"?: string | null,"href"?: string,"id"?: string,"image_url"?: string,"is_active"?: boolean,"tagline_bn"?: string | null,"tagline_en"?: string | null,"title1_bn"?: string,"title1_en"?: string | null,"title2_bn"?: string | null,"title2_en"?: string | null,"updated_at"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"products": {
                   Row: {
                     "category_id": string | null,"code": string,"created_at": string | null,"description": string | null,"id": string,"image_url": string,"is_available": boolean | null,"is_featured": boolean | null,"price_note": string | null,"title": string,"weight_or_spec": string | null
@@ -59,14 +73,14 @@ isOneToOne: false
                   ]
                 },"store_settings": {
                   Row: {
-                    "address": string | null,"hero_banner_url": string | null,"id": number,"logo_url": string | null,"offer_text": string | null,"opening_hours": string | null,"store_name": string,"updated_at": string | null,"whatsapp_number": string
+                    "address": string | null,"id": number,"logo_url": string | null,"offer_text": string | null,"opening_hours": string | null,"store_name": string,"updated_at": string | null,"whatsapp_number": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "address"?: string | null,"hero_banner_url"?: string | null,"id"?: number,"logo_url"?: string | null,"offer_text"?: string | null,"opening_hours"?: string | null,"store_name"?: string,"updated_at"?: string | null,"whatsapp_number"?: string
+                    "address"?: string | null,"id"?: number,"logo_url"?: string | null,"offer_text"?: string | null,"opening_hours"?: string | null,"store_name"?: string,"updated_at"?: string | null,"whatsapp_number"?: string
                   }
                   Update: {
-                    "address"?: string | null,"hero_banner_url"?: string | null,"id"?: number,"logo_url"?: string | null,"offer_text"?: string | null,"opening_hours"?: string | null,"store_name"?: string,"updated_at"?: string | null,"whatsapp_number"?: string
+                    "address"?: string | null,"id"?: number,"logo_url"?: string | null,"offer_text"?: string | null,"opening_hours"?: string | null,"store_name"?: string,"updated_at"?: string | null,"whatsapp_number"?: string
                   }
                   Relationships: [
                     

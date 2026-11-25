@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { ExternalLink } from "lucide-react";
 
+import { HeroSliderManager } from "@/components/admin/HeroSliderManager";
 import { SettingsForm } from "@/components/admin/SettingsForm";
-import { getAdminSettings } from "@/lib/data/admin";
+import { getAdminHeroSlides, getAdminSettings } from "@/lib/data/admin";
 import { toStoreSettings } from "@/lib/data/public";
 import { formatDate, translate } from "@/lib/i18n/dictionary";
 import { getLocale } from "@/lib/i18n/server";
@@ -22,8 +23,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AdminSettingsPage() {
   await connection();
 
-  const [row, locale] = await Promise.all([
+  const [row, slides, locale] = await Promise.all([
     getAdminSettings(),
+    getAdminHeroSlides(),
     getLocale(),
   ]);
   const settings = toStoreSettings(row);
@@ -43,6 +45,8 @@ export default async function AdminSettingsPage() {
           {t("adminSettings.subtitle")}
         </p>
       </div>
+
+      <HeroSliderManager slides={slides} locale={locale} />
 
       <SettingsForm settings={settings} />
 

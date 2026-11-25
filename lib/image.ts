@@ -135,3 +135,18 @@ export function isManagedStorageUrl(
 ): boolean {
   return Boolean(getStoragePathFromPublicUrl(url, bucket));
 }
+
+/**
+ * Uploaded images are already compressed to a small WebP before they reach
+ * Storage, so routing them through Next's optimizer adds no benefit. Skipping
+ * it also avoids Next 16's private-IP block for local Supabase in development.
+ */
+export function skipImageOptimization(
+  url: string | null | undefined,
+): boolean {
+  if (!url) return false;
+  if (url.startsWith("blob:") || url.startsWith("data:")) return true;
+
+  const path = getStoragePathFromPublicUrl(url, "product-images");
+  return Boolean(path);
+}

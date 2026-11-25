@@ -5,7 +5,6 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
   CheckCircle2,
-  ImageIcon,
   Loader2,
   Save,
   Upload,
@@ -33,13 +32,9 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
     updateSettingsAction,
     initialState,
   );
-  const [heroUrl, setHeroUrl] = useState(settings.heroBannerUrl ?? "");
   const [logoUrl, setLogoUrl] = useState(settings.logoUrl ?? "");
-  const [uploading, setUploading] = useState(false);
-  const [uploadError, setUploadError] = useState<string | null>(null);
   const [logoUploading, setLogoUploading] = useState(false);
   const [logoError, setLogoError] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
   const logoInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -47,26 +42,6 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }, [state.success]);
-
-  async function onFileChange(file: File | undefined) {
-    if (!file) return;
-
-    setUploadError(null);
-    setUploading(true);
-
-    try {
-      const uploaded = await uploadImage(file, "settings", t);
-      setHeroUrl(uploaded.url);
-    } catch (error) {
-      setUploadError(
-        error instanceof Error
-          ? error.message
-          : t("upload.failed"),
-      );
-    } finally {
-      setUploading(false);
-    }
-  }
 
   async function onLogoChange(file: File | undefined) {
     if (!file) return;
@@ -88,7 +63,7 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
     }
   }
 
-  const busy = isPending || uploading || logoUploading;
+  const busy = isPending || logoUploading;
 
   return (
     <form action={formAction} className="space-y-5" noValidate>
@@ -320,115 +295,9 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
               </div>
             </div>
           </section>
-
-          <section className="admin-card p-4 sm:p-5">
-            <h2 className="font-display text-base font-bold text-maroon-900">
-              {t("adminSettings.heroTitle")}
-            </h2>
-            <p className="mt-1 text-[11px] leading-5 text-ink-soft">
-              {t("adminSettings.heroDescription")}
-            </p>
-
-            <div className="mt-3">
-              <label htmlFor="hero-banner-url" className="label-lux">
-                {t("adminSettings.bannerUrl")}
-              </label>
-              <input
-                id="hero-banner-url"
-                name="hero_banner_url"
-                value={heroUrl}
-                onChange={(event) => setHeroUrl(event.target.value)}
-                className="input-lux"
-                placeholder="/images/hero.webp অথবা https://..."
-                disabled={busy}
-                aria-invalid={Boolean(errorFor(state, "hero_banner_url"))}
-              />
-              {errorFor(state, "hero_banner_url") ? (
-                <p className="field-error">
-                  {errorFor(state, "hero_banner_url")}
-                </p>
-              ) : null}
-            </div>
-
-            <input
-              ref={inputRef}
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              className="sr-only"
-              onChange={(event) => {
-                void onFileChange(event.target.files?.[0]);
-                event.currentTarget.value = "";
-              }}
-              disabled={busy}
-            />
-
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => inputRef.current?.click()}
-                disabled={busy}
-                className="btn-ghost"
-              >
-                {uploading ? (
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                ) : (
-                  <Upload className="h-4 w-4" aria-hidden="true" />
-                )}
-                {uploading
-                  ? t("adminSettings.uploading")
-                  : t("adminSettings.uploadBanner")}
-              </button>
-
-              {heroUrl ? (
-                <button
-                  type="button"
-                  onClick={() => setHeroUrl("")}
-                  disabled={busy}
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold text-red-700 transition hover:bg-red-50"
-                >
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
-                  {t("adminSettings.removeBanner")}
-                </button>
-              ) : null}
-            </div>
-
-            {uploadError ? (
-              <p className="field-error" role="alert">
-                {uploadError}
-              </p>
-            ) : null}
-          </section>
         </div>
 
         <aside className="space-y-4">
-          <section className="admin-card overflow-hidden">
-            <div className="relative aspect-video bg-maroon-950">
-              {heroUrl ? (
-                <Image
-                  src={heroUrl}
-                  alt={t("adminSettings.previewAlt")}
-                  fill
-                  sizes="340px"
-                  className="object-cover"
-                  unoptimized={heroUrl.startsWith("blob:")}
-                />
-              ) : (
-                <div className="flex h-full flex-col items-center justify-center gap-2 text-cream-200/60">
-                  <ImageIcon className="h-8 w-8" aria-hidden="true" />
-                  <span className="text-[11px]">
-                    {t("adminSettings.defaultBanner")}
-                  </span>
-                </div>
-              )}
-              <span className="absolute left-3 top-3 rounded-full border border-gold-500/30 bg-maroon-950/70 px-2.5 py-1 text-[10px] font-semibold text-gold-300">
-                {t("adminSettings.preview")}
-              </span>
-            </div>
-            <div className="p-3 text-[11px] leading-5 text-ink-soft">
-              {t("adminSettings.bannerHint")}
-            </div>
-          </section>
-
           <button type="submit" className="btn-maroon w-full" disabled={busy}>
             {busy ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

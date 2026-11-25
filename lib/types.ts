@@ -5,6 +5,8 @@ export type CategoryRow =
 export type ProductRow = Database["public"]["Tables"]["products"]["Row"];
 export type StoreSettingsRow =
   Database["public"]["Tables"]["store_settings"]["Row"];
+export type HeroSlideRow =
+  Database["public"]["Tables"]["hero_slides"]["Row"];
 
 export type Category = {
   id: string;
@@ -39,12 +41,33 @@ export type StoreSettings = {
   id: number;
   storeName: string;
   whatsappNumber: string;
-  heroBannerUrl: string | null;
   logoUrl?: string | null;
   offerText: string | null;
   openingHours: string;
   address: string;
   updatedAt: string | null;
+};
+
+export type HeroSlide = {
+  id: string;
+  imageUrl: string;
+  href: string;
+  eyebrowBn: string | null;
+  eyebrowEn: string | null;
+  title1Bn: string;
+  title1En: string | null;
+  title2Bn: string | null;
+  title2En: string | null;
+  taglineBn: string | null;
+  taglineEn: string | null;
+  descriptionBn: string | null;
+  descriptionEn: string | null;
+  badgeBn: string | null;
+  badgeEn: string | null;
+  ctaLabelBn: string | null;
+  ctaLabelEn: string | null;
+  displayOrder: number;
+  isActive: boolean;
 };
 
 export type ProductFilters = {

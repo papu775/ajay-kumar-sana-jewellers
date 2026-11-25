@@ -28,9 +28,17 @@ function extractNumericPrice(priceNote: string | null | undefined): string | nul
   return match ? match[0] : null;
 }
 
-export function getStoreJsonLd(settings: StoreSettings, siteUrl: string) {
+export function getStoreJsonLd(
+  settings: StoreSettings,
+  siteUrl: string,
+  heroImageUrl?: string | null,
+) {
   const telephone = formatTelephone(settings.whatsappNumber);
-  const heroImage = ensureAbsoluteUrl(settings.heroBannerUrl, siteUrl, "/images/hero.webp");
+  const heroImage = ensureAbsoluteUrl(
+    heroImageUrl,
+    siteUrl,
+    "/images/hero.webp",
+  );
   const logoImage = `${siteUrl}/icon.svg`;
 
   return {

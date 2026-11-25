@@ -6,7 +6,6 @@ export const STORE_FALLBACKS = {
   openingHours: "প্রতিদিন খোলা: সকাল ১০টা – রাত ৮টা",
   address: "রাজবলহাট, হুগলি, পশ্চিমবঙ্গ",
   offerText: "নতুন সংগ্রহে বিশেষ ছাড় ও পুরাতন সোনা বদলের সুবিধা",
-  heroBannerUrl: "/images/hero.webp",
 } as const;
 
 export const NAV_LINKS = [

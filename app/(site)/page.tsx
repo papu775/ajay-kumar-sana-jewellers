@@ -10,7 +10,7 @@ import { ProductShowcase } from "@/components/home/ProductShowcase";
 import { ServiceHighlights } from "@/components/home/ServiceHighlights";
 import { StatsStrip } from "@/components/home/StatsStrip";
 import { TrustStrip } from "@/components/home/TrustStrip";
-import { getHomepageData, getStoreSettings } from "@/lib/data/public";
+import { getHeroSlides, getHomepageData, getStoreSettings } from "@/lib/data/public";
 import { translate } from "@/lib/i18n/dictionary";
 import { getLocale } from "@/lib/i18n/server";
 import { getStoreJsonLd, JsonLd } from "@/lib/jsonld";
@@ -18,9 +18,10 @@ import { getSiteUrl } from "@/lib/supabase/env";
 import { truncate } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [locale, settings] = await Promise.all([
+  const [locale, settings, slides] = await Promise.all([
     getLocale(),
     getStoreSettings(),
+    getHeroSlides(),
   ]);
 
   const siteUrl = getSiteUrl();
@@ -34,9 +35,10 @@ export async function generateMetadata(): Promise<Metadata> {
     ? `${settings.storeName} — রাজবলহাট, হুগলির বিশ্বস্ত সোনার প্রতিষ্ঠান। ১০০% হলমার্ক সোনার নেকলেস, বালা, কানের দুল, আংটি, চুড়ি ও ব্রাইডাল কালেকশন। পুরাতন সোনা বদল, কাস্টম অর্ডার ও জিরো-পেমেন্ট হোয়াটসঅ্যাপ ইনকোয়ারি সুবিধা।`
     : `${settings.storeName} — Trusted jeweller in Rajbalhat, Hooghly. 100% BIS hallmark gold jewellery, bridal collection, old gold exchange, custom orders & zero-payment WhatsApp inquiry.`;
 
-  const heroImage = settings.heroBannerUrl?.startsWith("http")
-    ? settings.heroBannerUrl
-    : `${siteUrl}${settings.heroBannerUrl || "/images/hero.webp"}`;
+  const heroImageUrl = slides[0]?.imageUrl || "/images/hero.webp";
+  const heroImage = heroImageUrl.startsWith("http")
+    ? heroImageUrl
+    : `${siteUrl}${heroImageUrl}`;
 
   return {
     title,
@@ -86,11 +88,17 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [locale, { settings, showcase, featured, newArrivals, dailyWear }] =
-    await Promise.all([getLocale(), getHomepageData()]);
+  const [
+    locale,
+    { settings, showcase, featured, newArrivals, dailyWear, heroSlides },
+  ] = await Promise.all([getLocale(), getHomepageData()]);
 
   const siteUrl = getSiteUrl();
-  const storeJsonLd = getStoreJsonLd(settings, siteUrl);
+  const storeJsonLd = getStoreJsonLd(
+    settings,
+    siteUrl,
+    heroSlides[0]?.imageUrl,
+  );
 
   const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
 
@@ -104,7 +112,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={storeJsonLd} />
-      <HeroSection settings={settings} locale={locale} />
+      <HeroSection settings={settings} slides={heroSlides} locale={locale} />
       <TrustStrip locale={locale} />
       <CategoryGrid categories={showcase} locale={locale} />
       <DailyWearSection products={dailyWear} locale={locale} />

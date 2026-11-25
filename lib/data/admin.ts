@@ -1,8 +1,10 @@
 import "server-only";
 
+import { toHeroSlide } from "@/lib/data/public";
 import { createClient } from "@/lib/supabase/server";
 import type {
   Category,
+  HeroSlide,
   ProductWithCategory,
   StoreSettingsRow,
 } from "@/lib/types";
@@ -135,6 +137,22 @@ export async function getAdminSettings(): Promise<StoreSettingsRow | null> {
   }
 
   return data;
+}
+
+export async function getAdminHeroSlides(): Promise<HeroSlide[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("hero_slides")
+    .select("*")
+    .order("display_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error("getAdminHeroSlides:", error.message);
+    return [];
+  }
+
+  return (data ?? []).map(toHeroSlide);
 }
 
 export async function getAdminStats() {

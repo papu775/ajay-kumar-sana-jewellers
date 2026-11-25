@@ -13,6 +13,8 @@ import { isLightweightProduct } from "@/lib/lightweight";
 import type {
   Category,
   CategorySummary,
+  HeroSlide,
+  HeroSlideRow,
   Product,
   ProductFilters,
   ProductWithCategory,
@@ -86,7 +88,6 @@ export function toStoreSettings(
     storeName: row?.store_name?.trim() || STORE_FALLBACKS.storeName,
     whatsappNumber:
       row?.whatsapp_number?.replace(/\D/g, "") || getDefaultWhatsApp(),
-    heroBannerUrl: row?.hero_banner_url || STORE_FALLBACKS.heroBannerUrl,
     logoUrl: row?.logo_url?.trim() || null,
     offerText: row?.offer_text || STORE_FALLBACKS.offerText,
     openingHours:
@@ -94,6 +95,51 @@ export function toStoreSettings(
     address: row?.address?.trim() || STORE_FALLBACKS.address,
     updatedAt: row?.updated_at ?? null,
   };
+}
+
+export function toHeroSlide(row: HeroSlideRow): HeroSlide {
+  return {
+    id: row.id,
+    imageUrl: row.image_url,
+    href: row.href,
+    eyebrowBn: row.eyebrow_bn,
+    eyebrowEn: row.eyebrow_en,
+    title1Bn: row.title1_bn,
+    title1En: row.title1_en,
+    title2Bn: row.title2_bn,
+    title2En: row.title2_en,
+    taglineBn: row.tagline_bn,
+    taglineEn: row.tagline_en,
+    descriptionBn: row.description_bn,
+    descriptionEn: row.description_en,
+    badgeBn: row.badge_bn,
+    badgeEn: row.badge_en,
+    ctaLabelBn: row.cta_label_bn,
+    ctaLabelEn: row.cta_label_en,
+    displayOrder: row.display_order,
+    isActive: row.is_active,
+  };
+}
+
+export async function getHeroSlides(): Promise<HeroSlide[]> {
+  "use cache";
+  cacheTag("hero-slides");
+  cacheLife("hours");
+
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from("hero_slides")
+    .select("*")
+    .eq("is_active", true)
+    .order("display_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error("getHeroSlides:", error.message);
+    return [];
+  }
+
+  return (data ?? []).map(toHeroSlide);
 }
 
 export async function getStoreSettings(): Promise<StoreSettings> {
@@ -346,18 +392,34 @@ export async function getCategoryShowcase(): Promise<CategoryShowcase[]> {
 
 export async function getHomepageData() {
   "use cache";
-  cacheTag("products", "categories", "store-settings");
+  cacheTag("products", "categories", "store-settings", "hero-slides");
   cacheLife("minutes");
 
-  const [settings, categories, showcase, featured, newArrivals, dailyWear] =
-    await Promise.all([
-      getStoreSettings(),
-      getActiveCategories(),
-      getCategoryShowcase(),
-      getProducts({ featured: true, limit: 8 }),
-      getProducts({ sort: "new", limit: 8 }),
-      getProducts({ dailyWear: true, sort: "featured", limit: 4 }),
-    ]);
+  const [
+    settings,
+    categories,
+    showcase,
+    featured,
+    newArrivals,
+    dailyWear,
+    heroSlides,
+  ] = await Promise.all([
+    getStoreSettings(),
+    getActiveCategories(),
+    getCategoryShowcase(),
+    getProducts({ featured: true, limit: 8 }),
+    getProducts({ sort: "new", limit: 8 }),
+    getProducts({ dailyWear: true, sort: "featured", limit: 4 }),
+    getHeroSlides(),
+  ]);
 
-  return { settings, categories, showcase, featured, newArrivals, dailyWear };
+  return {
+    settings,
+    categories,
+    showcase,
+    featured,
+    newArrivals,
+    dailyWear,
+    heroSlides,
+  };
 }

@@ -27,7 +27,6 @@ export async function updateSettingsAction(
     opening_hours: String(formData.get("opening_hours") ?? ""),
     address: String(formData.get("address") ?? ""),
     offer_text: String(formData.get("offer_text") ?? ""),
-    hero_banner_url: String(formData.get("hero_banner_url") ?? ""),
     logo_url: String(formData.get("logo_url") ?? ""),
   });
 
@@ -47,7 +46,6 @@ export async function updateSettingsAction(
     opening_hours: parsed.data.opening_hours,
     address: parsed.data.address,
     offer_text: parsed.data.offer_text || null,
-    hero_banner_url: parsed.data.hero_banner_url || null,
     logo_url: parsed.data.logo_url || null,
     updated_at: new Date().toISOString(),
   };
