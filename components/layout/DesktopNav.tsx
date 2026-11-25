@@ -89,9 +89,9 @@ export function DesktopNav({ categories }: { categories: Category[] }) {
   return (
     <nav
       aria-label={t("nav.mainAria")}
-      className="hidden border-y border-gold-500/35 bg-gradient-to-r from-maroon-950 via-maroon-900 to-maroon-950 lg:block"
+      className="hidden border-y border-gold-500/40 bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] lg:block"
     >
-      <div className="container-lux flex h-12 items-center justify-between gap-4">
+      <div className="container-lux flex h-[3.15rem] items-center justify-between gap-4">
         <ul className="flex items-center gap-0.5">
           {NAV_LINKS.map((link) => {
             const isCollectionLink = "hasDropdown" in link && link.hasDropdown;

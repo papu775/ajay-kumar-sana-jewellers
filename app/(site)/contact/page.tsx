@@ -6,10 +6,10 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Sparkles,
 } from "lucide-react";
 
 import { SectionHeading } from "@/components/brand/SectionHeading";
+import { GoldOrnament } from "@/components/brand/GoldOrnament";
 import { ContactInquiryForm } from "@/components/contact/InquiryForm";
 import { StatsStrip } from "@/components/home/StatsStrip";
 import { getStoreSettings } from "@/lib/data/public";
@@ -78,10 +78,10 @@ export default async function ContactPage() {
     <div className="bg-cream-50">
       <JsonLd data={[storeJsonLd, breadcrumbJsonLd]} />
 
-      <section className="border-b border-gold-500/20 bg-cream-motif">
+      <section className="border-b border-gold-500/25 bg-cream-motif">
         <div className="container-lux py-10 text-center sm:py-14">
-          <div className="gold-divider mb-3">
-            <Sparkles className="h-4 w-4 text-gold-600" aria-hidden="true" />
+          <div className="mb-3 flex justify-center">
+            <GoldOrnament className="h-5 w-44 text-gold-600 sm:w-52" />
           </div>
           <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-700">
             {t("contactPage.eyebrow")}

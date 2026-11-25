@@ -23,15 +23,15 @@ export function Emblem({
     >
       <defs>
         <linearGradient id={goldId} x1="18" y1="10" x2="104" y2="112">
-          <stop offset="0%" stopColor="#9A7620" />
-          <stop offset="24%" stopColor="#D4AF37" />
-          <stop offset="50%" stopColor="#F5D061" />
-          <stop offset="76%" stopColor="#D4AF37" />
-          <stop offset="100%" stopColor="#9A7620" />
+          <stop offset="0%" stopColor="#97701C" />
+          <stop offset="24%" stopColor="#D9B13C" />
+          <stop offset="50%" stopColor="#F8E18E" />
+          <stop offset="76%" stopColor="#D9B13C" />
+          <stop offset="100%" stopColor="#97701C" />
         </linearGradient>
         <radialGradient id={darkId} cx="50%" cy="38%" r="70%">
-          <stop offset="0%" stopColor="#6B0F1A" />
-          <stop offset="100%" stopColor="#2B0202" />
+          <stop offset="0%" stopColor="#6D0B17" />
+          <stop offset="100%" stopColor="#260409" />
         </radialGradient>
       </defs>
 

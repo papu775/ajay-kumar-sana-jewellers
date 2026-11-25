@@ -153,7 +153,7 @@ export function SearchBar({ className }: { className?: string }) {
         className="relative min-w-0 max-w-full"
       >
         <Search
-          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-maroon-800/60 sm:left-4"
+          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-maroon-800/60 sm:left-4"
           aria-hidden="true"
         />
         <input
@@ -179,7 +179,7 @@ export function SearchBar({ className }: { className?: string }) {
           aria-activedescendant={
             activeIndex >= 0 ? `${listId}-${activeIndex}` : undefined
           }
-          className="h-11 w-full min-w-0 max-w-full rounded-full border border-gold-500/45 bg-white/95 pl-9 pr-20 text-[13px] text-ink shadow-sm outline-none transition placeholder:text-ink-soft/60 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/25 sm:pl-10 sm:pr-24 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
+          className="h-12 w-full min-w-0 max-w-full rounded-full border border-gold-500/60 bg-white/95 pl-9 pr-20 text-[13px] text-ink shadow-[inset_0_1px_2px_rgba(38,4,9,0.06),0_6px_18px_-14px_rgba(38,4,9,0.5)] outline-none transition placeholder:text-ink-soft/60 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/30 sm:pl-10 sm:pr-24 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
         />
 
         {query ? (
@@ -198,7 +198,7 @@ export function SearchBar({ className }: { className?: string }) {
 
         <button
           type="submit"
-          className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-maroon-800 to-maroon-950 text-gold-300 shadow-md transition hover:from-maroon-700 hover:to-maroon-900 active:scale-95"
+          className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-maroon-700 to-maroon-950 text-gold-300 shadow-md ring-1 ring-gold-400/40 transition hover:from-maroon-600 hover:to-maroon-800 active:scale-95"
           aria-label={t("search.submit")}
         >
           {loading ? (

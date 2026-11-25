@@ -1,5 +1,4 @@
-import { Gem } from "lucide-react";
-
+import { GoldOrnament } from "@/components/brand/GoldOrnament";
 import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
@@ -29,23 +28,22 @@ export function SectionHeading({
     >
       <div
         className={cn(
-          "gold-divider mb-3",
-          align === "left" && "justify-start before:hidden",
+          "mb-3 flex items-center",
+          align === "center" ? "justify-center" : "justify-start",
         )}
       >
-        <Gem
+        <GoldOrnament
           className={cn(
-            "h-4 w-4 shrink-0",
+            "h-5 w-40 sm:w-48",
             light ? "text-gold-400" : "text-gold-600",
           )}
-          aria-hidden="true"
         />
       </div>
 
       <h2
         id={id}
         className={cn(
-          "break-words font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-[2.1rem]",
+          "break-words font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-[2.15rem]",
           light ? "text-gold-300" : "text-maroon-900",
         )}
       >

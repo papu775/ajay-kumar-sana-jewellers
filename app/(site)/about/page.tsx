@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Award,
   BadgeCheck,
-  Gem,
   HandHeart,
   MessageCircle,
   Scissors,
@@ -14,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { SectionHeading } from "@/components/brand/SectionHeading";
+import { GoldOrnament } from "@/components/brand/GoldOrnament";
 import { StatsStrip } from "@/components/home/StatsStrip";
 import { getStoreSettings } from "@/lib/data/public";
 import { translate, formatNumber } from "@/lib/i18n/dictionary";
@@ -124,10 +124,10 @@ export default async function AboutPage() {
   return (
     <div className="bg-cream-50">
       <JsonLd data={breadcrumbJsonLd} />
-      <section className="page-header border-b border-gold-500/20 bg-cream-motif">
+      <section className="page-header border-b border-gold-500/25 bg-cream-motif">
         <div className="container-lux py-10 text-center sm:py-14">
-          <div className="gold-divider mb-3">
-            <Gem className="h-4 w-4 text-gold-600" aria-hidden="true" />
+          <div className="mb-3 flex justify-center">
+            <GoldOrnament className="h-5 w-44 text-gold-600 sm:w-52" />
           </div>
           <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-700">
             {t("aboutPage.eyebrow")}
@@ -229,7 +229,7 @@ export default async function AboutPage() {
               return (
                 <div
                   key={value.titleKey}
-                  className="rounded-2xl border border-gold-500/20 bg-cream-50 p-5 text-center shadow-[0_16px_36px_-32px_rgba(74,4,4,0.55)] transition hover:-translate-y-0.5 hover:border-gold-500/45"
+                  className="rounded-2xl border border-gold-500/20 bg-cream-50 p-5 text-center shadow-[0_16px_36px_-32px_rgba(38,4,9,0.55)] transition hover:-translate-y-0.5 hover:border-gold-500/45"
                 >
                   <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-gold-500/30 bg-cream-100 text-gold-700">
                     <Icon className="h-5 w-5" aria-hidden="true" />

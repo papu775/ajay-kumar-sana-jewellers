@@ -253,7 +253,7 @@ export function MobileMenu({
               open ? "translate-x-0" : "translate-x-full",
             )}
           >
-            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-gold-500/25 bg-maroon-950 px-4 py-3.5 text-cream-50">
+            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-gold-500/30 bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-950 px-4 py-3.5 text-cream-50">
               <div className="flex min-w-0 items-center gap-3">
                 <StoreLogo
                   logoUrl={settings.logoUrl}

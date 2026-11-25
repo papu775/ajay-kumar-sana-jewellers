@@ -1,39 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  --color-maroon-950: #3b050d;
-  --color-maroon-900: #580816;
-  --color-maroon-800: #7d0f24;
-  --color-maroon-700: #9f1530;
-  --color-maroon-600: #bf1d3c;
-  --color-gold-700: #9f7519;
-  --color-gold-600: #c49629;
-  --color-gold-500: #e0b135;
-  --color-gold-400: #f1c856;
-  --color-gold-300: #fce37d;
-  --color-cream-50: #fffcf7;
-  --color-cream-100: #fbf5eb;
-  --color-cream-200: #f3e8d5;
-  --color-cream-300: #e6d4b9;
-  --color-ink: #1e1311;
-  --color-ink-soft: #5b453e;
+  --color-maroon-950: #260409;
+  --color-maroon-900: #4b0711;
+  --color-maroon-800: #6d0b17;
+  --color-maroon-700: #8b0e1c;
+  --color-maroon-600: #a91426;
+  --color-maroon-500: #c21c31;
+  --color-gold-700: #97701c;
+  --color-gold-600: #bd922a;
+  --color-gold-500: #d9b13c;
+  --color-gold-400: #eeca63;
+  --color-gold-300: #f8e18e;
+  --color-gold-200: #fdf0bf;
+  --color-cream-50: #fffdf7;
+  --color-cream-100: #fcf6e9;
+  --color-cream-200: #f5e9d1;
+  --color-cream-300: #e8d4b0;
+  --color-ink: #251512;
+  --color-ink-soft: #6b4f47;
 
   --font-sans: var(--font-hind), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-noto-serif), Georgia, serif;
 
-  --shadow-lux: 0 28px 70px -34px rgba(59, 5, 13, 0.55);
-  --shadow-gold: 0 18px 50px -24px rgba(224, 177, 53, 0.55);
+  --shadow-lux: 0 30px 74px -34px rgba(38, 4, 9, 0.6);
+  --shadow-gold: 0 18px 50px -24px rgba(217, 177, 60, 0.6);
 }
 
 @layer base {
   :root {
     --gold-gradient: linear-gradient(
       100deg,
-      #9f7519 0%,
-      #e0b135 24%,
-      #fce37d 50%,
-      #e0b135 76%,
-      #9f7519 100%
+      #f0bf4a 0%,
+      #ffd977 24%,
+      #fff3c9 50%,
+      #ffdf90 72%,
+      #edb941 100%
     );
   }
 
@@ -131,43 +133,65 @@
     color: transparent;
   }
 
+  /*
+   * `text-shadow` cannot be used together with `background-clip: text`: the
+   * shadow is painted behind fully transparent glyphs, so any dark shadow makes
+   * the gradient headline read as black. A drop-shadow filter applies to the
+   * already-clipped glyphs instead, so the gold stays gold.
+   */
   .text-gold-shadow {
-    text-shadow: 0 2px 18px rgba(212, 175, 55, 0.28);
+    filter: drop-shadow(0 2px 6px rgba(26, 2, 7, 0.55));
+  }
+
+  /* Bright wine wordmark for the storefront header. A flat dark maroon reads
+     almost black at small sizes, so the name gets a warm gradient instead. */
+  .text-brand-wordmark {
+    background: linear-gradient(
+      98deg,
+      #9c1223 0%,
+      #b31528 34%,
+      #c21c31 55%,
+      #a5132a 78%,
+      #7d0f24 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   .bg-maroon-radial {
     background:
       radial-gradient(
-        circle at 18% 12%,
-        rgba(212, 175, 55, 0.18),
-        transparent 32%
+        circle at 16% 10%,
+        rgba(238, 202, 99, 0.2),
+        transparent 34%
       ),
       radial-gradient(
-        circle at 82% 88%,
-        rgba(139, 0, 0, 0.55),
-        transparent 45%
+        circle at 84% 90%,
+        rgba(194, 28, 49, 0.45),
+        transparent 48%
       ),
-      linear-gradient(135deg, #2b0202 0%, #4a0404 48%, #2b0202 100%);
+      linear-gradient(135deg, #3a050d 0%, #6d0b17 46%, #35040b 100%);
   }
 
   .bg-cream-motif {
     background-color: var(--color-cream-100);
     background-image:
       radial-gradient(
-        circle at 12% 18%,
-        rgba(212, 175, 55, 0.1),
-        transparent 22%
+        circle at 10% 12%,
+        rgba(217, 177, 60, 0.12),
+        transparent 24%
       ),
       radial-gradient(
-        circle at 88% 82%,
-        rgba(212, 175, 55, 0.08),
-        transparent 24%
+        circle at 90% 86%,
+        rgba(217, 177, 60, 0.1),
+        transparent 26%
       ),
       url("/images/pattern-gold.svg");
     background-size:
       auto,
       auto,
-      340px 340px;
+      320px 320px;
     background-repeat: repeat;
   }
 
@@ -175,14 +199,20 @@
     background-color: var(--color-maroon-950);
     background-image:
       radial-gradient(
-        circle at 50% 0%,
-        rgba(212, 175, 55, 0.16),
-        transparent 40%
+        circle at 50% -10%,
+        rgba(238, 202, 99, 0.22),
+        transparent 46%
+      ),
+      radial-gradient(
+        circle at 12% 110%,
+        rgba(169, 20, 38, 0.4),
+        transparent 42%
       ),
       url("/images/pattern-gold.svg");
     background-size:
       auto,
-      340px 340px;
+      auto,
+      320px 320px;
     background-repeat: repeat;
   }
 
@@ -191,7 +221,7 @@
     background: linear-gradient(
       90deg,
       transparent,
-      rgba(212, 175, 55, 0.75),
+      rgba(238, 202, 99, 0.8),
       transparent
     );
   }
@@ -208,14 +238,14 @@
     background: linear-gradient(
       90deg,
       transparent,
-      rgba(212, 175, 55, 0.8)
+      rgba(238, 202, 99, 0.85)
     );
   }
 
   .gold-divider::after {
     background: linear-gradient(
       90deg,
-      rgba(212, 175, 55, 0.8),
+      rgba(238, 202, 99, 0.85),
       transparent
     );
   }
@@ -230,31 +260,32 @@
   }
 
   .btn-gold {
-    @apply border border-gold-300/70 text-maroon-950 shadow-[0_10px_30px_-14px_rgba(212,175,55,0.75)] hover:brightness-105;
+    @apply border border-gold-300/80 text-maroon-950 shadow-[0_12px_32px_-14px_rgba(217,177,60,0.8)] hover:brightness-105;
     background: linear-gradient(
       135deg,
-      #f5d061 0%,
-      #d4af37 45%,
-      #b8912a 100%
+      #f9e6a2 0%,
+      #eeca63 32%,
+      #d9b13c 62%,
+      #b98d26 100%
     );
   }
 
   .btn-maroon {
-    @apply border border-gold-500/40 text-cream-50 hover:bg-maroon-800;
+    @apply border border-gold-400/55 text-gold-300 hover:border-gold-300/80 hover:brightness-110;
     background: linear-gradient(
       135deg,
-      #6b0f1a 0%,
-      #4a0404 55%,
-      #2b0202 100%
+      #8b0e1c 0%,
+      #6d0b17 48%,
+      #4b0711 100%
     );
   }
 
   .btn-outline-gold {
-    @apply border border-gold-400/70 bg-transparent text-gold-300 hover:bg-gold-500/10 hover:text-gold-300;
+    @apply border border-gold-400/70 bg-maroon-950/25 text-gold-300 hover:border-gold-300 hover:bg-gold-500/10 hover:text-gold-200;
   }
 
   .btn-ghost {
-    @apply border border-maroon-900/10 bg-white/60 text-maroon-900 hover:border-gold-500/40 hover:bg-cream-100;
+    @apply border border-maroon-900/15 bg-white/70 text-maroon-900 hover:border-gold-500/50 hover:bg-cream-100;
   }
 
   .btn-danger {
@@ -262,11 +293,38 @@
   }
 
   .card-lux {
-    @apply rounded-2xl border border-gold-500/20 bg-cream-50 shadow-lux;
+    @apply rounded-2xl border border-gold-500/30 bg-cream-50 shadow-lux;
   }
 
   .card-dark {
-    @apply rounded-2xl border border-gold-500/25 bg-maroon-950/80 text-cream-50 shadow-lux;
+    @apply rounded-2xl border border-gold-500/35 bg-maroon-950/85 text-cream-50 shadow-lux;
+  }
+
+  /* Thin gold hairline inset just inside a border — the double frame used on
+     the storefront's maroon panels and product tiles. */
+  .gold-inner-frame {
+    position: relative;
+  }
+
+  .gold-inner-frame::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(238, 202, 99, 0.22);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(238, 202, 99, 0.55) 18%,
+      rgba(238, 202, 99, 0.9) 50%,
+      rgba(238, 202, 99, 0.55) 82%,
+      transparent
+    );
   }
 
   .input-lux,
@@ -354,21 +412,42 @@
     background:
       linear-gradient(
         90deg,
-        rgba(20, 1, 1, 0.92) 0%,
-        rgba(43, 2, 2, 0.72) 38%,
-        rgba(43, 2, 2, 0.28) 68%,
-        rgba(20, 1, 1, 0.72) 100%
+        rgba(26, 2, 7, 0) 0%,
+        rgba(38, 4, 9, 0.04) 32%,
+        rgba(32, 3, 9, 0.58) 52%,
+        rgba(26, 2, 7, 0.88) 76%,
+        rgba(26, 2, 7, 0.94) 100%
       ),
       linear-gradient(
         0deg,
-        rgba(20, 1, 1, 0.85) 0%,
-        transparent 45%,
-        rgba(20, 1, 1, 0.35) 100%
+        rgba(26, 2, 7, 0.4) 0%,
+        rgba(26, 2, 7, 0) 52%,
+        rgba(26, 2, 7, 0.12) 100%
       );
   }
 
+  /* Below the desktop breakpoint the hero copy is centred, so a left-to-right
+     scrim would leave the headline sitting on the bright part of the photo. */
+  @media (max-width: 1023px) {
+    .hero-overlay {
+      background:
+        linear-gradient(
+          0deg,
+          rgba(26, 2, 7, 0.5) 0%,
+          rgba(26, 2, 7, 0.42) 55%,
+          rgba(26, 2, 7, 0.5) 100%
+        ),
+        linear-gradient(
+          90deg,
+          rgba(26, 2, 7, 0.3) 0%,
+          rgba(26, 2, 7, 0.15) 30%,
+          rgba(26, 2, 7, 0.55) 100%
+        );
+    }
+  }
+
   .admin-card {
-    @apply rounded-2xl border border-maroon-900/10 bg-white shadow-[0_20px_50px_-34px_rgba(74,4,4,0.45)];
+    @apply rounded-2xl border border-maroon-900/10 bg-white shadow-[0_20px_50px_-34px_rgba(38,4,9,0.45)];
   }
 
   .table-lux {

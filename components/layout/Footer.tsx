@@ -9,6 +9,7 @@ import {
 
 
 import { StoreLogo } from "@/components/brand/StoreLogo";
+import { GoldOrnament } from "@/components/brand/GoldOrnament";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { NAV_LINKS } from "@/lib/constants";
 import { getCurrentYear } from "@/lib/data/time";
@@ -36,16 +37,20 @@ export async function Footer({
 
   return (
     <footer className="bg-maroon-motif text-cream-100">
-      <div className="h-px bg-gradient-to-r from-transparent via-gold-500/70 to-transparent" />
+      <div className="gold-rule" />
 
-      <div className="container-lux grid min-w-0 gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10 lg:py-12">
+      <div className="container-lux flex justify-center pt-8">
+        <GoldOrnament className="h-5 w-52 text-gold-500/85" />
+      </div>
+
+      <div className="container-lux grid min-w-0 gap-8 py-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10 lg:py-10">
         <div className="min-w-0">
           <div className="flex min-w-0 items-center gap-3">
             <StoreLogo
               logoUrl={settings.logoUrl}
               storeName={settings.storeName}
               id="footer"
-              className="h-14 w-14 shrink-0"
+              className="h-16 w-16 shrink-0 ring-1 ring-gold-500/30 ring-offset-2 ring-offset-maroon-950"
             />
             <div className="min-w-0">
               <p className="break-words font-display text-lg font-bold leading-tight text-gold-300">
@@ -96,14 +101,6 @@ export async function Footer({
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                href="/admin"
-                className="text-sm text-cream-200/50 transition hover:text-gold-300"
-              >
-                {t("footer.adminPanel")}
-              </Link>
-            </li>
           </ul>
         </div>
 

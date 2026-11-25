@@ -34,10 +34,10 @@ export function ServiceHighlights({ locale }: { locale: Locale }) {
             return (
               <div
                 key={service.titleKey}
-                className="group flex min-w-0 items-start gap-3 rounded-2xl border border-gold-500/20 bg-cream-50 p-4 shadow-[0_14px_34px_-30px_rgba(74,4,4,0.5)] transition duration-300 hover:-translate-y-0.5 hover:border-gold-500/45 hover:shadow-lux"
+                className="group flex min-w-0 items-center gap-3 rounded-xl border border-gold-500/30 bg-gradient-to-b from-white to-cream-50 p-4 shadow-[0_14px_34px_-30px_rgba(38,4,9,0.55)] transition duration-300 hover:-translate-y-0.5 hover:border-gold-500/60 hover:shadow-lux"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-500/30 bg-cream-100 text-gold-700 transition group-hover:bg-maroon-900 group-hover:text-gold-300">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold-500/40 bg-cream-100/80 text-gold-700 transition group-hover:bg-maroon-800 group-hover:text-gold-300">
+                  <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
                   <h3 className="break-words font-display text-sm font-bold text-maroon-900 sm:text-base">

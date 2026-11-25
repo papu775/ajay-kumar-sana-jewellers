@@ -46,7 +46,7 @@ export default async function AdminLoginPage() {
   return (
     <main className="grid min-h-screen bg-cream-50 lg:grid-cols-[1.05fr_0.95fr]">
       <section className="relative hidden overflow-hidden bg-maroon-radial p-10 text-cream-50 lg:flex lg:flex-col lg:justify-between">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(212,175,55,0.2),transparent_35%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(238,202,99,0.2),transparent_35%)]" />
         <div className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full border border-gold-500/15" />
         <div className="absolute -bottom-10 -right-10 h-56 w-56 rounded-full border border-gold-500/10" />
 

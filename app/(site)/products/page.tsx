@@ -221,7 +221,7 @@ async function CatalogResults({
 
   return (
     <div className="min-w-0 space-y-5">
-      <div className="flex min-w-0 flex-col gap-4 rounded-2xl border border-gold-500/20 bg-cream-50 p-3 shadow-[0_16px_40px_-34px_rgba(74,4,4,0.5)] sm:p-4">
+      <div className="flex min-w-0 flex-col gap-4 rounded-2xl border border-gold-500/20 bg-cream-50 p-3 shadow-[0_16px_40px_-34px_rgba(38,4,9,0.5)] sm:p-4">
         <CategoryFilter
           categories={categories}
           locale={locale}

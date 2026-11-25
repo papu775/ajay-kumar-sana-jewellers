@@ -55,7 +55,7 @@ export function CategoryGrid({
                 <Link
                   key={category.id}
                   href={`/products?category=${category.slug}`}
-                  className="group min-w-0 overflow-hidden rounded-2xl border border-gold-500/25 bg-maroon-950 shadow-[0_16px_38px_-26px_rgba(74,4,4,0.65)] transition duration-300 hover:-translate-y-1 hover:border-gold-400/60 hover:shadow-lux"
+                  className="gold-inner-frame group min-w-0 overflow-hidden rounded-2xl border border-gold-500/40 bg-maroon-950 shadow-[0_18px_42px_-26px_rgba(38,4,9,0.75)] transition duration-300 hover:-translate-y-1 hover:border-gold-300/70 hover:shadow-lux"
                 >
                   <div className="relative aspect-[5/4] overflow-hidden">
                     <Image
@@ -65,15 +65,15 @@ export function CategoryGrid({
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
                       className="object-cover transition duration-700 group-hover:scale-110"
                     />
-                    <span className="absolute inset-0 bg-gradient-to-t from-maroon-950/55 via-transparent to-transparent" />
-                    <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-400/50 to-transparent" />
+                    <span className="absolute inset-0 bg-gradient-to-t from-maroon-950/65 via-maroon-950/10 to-transparent" />
+                    <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-300/60 to-transparent" />
                   </div>
 
-                  <div className="flex min-w-0 items-center justify-between gap-1.5 border-t border-gold-500/25 bg-gradient-to-r from-maroon-900 to-maroon-950 px-2 py-2.5 sm:px-2.5">
-                    <span className="min-w-0 truncate whitespace-nowrap font-display text-xs font-bold text-cream-50 sm:text-sm">
+                  <div className="flex min-w-0 items-center justify-between gap-1.5 border-t border-gold-500/35 bg-gradient-to-r from-maroon-800 via-maroon-900 to-maroon-950 px-2.5 py-2.5 sm:px-3">
+                    <span className="min-w-0 truncate whitespace-nowrap font-display text-xs font-bold tracking-wide text-cream-50 sm:text-sm">
                       {label}
                     </span>
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold-500 text-maroon-950 transition group-hover:bg-gold-300">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gold-300 to-gold-500 text-maroon-950 shadow-sm transition group-hover:from-gold-200 group-hover:to-gold-400">
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                   </div>

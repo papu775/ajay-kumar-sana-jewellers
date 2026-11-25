@@ -49,7 +49,7 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        "group relative flex min-w-0 max-w-full flex-col overflow-hidden rounded-2xl border border-gold-500/20 bg-cream-50 shadow-[0_18px_40px_-30px_rgba(74,4,4,0.55)] transition duration-300 hover:-translate-y-1 hover:border-gold-500/55 hover:shadow-lux",
+        "group relative flex min-w-0 max-w-full flex-col overflow-hidden rounded-2xl border border-gold-500/30 bg-cream-50 shadow-[0_18px_40px_-30px_rgba(38,4,9,0.6)] transition duration-300 hover:-translate-y-1 hover:border-gold-500/65 hover:shadow-lux",
         className,
       )}
     >
@@ -68,7 +68,8 @@ export function ProductCard({
             className="object-cover transition duration-700 group-hover:scale-105"
             unoptimized={skipImageOptimization(imageUrl)}
           />
-          <span className="absolute inset-0 bg-gradient-to-t from-maroon-950/45 via-transparent to-transparent opacity-70" />
+          <span className="absolute inset-0 bg-gradient-to-t from-maroon-950/55 via-transparent to-transparent opacity-70" />
+          <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-300/40 to-transparent" />
         </Link>
 
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-2.5">

@@ -121,7 +121,7 @@ export function HeroSection({
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
       onBlur={() => setIsPaused(false)}
-      className="relative isolate w-full max-w-full min-w-0 overflow-x-hidden overflow-y-hidden bg-maroon-950"
+      className="relative isolate w-full max-w-full min-w-0 overflow-x-hidden overflow-y-hidden border-b border-gold-500/35 bg-maroon-950"
     >
       {/* Background Slides */}
       <div className="absolute inset-0 z-0">
@@ -140,13 +140,13 @@ export function HeroSection({
               fill
               priority={idx === 0}
               sizes="100vw"
-              className="object-cover object-[38%_center] opacity-95 sm:object-[45%_center]"
+              className="object-cover object-[38%_center] brightness-105 saturate-105 sm:object-[45%_center]"
               unoptimized={skipImageOptimization(slide.imageUrl)}
             />
           </div>
         ))}
         <div className="hero-overlay absolute inset-0 z-10" />
-        <div className="absolute inset-0 z-10 bg-[radial-gradient(circle_at_78%_35%,rgba(224,177,53,0.22),transparent_35%)]" />
+        <div className="absolute inset-0 z-10 bg-[radial-gradient(circle_at_76%_32%,rgba(238,202,99,0.26),transparent_36%)]" />
       </div>
 
       {/* Main Content Area */}

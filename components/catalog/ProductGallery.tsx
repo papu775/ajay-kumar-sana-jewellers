@@ -128,7 +128,7 @@ export function ProductGallery({
                     className={cn(
                       "relative h-16 w-16 overflow-hidden rounded-xl border-2 bg-maroon-950 transition sm:h-20 sm:w-20",
                       active
-                        ? "border-gold-500 shadow-[0_0_0_2px_rgba(212,175,55,0.25)]"
+                        ? "border-gold-500 shadow-[0_0_0_2px_rgba(217,177,60,0.28)]"
                         : "border-gold-500/25 opacity-80 hover:opacity-100",
                     )}
                   >

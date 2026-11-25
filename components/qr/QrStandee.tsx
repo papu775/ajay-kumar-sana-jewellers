@@ -113,7 +113,7 @@ export function QrStandee({
           {t("qr.collection")}
         </h2>
 
-        <div className="mx-auto mt-4 w-fit rounded-2xl border border-gold-500/40 bg-white p-3 shadow-[0_14px_34px_-24px_rgba(74,4,4,0.55)]">
+        <div className="mx-auto mt-4 w-fit rounded-2xl border border-gold-500/40 bg-white p-3 shadow-[0_14px_34px_-24px_rgba(38,4,9,0.55)]">
           <QRCodeSVG
             value={displayUrl}
             size={200}
