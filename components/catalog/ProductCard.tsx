@@ -38,7 +38,7 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-2xl border border-gold-500/20 bg-cream-50 shadow-[0_18px_40px_-30px_rgba(74,4,4,0.55)] transition duration-300 hover:-translate-y-1 hover:border-gold-500/55 hover:shadow-lux",
+        "group relative flex min-w-0 max-w-full flex-col overflow-hidden rounded-2xl border border-gold-500/20 bg-cream-50 shadow-[0_18px_40px_-30px_rgba(74,4,4,0.55)] transition duration-300 hover:-translate-y-1 hover:border-gold-500/55 hover:shadow-lux",
         className,
       )}
     >
@@ -81,7 +81,7 @@ export function ProductCard({
 
       <div className="flex flex-1 flex-col p-3.5 sm:p-4">
         {product.category ? (
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-700">
+          <p className="truncate whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.16em] text-gold-700">
             {categoryLabel(product.category, locale)}
           </p>
         ) : null}
@@ -95,25 +95,25 @@ export function ProductCard({
           </Link>
         </h3>
 
-        <p className="mt-1 text-[11px] text-ink-soft">
+        <p className="mt-1 min-w-0 break-words text-[11px] text-ink-soft">
           <span className="font-medium text-ink-soft">{t("common.code")}:</span>{" "}
           <span className="font-semibold text-maroon-800">{product.code}</span>
         </p>
 
         {product.weight_or_spec ? (
-          <p className="mt-1 line-clamp-1 text-[11px] text-ink-soft/85">
+          <p className="mt-1 line-clamp-1 break-words text-[11px] text-ink-soft/85">
             <span className="sr-only">{t("common.weightSpec")}: </span>
             {product.weight_or_spec}
           </p>
         ) : null}
 
-        <div className="mt-auto flex items-end justify-between gap-2 pt-3">
-          <p className="text-xs font-bold text-maroon-800 sm:text-sm">
+        <div className="mt-auto flex min-w-0 flex-wrap items-end justify-between gap-x-2 gap-y-1 pt-3">
+          <p className="min-w-0 break-words text-xs font-bold text-maroon-800 sm:text-sm">
             {product.price_note || t("common.contactForPrice")}
           </p>
           <Link
             href={`/products/${product.id}`}
-            className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-semibold text-maroon-900 transition hover:text-maroon-700"
+            className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap text-[11px] font-semibold text-maroon-900 transition hover:text-maroon-700"
           >
             {t("common.details")}
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

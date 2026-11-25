@@ -57,8 +57,8 @@ export function CategoryFilter({
   }
 
   return (
-    <div className="space-y-3">
-      <div className="scrollbar-hide -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+    <div className="min-w-0 max-w-full space-y-3">
+      <div className="scrollbar-hide -mx-1 flex max-w-full gap-2 overflow-x-auto overscroll-x-contain px-1 pb-1">
         <Link
           href={buildHref({ category: null, featured: false, daily: false })}
           aria-current={

@@ -28,7 +28,7 @@ export default async function SiteLayout({
   const websiteJsonLd = getWebsiteJsonLd(settings, siteUrl);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen min-w-0 flex-col">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-maroon-900 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-gold-300"
@@ -40,7 +40,7 @@ export default async function SiteLayout({
 
       <TopBar settings={settings} locale={locale} />
       <Navbar settings={settings} categories={categories} locale={locale} />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="min-w-0 flex-1">
         {children}
       </main>
       <Footer settings={settings} categories={categories} locale={locale} />

@@ -59,14 +59,14 @@ isOneToOne: false
                   ]
                 },"store_settings": {
                   Row: {
-                    "address": string | null,"hero_banner_url": string | null,"id": number,"offer_text": string | null,"opening_hours": string | null,"store_name": string,"updated_at": string | null,"whatsapp_number": string
+                    "address": string | null,"hero_banner_url": string | null,"id": number,"logo_url": string | null,"offer_text": string | null,"opening_hours": string | null,"store_name": string,"updated_at": string | null,"whatsapp_number": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "address"?: string | null,"hero_banner_url"?: string | null,"id"?: number,"offer_text"?: string | null,"opening_hours"?: string | null,"store_name"?: string,"updated_at"?: string | null,"whatsapp_number"?: string
+                    "address"?: string | null,"hero_banner_url"?: string | null,"id"?: number,"logo_url"?: string | null,"offer_text"?: string | null,"opening_hours"?: string | null,"store_name"?: string,"updated_at"?: string | null,"whatsapp_number"?: string
                   }
                   Update: {
-                    "address"?: string | null,"hero_banner_url"?: string | null,"id"?: number,"offer_text"?: string | null,"opening_hours"?: string | null,"store_name"?: string,"updated_at"?: string | null,"whatsapp_number"?: string
+                    "address"?: string | null,"hero_banner_url"?: string | null,"id"?: number,"logo_url"?: string | null,"offer_text"?: string | null,"opening_hours"?: string | null,"store_name"?: string,"updated_at"?: string | null,"whatsapp_number"?: string
                   }
                   Relationships: [
                     

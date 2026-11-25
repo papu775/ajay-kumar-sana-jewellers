@@ -14,7 +14,8 @@ import {
   X,
 } from "lucide-react";
 
-import { Emblem } from "@/components/brand/Emblem";
+
+import { StoreLogo } from "@/components/brand/StoreLogo";
 import { LogoutButton } from "@/components/admin/LogoutButton";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { ADMIN_NAV } from "@/lib/constants";
@@ -31,10 +32,12 @@ export function AdminShell({
   children,
   userEmail,
   storeName,
+  logoUrl,
 }: {
   children: React.ReactNode;
   userEmail: string;
   storeName: string;
+  logoUrl?: string | null;
 }) {
   const pathname = usePathname();
   const t = useT();
@@ -63,7 +66,12 @@ export function AdminShell({
     <div className="flex h-full flex-col bg-maroon-motif text-cream-50">
       <div className="border-b border-gold-500/20 px-4 py-5">
         <Link href="/admin/products" className="flex items-center gap-3">
-          <Emblem id="admin-shell" className="h-12 w-12" />
+          <StoreLogo
+            logoUrl={logoUrl}
+            storeName={storeName}
+            id="admin-shell"
+            className="h-12 w-12"
+          />
           <span className="min-w-0">
             <span className="block truncate font-display text-base font-bold text-gold-300">
               {storeName}

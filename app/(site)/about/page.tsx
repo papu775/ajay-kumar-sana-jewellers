@@ -132,7 +132,7 @@ export default async function AboutPage() {
           <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-700">
             {t("aboutPage.eyebrow")}
           </p>
-          <h1 className="mt-2 font-display text-3xl font-bold text-maroon-900 sm:text-4xl lg:text-5xl">
+          <h1 className="mt-2 break-words font-display text-2xl font-bold text-maroon-900 sm:text-4xl lg:text-5xl">
             {t("aboutPage.title")}
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-ink-soft sm:text-base">
@@ -141,8 +141,8 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="container-lux grid items-center gap-9 py-12 lg:grid-cols-2 lg:gap-12">
-        <div className="relative">
+      <section className="container-lux grid min-w-0 items-center gap-9 py-12 lg:grid-cols-2 lg:gap-12">
+        <div className="relative min-w-0">
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-gold-500/35 shadow-lux">
             <Image
               src="/images/storefront.webp"
@@ -162,7 +162,7 @@ export default async function AboutPage() {
           </div>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <SectionHeading
             title={t("aboutPage.heading")}
             align="left"
@@ -222,7 +222,7 @@ export default async function AboutPage() {
             title={t("aboutPage.valuesTitle")}
             subtitle={t("aboutPage.valuesSubtitle")}
           />
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {VALUES.map((value) => {
               const Icon = value.icon;
 
@@ -252,11 +252,11 @@ export default async function AboutPage() {
           title={t("aboutPage.journeyTitle")}
           subtitle={t("aboutPage.journeySubtitle")}
         />
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid min-w-0 gap-4 md:grid-cols-3">
           {JOURNEY.map((step, index) => (
             <div
               key={step.titleKey}
-              className="relative rounded-2xl border border-gold-500/20 bg-cream-50 p-5"
+              className="relative min-w-0 rounded-2xl border border-gold-500/20 bg-cream-50 p-5"
             >
               <span className="absolute right-4 top-3 font-display text-4xl font-bold text-gold-500/15">
                 {formatNumber(String(index + 1).padStart(2, "0"), locale)}

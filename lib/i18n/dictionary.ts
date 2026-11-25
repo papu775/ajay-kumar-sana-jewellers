@@ -118,6 +118,25 @@ const bn = {
   "hero.highlights":
     "হলমার্ক সোনা • পুরাতন সোনা বদল • জিরো-পেমেন্ট WhatsApp ইনকোয়ারি • রাজবলহাট",
   "hero.imageAlt": "সোনার গয়না পরা বাঙালি নারী ও ঐতিহ্যবাহী গহনার সংগ্রহ",
+  "hero.slide1.eyebrow": "বিয়ের বিশেষ গয়না",
+  "hero.slide1.title1": "রাজকীয় ব্রাইডাল",
+  "hero.slide1.title2": "কালেকশন",
+  "hero.slide1.tagline": "বাঙালির ঐতিহ্য ও আভিজাত্যের সাজ",
+  "hero.slide1.description":
+    "বিয়ের শুভ দিনে অপরূপ সাজের জন্য নিখুঁত কারিগরির সোনার হার, সীতাহার, ঝুমকো ও বালার অপূর্ব ব্রাইডাল সেট।",
+  "hero.slide1.cta": "ব্রাইডাল কালেকশন দেখুন",
+  "hero.slide1.badge": "কাস্টম ডিজাইন সুবিধা • নিখুঁত হস্তশিল্প • জিরো-পেমেন্ট রিজার্ভেশন",
+  "hero.slide2.eyebrow": "উৎসবের শুভ সূচনা",
+  "hero.slide2.title1": "পূজা ও শুভ উৎসব",
+  "hero.slide2.title2": "কালেকশন",
+  "hero.slide2.tagline": "বিশুদ্ধ সোনার আলোয় প্রতিটি উৎসব হোক উজ্জ্বল",
+  "hero.slide2.description":
+    "দুর্গাপূজা, ধনতেরাস, বিবাহ ও পারিবারিক অনুষ্ঠানের জন্য বিশেষ নকশার হলমার্কযুক্ত সোনার গয়না।",
+  "hero.slide2.cta": "পূজা কালেকশন দেখুন",
+  "hero.slide2.badge": "পুরাতন সোনা বদল • সহজ কিস্তি • তাৎক্ষণিক WhatsApp পরামর্শ",
+  "hero.prevSlide": "আগের স্লাইড",
+  "hero.nextSlide": "পরের স্লাইড",
+  "hero.slideAria": "স্লাইড {current} / {total}",
 
   "trust.aria": "আমাদের নিশ্চয়তা",
   "trust.purity.title": "বিশুদ্ধতার নিশ্চয়তা",
@@ -314,7 +333,7 @@ const bn = {
   "shortlist.countAria": "{label} ({count}টি গয়না)",
   "shortlist.favorite": "পছন্দের তালিকা",
 
-  "search.placeholder": "গয়না খুঁজুন... (bala, angti বা বাংলা)",
+  "search.placeholder": "গয়না, ডিজাইন বা কোড খুঁজুন...",
   "search.aria": "গয়না খুঁজুন",
   "search.clear": "সার্চ মুছুন",
   "search.submit": "খুঁজুন",
@@ -620,6 +639,16 @@ const bn = {
   "adminSettings.heroTitle": "হোমপেজের হিরো ব্যানার",
   "adminSettings.heroDescription":
     "চাইলে নতুন ব্যানার আপলোড করুন অথবা সরাসরি ছবির URL দিন। খালি রাখলে ডিফল্ট ব্যানার ব্যবহার হবে।",
+  "adminSettings.logoTitle": "দোকানের লোগো (Store Logo)",
+  "adminSettings.logoDescription":
+    "আপনার দোকানের কাস্টম লোগো আপলোড করুন। আপলোড না থাকলে ডিফল্ট AKSJ এম্বলেম লোগো প্রদর্শিত হবে।",
+  "adminSettings.logoUrl": "লোগো URL",
+  "adminSettings.uploadLogo": "লোগো আপলোড করুন",
+  "adminSettings.removeLogo": "কাস্টম লোগো সরান",
+  "adminSettings.defaultLogo": "ডিফল্ট AKSJ এম্বলেম ব্যবহৃত হচ্ছে",
+  "adminSettings.logoPreviewAlt": "দোকানের লোগো প্রিভিউ",
+  "adminSettings.logoHint":
+    "প্রস্তাবিত: বর্গাকার (৫১২×৫১২ বা অনুরূপ), স্বচ্ছ PNG বা WebP ফরম্যাট।",
   "adminSettings.bannerUrl": "ব্যানার URL",
   "adminSettings.uploadBanner": "ব্যানার আপলোড করুন",
   "adminSettings.uploading": "আপলোড হচ্ছে...",
@@ -668,6 +697,7 @@ const bn = {
   "validation.settings.addressMax": "ঠিকানা ৩০০ অক্ষরের মধ্যে হতে হবে",
   "validation.settings.offerMax": "অফারের লেখা ২২০ অক্ষরের মধ্যে হতে হবে",
   "validation.settings.bannerUrlInvalid": "ব্যানার URL সঠিক নয়",
+  "validation.settings.logoUrlInvalid": "লোগো URL সঠিক নয়",
   "validation.login.emailRequired": "ইমেইল লিখুন",
   "validation.login.emailInvalid": "সঠিক ইমেইল ঠিকানা দিন",
   "validation.login.passwordMin": "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে",
@@ -888,6 +918,27 @@ const en: Dictionary = {
     "100% Hallmark gold • Old gold exchange • Zero-payment WhatsApp inquiry • Rajbalhat",
   "hero.imageAlt":
     "Bengali woman wearing gold jewellery and a traditional jewellery collection",
+  "hero.slide1.eyebrow": "Exclusive Bridal Jewellery",
+  "hero.slide1.title1": "Royal Bengali",
+  "hero.slide1.title2": "Bridal Sets",
+  "hero.slide1.tagline": "Timeless Elegance For Your Special Day",
+  "hero.slide1.description":
+    "Exquisite handcrafted necklaces, sitahars, jhumkas and bangles crafted for unforgettable wedding grandeur.",
+  "hero.slide1.cta": "Explore Bridal Collection",
+  "hero.slide1.badge":
+    "Custom Orders • Master Craftsmanship • Zero-Payment Reservation",
+  "hero.slide2.eyebrow": "Festive Celebrations",
+  "hero.slide2.title1": "Festive Puja &",
+  "hero.slide2.title2": "Occasion Sets",
+  "hero.slide2.tagline": "Celebrate Every Milestone In Pure Gold",
+  "hero.slide2.description":
+    "Auspicious hallmarked gold ornaments designed for Durga Puja, Dhanteras, weddings and cherished family moments.",
+  "hero.slide2.cta": "Explore Festive Collection",
+  "hero.slide2.badge":
+    "Old Gold Exchange • Easy Instalments • Instant WhatsApp Consultation",
+  "hero.prevSlide": "Previous slide",
+  "hero.nextSlide": "Next slide",
+  "hero.slideAria": "Slide {current} of {total}",
 
   "trust.aria": "Our assurances",
   "trust.purity.title": "Assured purity",
@@ -1088,7 +1139,7 @@ const en: Dictionary = {
   "shortlist.countAria": "{label} ({count} pieces)",
   "shortlist.favorite": "Shortlist",
 
-  "search.placeholder": "Search jewellery... (bala, angti or Bengali)",
+  "search.placeholder": "Search jewellery, designs or codes...",
   "search.aria": "Search jewellery",
   "search.clear": "Clear search",
   "search.submit": "Search",
@@ -1396,6 +1447,16 @@ const en: Dictionary = {
   "adminSettings.heroTitle": "Homepage hero banner",
   "adminSettings.heroDescription":
     "Upload a new banner or enter an image URL directly. Leave blank to use the default banner.",
+  "adminSettings.logoTitle": "Store logo",
+  "adminSettings.logoDescription":
+    "Upload a custom store logo. If empty, the default royal AKSJ emblem will be displayed.",
+  "adminSettings.logoUrl": "Logo URL",
+  "adminSettings.uploadLogo": "Upload logo",
+  "adminSettings.removeLogo": "Remove custom logo",
+  "adminSettings.defaultLogo": "Default AKSJ emblem in use",
+  "adminSettings.logoPreviewAlt": "Store logo preview",
+  "adminSettings.logoHint":
+    "Recommended: Square format (512×512 or similar), transparent PNG or WebP.",
   "adminSettings.bannerUrl": "Banner URL",
   "adminSettings.uploadBanner": "Upload banner",
   "adminSettings.uploading": "Uploading...",
@@ -1444,6 +1505,7 @@ const en: Dictionary = {
   "validation.settings.addressMax": "Address must be within 300 characters",
   "validation.settings.offerMax": "Offer text must be within 220 characters",
   "validation.settings.bannerUrlInvalid": "The banner URL is not valid",
+  "validation.settings.logoUrlInvalid": "The logo URL is not valid",
   "validation.login.emailRequired": "Enter your email",
   "validation.login.emailInvalid": "Enter a valid email address",
   "validation.login.passwordMin": "Password must be at least 6 characters",

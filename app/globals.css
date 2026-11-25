@@ -1,40 +1,51 @@
 @import "tailwindcss";
 
 @theme {
-  --color-maroon-950: #2b0202;
-  --color-maroon-900: #4a0404;
-  --color-maroon-800: #6b0f1a;
-  --color-maroon-700: #8b0000;
-  --color-maroon-600: #a31515;
-  --color-gold-700: #9a7620;
-  --color-gold-600: #b8912a;
-  --color-gold-500: #d4af37;
-  --color-gold-400: #e8c45c;
-  --color-gold-300: #f5d061;
-  --color-cream-50: #fffdf9;
-  --color-cream-100: #faf6f0;
-  --color-cream-200: #f2e9da;
-  --color-cream-300: #e7d8c2;
-  --color-ink: #1f1a17;
-  --color-ink-soft: #5c5048;
+  --color-maroon-950: #3b050d;
+  --color-maroon-900: #580816;
+  --color-maroon-800: #7d0f24;
+  --color-maroon-700: #9f1530;
+  --color-maroon-600: #bf1d3c;
+  --color-gold-700: #9f7519;
+  --color-gold-600: #c49629;
+  --color-gold-500: #e0b135;
+  --color-gold-400: #f1c856;
+  --color-gold-300: #fce37d;
+  --color-cream-50: #fffcf7;
+  --color-cream-100: #fbf5eb;
+  --color-cream-200: #f3e8d5;
+  --color-cream-300: #e6d4b9;
+  --color-ink: #1e1311;
+  --color-ink-soft: #5b453e;
 
   --font-sans: var(--font-hind), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-noto-serif), Georgia, serif;
 
-  --shadow-lux: 0 28px 70px -34px rgba(43, 2, 2, 0.55);
-  --shadow-gold: 0 18px 50px -24px rgba(212, 175, 55, 0.55);
+  --shadow-lux: 0 28px 70px -34px rgba(59, 5, 13, 0.55);
+  --shadow-gold: 0 18px 50px -24px rgba(224, 177, 53, 0.55);
 }
 
 @layer base {
   :root {
     --gold-gradient: linear-gradient(
       100deg,
-      #9a7620 0%,
-      #d4af37 22%,
-      #f5d061 48%,
-      #d4af37 72%,
-      #9a7620 100%
+      #9f7519 0%,
+      #e0b135 24%,
+      #fce37d 50%,
+      #e0b135 76%,
+      #9f7519 100%
     );
+  }
+
+  /*
+   * `clip` prevents horizontal scroll without creating a scroll container,
+   * so the sticky storefront header keeps working. `hidden` is avoided here
+   * because it turns the body into a scrollport in several browsers.
+   */
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
   }
 
   html {
@@ -46,6 +57,40 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  /*
+   * Mobile browsers otherwise wait for a possible double-tap-to-zoom before
+   * firing the click, which makes quick repeated taps on menu / filter buttons
+   * feel like they are being ignored. `manipulation` keeps pinch-zoom but
+   * removes that delay on every interactive control.
+   */
+  button,
+  a,
+  [role="button"],
+  input,
+  select,
+  textarea,
+  label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Tailwind v4 preflight leaves buttons with the default arrow cursor. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
   }
 
   ::selection {
@@ -76,7 +121,7 @@
 
 @layer components {
   .container-lux {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full min-w-0 max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
   .text-gold-gradient {
@@ -181,7 +226,7 @@
   .btn-outline-gold,
   .btn-ghost,
   .btn-danger {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold tracking-wide transition duration-200 disabled:pointer-events-none disabled:opacity-60;
+    @apply inline-flex min-h-11 min-w-0 max-w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-center text-sm font-semibold tracking-wide transition duration-200 disabled:pointer-events-none disabled:opacity-60;
   }
 
   .btn-gold {

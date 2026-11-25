@@ -86,7 +86,7 @@ export default async function ContactPage() {
           <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-700">
             {t("contactPage.eyebrow")}
           </p>
-          <h1 className="mt-2 font-display text-3xl font-bold text-maroon-900 sm:text-4xl lg:text-5xl">
+          <h1 className="mt-2 break-words font-display text-2xl font-bold text-maroon-900 sm:text-4xl lg:text-5xl">
             {t("contactPage.title")}
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-ink-soft sm:text-base">
@@ -109,11 +109,11 @@ export default async function ContactPage() {
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold-500/30 bg-cream-100 text-gold-700">
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-bold uppercase tracking-wider text-gold-700">
                     {t("contactPage.addressTitle")}
                   </p>
-                  <p className="mt-1 text-sm leading-6 text-ink">
+                  <p className="mt-1 break-words text-sm leading-6 text-ink">
                     {localizeStoreText(settings.address, locale)}
                   </p>
                   <a
@@ -132,11 +132,11 @@ export default async function ContactPage() {
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold-500/30 bg-cream-100 text-gold-700">
                   <Clock className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-bold uppercase tracking-wider text-gold-700">
                     {t("contactPage.hoursTitle")}
                   </p>
-                  <p className="mt-1 text-sm leading-6 text-ink">
+                  <p className="mt-1 break-words text-sm leading-6 text-ink">
                     {localizeStoreText(settings.openingHours, locale)}
                   </p>
                   <p className="mt-1 text-[11px] text-ink-soft">
@@ -149,7 +149,7 @@ export default async function ContactPage() {
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold-500/30 bg-cream-100 text-gold-700">
                   <Phone className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-bold uppercase tracking-wider text-gold-700">
                     {t("contactPage.phoneTitle")}
                   </p>
@@ -192,15 +192,15 @@ export default async function ContactPage() {
 
       <section className="container-lux pb-12 sm:pb-14">
         <div className="overflow-hidden rounded-2xl border border-gold-500/30 shadow-lux">
-          <div className="flex items-center justify-between gap-3 border-b border-gold-500/20 bg-maroon-950 px-4 py-3 text-cream-50">
-            <p className="text-sm font-semibold text-gold-300">
+          <div className="flex min-w-0 items-center justify-between gap-3 border-b border-gold-500/20 bg-maroon-950 px-4 py-3 text-cream-50">
+            <p className="min-w-0 truncate whitespace-nowrap text-sm font-semibold text-gold-300">
               {t("contactPage.mapTitle")}
             </p>
             <a
               href="https://www.google.com/maps/search/?api=1&query=Rajbalhat+Hooghly+West+Bengal"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[11px] text-cream-200/75 hover:text-gold-300"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[11px] text-cream-200/75 hover:text-gold-300"
             >
               {t("contactPage.openMap")}
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

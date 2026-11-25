@@ -20,7 +20,7 @@ export function BookingListButton({ className }: { className?: string }) {
       type="button"
       onClick={openDrawer}
       className={cn(
-        "group relative inline-flex items-center gap-2 rounded-full border border-maroon-900/10 bg-white/70 px-3 py-2 text-xs font-semibold text-maroon-900 transition hover:border-gold-500/40 hover:bg-cream-100",
+        "group relative inline-flex min-h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-maroon-900/10 bg-white/70 px-3.5 py-2 text-xs font-semibold text-maroon-900 transition hover:border-gold-500/40 hover:bg-cream-100 active:scale-95",
         className,
       )}
       aria-label={t("shortlist.bookingListAria", {
@@ -28,11 +28,11 @@ export function BookingListButton({ className }: { className?: string }) {
       })}
     >
       <CalendarCheck
-        className="h-4 w-4 text-maroon-800 transition group-hover:scale-110"
+        className="h-4 w-4 text-maroon-800 transition group-hover:scale-110 shrink-0"
         aria-hidden="true"
       />
-      <span>{t("shortlist.bookingList")}</span>
-      <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-maroon-800 px-1 text-[10px] font-bold text-gold-300">
+      <span className="whitespace-nowrap">{t("shortlist.bookingList")}</span>
+      <span className="flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-maroon-800 px-1 text-[10px] font-bold text-gold-300">
         {count > 9 ? formatNumber("9+", locale) : formatNumber(count, locale)}
       </span>
     </button>

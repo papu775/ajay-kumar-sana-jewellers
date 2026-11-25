@@ -47,7 +47,7 @@ export function CategoryGrid({
             {t("categoryGrid.empty")}
           </p>
         ) : (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
+          <div className="grid min-w-0 grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
             {display.map((category) => {
               const label = categoryLabel(category, locale);
 
@@ -55,7 +55,7 @@ export function CategoryGrid({
                 <Link
                   key={category.id}
                   href={`/products?category=${category.slug}`}
-                  className="group overflow-hidden rounded-2xl border border-gold-500/25 bg-maroon-950 shadow-[0_16px_38px_-26px_rgba(74,4,4,0.65)] transition duration-300 hover:-translate-y-1 hover:border-gold-400/60 hover:shadow-lux"
+                  className="group min-w-0 overflow-hidden rounded-2xl border border-gold-500/25 bg-maroon-950 shadow-[0_16px_38px_-26px_rgba(74,4,4,0.65)] transition duration-300 hover:-translate-y-1 hover:border-gold-400/60 hover:shadow-lux"
                 >
                   <div className="relative aspect-[5/4] overflow-hidden">
                     <Image
@@ -69,8 +69,8 @@ export function CategoryGrid({
                     <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-400/50 to-transparent" />
                   </div>
 
-                  <div className="flex items-center justify-between gap-1.5 border-t border-gold-500/25 bg-gradient-to-r from-maroon-900 to-maroon-950 px-2.5 py-2.5">
-                    <span className="truncate font-display text-xs font-bold text-cream-50 sm:text-sm">
+                  <div className="flex min-w-0 items-center justify-between gap-1.5 border-t border-gold-500/25 bg-gradient-to-r from-maroon-900 to-maroon-950 px-2 py-2.5 sm:px-2.5">
+                    <span className="min-w-0 truncate whitespace-nowrap font-display text-xs font-bold text-cream-50 sm:text-sm">
                       {label}
                     </span>
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold-500 text-maroon-950 transition group-hover:bg-gold-300">

@@ -47,8 +47,8 @@ export function AboutSection({
 
   return (
     <section className="bg-cream-50 py-12 sm:py-16">
-      <div className="container-lux grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-        <div className="relative">
+      <div className="container-lux grid min-w-0 items-center gap-8 lg:grid-cols-2 lg:gap-12">
+        <div className="relative min-w-0">
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-gold-500/35 shadow-lux">
             <Image
               src="/images/storefront.webp"
@@ -75,7 +75,7 @@ export function AboutSection({
           </div>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <SectionHeading
             title={t("aboutSection.title")}
             align="left"
@@ -99,16 +99,16 @@ export function AboutSection({
               return (
                 <div
                   key={badge.titleKey}
-                  className="flex items-start gap-2.5 rounded-xl border border-gold-500/20 bg-cream-100/60 p-3"
+                  className="flex min-w-0 items-start gap-2.5 rounded-xl border border-gold-500/20 bg-cream-100/60 p-3"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold-500/30 bg-cream-50 text-gold-700">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <div>
-                    <p className="text-xs font-bold text-maroon-900">
+                  <div className="min-w-0">
+                    <p className="break-words text-xs font-bold text-maroon-900">
                       {t(badge.titleKey)}
                     </p>
-                    <p className="mt-0.5 text-[11px] leading-5 text-ink-soft">
+                    <p className="mt-0.5 break-words text-[11px] leading-5 text-ink-soft">
                       {t(badge.descriptionKey)}
                     </p>
                   </div>

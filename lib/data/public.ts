@@ -87,6 +87,7 @@ export function toStoreSettings(
     whatsappNumber:
       row?.whatsapp_number?.replace(/\D/g, "") || getDefaultWhatsApp(),
     heroBannerUrl: row?.hero_banner_url || STORE_FALLBACKS.heroBannerUrl,
+    logoUrl: row?.logo_url?.trim() || null,
     offerText: row?.offer_text || STORE_FALLBACKS.offerText,
     openingHours:
       row?.opening_hours?.trim() || STORE_FALLBACKS.openingHours,

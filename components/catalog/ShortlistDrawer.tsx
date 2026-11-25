@@ -57,7 +57,7 @@ export function ShortlistDrawer({ settings }: { settings: StoreSettings }) {
   );
 
   return (
-    <div className="fixed inset-0 z-[90]">
+    <div className="fixed inset-0 z-[90] overflow-hidden">
       <button
         type="button"
         className="absolute inset-0 bg-maroon-950/65 backdrop-blur-sm"
@@ -69,16 +69,16 @@ export function ShortlistDrawer({ settings }: { settings: StoreSettings }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="shortlist-title"
-        className="absolute right-0 top-0 flex h-full w-full max-w-md animate-fade-up flex-col bg-cream-50 shadow-2xl"
+        className="absolute right-0 top-0 flex h-dvh w-full max-w-md min-w-0 animate-fade-up flex-col overflow-x-hidden bg-cream-50 shadow-2xl"
       >
-        <div className="flex items-center justify-between border-b border-gold-500/30 bg-maroon-950 px-4 py-4 text-cream-50">
-          <div>
+        <div className="flex min-w-0 shrink-0 items-center justify-between gap-3 border-b border-gold-500/30 bg-maroon-950 px-4 py-4 text-cream-50">
+          <div className="min-w-0">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-400">
               {t("shortlist.eyebrow")}
             </p>
             <h2
               id="shortlist-title"
-              className="font-display text-xl font-bold text-gold-300"
+              className="truncate font-display text-xl font-bold text-gold-300"
             >
               {t("shortlist.title")}
             </h2>
@@ -94,7 +94,7 @@ export function ShortlistDrawer({ settings }: { settings: StoreSettings }) {
             ref={closeButtonRef}
             type="button"
             onClick={closeDrawer}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-500/30 text-gold-300 transition hover:bg-gold-500/10"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-500/30 text-gold-300 transition hover:bg-gold-500/10 active:scale-95"
             aria-label={t("common.close")}
           >
             <X className="h-5 w-5" aria-hidden="true" />
@@ -126,12 +126,12 @@ export function ShortlistDrawer({ settings }: { settings: StoreSettings }) {
           </div>
         ) : (
           <>
-            <div className="flex-1 overflow-y-auto px-3 py-3">
-              <ul className="space-y-2.5">
+            <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3 py-3">
+              <ul className="min-w-0 space-y-2.5">
                 {items.map((item) => (
                   <li
                     key={item.id}
-                    className="flex gap-3 rounded-2xl border border-gold-500/20 bg-white/80 p-2.5 shadow-sm"
+                    className="flex min-w-0 gap-3 rounded-2xl border border-gold-500/20 bg-white/80 p-2.5 shadow-sm"
                   >
                     <Link
                       href={`/products/${item.id}`}
@@ -155,7 +155,7 @@ export function ShortlistDrawer({ settings }: { settings: StoreSettings }) {
                       >
                         {item.title}
                       </Link>
-                      <p className="mt-0.5 text-[11px] text-ink-soft">
+                      <p className="mt-0.5 truncate whitespace-nowrap text-[11px] text-ink-soft">
                         {t("common.code")}: {item.code}
                         {item.categoryName
                           ? ` • ${categoryLabel(
@@ -179,7 +179,7 @@ export function ShortlistDrawer({ settings }: { settings: StoreSettings }) {
                     <button
                       type="button"
                       onClick={() => removeItem(item.id)}
-                      className="mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center self-start rounded-full text-ink-soft transition hover:bg-red-50 hover:text-red-700"
+                      className="mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center self-start rounded-full text-ink-soft transition hover:bg-red-50 hover:text-red-700 active:scale-95"
                       aria-label={t("shortlist.removeAria", {
                         name: item.title,
                       })}
@@ -203,7 +203,7 @@ export function ShortlistDrawer({ settings }: { settings: StoreSettings }) {
               </button>
             </div>
 
-            <div className="border-t border-gold-500/25 bg-cream-100 px-4 py-4">
+            <div className="shrink-0 border-t border-gold-500/25 bg-cream-100 px-4 py-4">
               <p className="mb-3 flex items-start gap-2 text-[11px] leading-5 text-ink-soft">
                 <ShieldCheck
                   className="mt-0.5 h-4 w-4 shrink-0 text-gold-600"

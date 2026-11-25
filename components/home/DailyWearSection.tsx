@@ -30,8 +30,8 @@ export function DailyWearSection({
   return (
     <section className="bg-cream-50 py-12 sm:py-14">
       <div className="container-lux">
-        <div className="grid gap-4 lg:grid-cols-[310px_1fr] lg:gap-6">
-          <aside className="relative overflow-hidden rounded-2xl border border-gold-500/35 bg-maroon-radial p-6 text-cream-50 shadow-lux sm:p-7">
+        <div className="grid min-w-0 gap-4 lg:grid-cols-[310px_1fr] lg:gap-6">
+          <aside className="relative min-w-0 overflow-hidden rounded-2xl border border-gold-500/35 bg-maroon-radial p-5 text-cream-50 shadow-lux sm:p-7">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full border border-gold-500/15"
@@ -100,9 +100,9 @@ export function DailyWearSection({
             </p>
           </aside>
 
-          <div className="flex flex-col">
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <div>
+          <div className="flex min-w-0 flex-col">
+            <div className="flex min-w-0 flex-wrap items-end justify-between gap-3">
+              <div className="min-w-0">
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700">
                   Daily Wear
                 </p>
@@ -127,7 +127,7 @@ export function DailyWearSection({
                 {t("daily.empty")}
               </div>
             ) : (
-              <div className="mt-4 grid flex-1 grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+              <div className="mt-4 grid min-w-0 flex-1 grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                 {display.map((product, index) => (
                   <ProductCard
                     key={product.id}

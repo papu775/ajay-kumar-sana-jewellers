@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { updateSettingsAction } from "@/app/admin/(dashboard)/settings/actions";
+import { Emblem } from "@/components/brand/Emblem";
 import { useT } from "@/lib/i18n/client";
 import { uploadImage } from "@/lib/upload";
 import type { ActionResult, StoreSettings } from "@/lib/types";
@@ -33,9 +34,13 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
     initialState,
   );
   const [heroUrl, setHeroUrl] = useState(settings.heroBannerUrl ?? "");
+  const [logoUrl, setLogoUrl] = useState(settings.logoUrl ?? "");
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
+  const [logoUploading, setLogoUploading] = useState(false);
+  const [logoError, setLogoError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const logoInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (state.success) {
@@ -63,7 +68,27 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
     }
   }
 
-  const busy = isPending || uploading;
+  async function onLogoChange(file: File | undefined) {
+    if (!file) return;
+
+    setLogoError(null);
+    setLogoUploading(true);
+
+    try {
+      const uploaded = await uploadImage(file, "settings", t);
+      setLogoUrl(uploaded.url);
+    } catch (error) {
+      setLogoError(
+        error instanceof Error
+          ? error.message
+          : t("upload.failed"),
+      );
+    } finally {
+      setLogoUploading(false);
+    }
+  }
+
+  const busy = isPending || uploading || logoUploading;
 
   return (
     <form action={formAction} className="space-y-5" noValidate>
@@ -201,6 +226,97 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
                     {t("adminSettings.offerHint")}
                   </p>
                 )}
+              </div>
+            </div>
+          </section>
+
+          <section className="admin-card p-4 sm:p-5">
+            <h2 className="font-display text-base font-bold text-maroon-900">
+              {t("adminSettings.logoTitle")}
+            </h2>
+            <p className="mt-1 text-[11px] leading-5 text-ink-soft">
+              {t("adminSettings.logoDescription")}
+            </p>
+
+            <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-gold-500/40 bg-maroon-950 p-1 shadow-md">
+                {logoUrl ? (
+                  <div className="relative h-full w-full overflow-hidden rounded-full">
+                    <Image
+                      src={logoUrl}
+                      alt={t("adminSettings.logoPreviewAlt")}
+                      fill
+                      sizes="80px"
+                      className="object-contain"
+                      unoptimized={logoUrl.startsWith("blob:")}
+                    />
+                  </div>
+                ) : (
+                  <Emblem id="settings-preview" className="h-16 w-16" />
+                )}
+              </div>
+
+              <div className="flex-1 space-y-2">
+                <input
+                  type="hidden"
+                  name="logo_url"
+                  value={logoUrl}
+                />
+                <input
+                  ref={logoInputRef}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                  className="sr-only"
+                  onChange={(event) => {
+                    void onLogoChange(event.target.files?.[0]);
+                    event.currentTarget.value = "";
+                  }}
+                  disabled={busy}
+                />
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => logoInputRef.current?.click()}
+                    disabled={busy}
+                    className="btn-ghost"
+                  >
+                    {logoUploading ? (
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    ) : (
+                      <Upload className="h-4 w-4" aria-hidden="true" />
+                    )}
+                    {logoUploading
+                      ? t("adminSettings.uploading")
+                      : t("adminSettings.uploadLogo")}
+                  </button>
+
+                  {logoUrl ? (
+                    <button
+                      type="button"
+                      onClick={() => setLogoUrl("")}
+                      disabled={busy}
+                      className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold text-red-700 transition hover:bg-red-50"
+                    >
+                      <X className="h-3.5 w-3.5" aria-hidden="true" />
+                      {t("adminSettings.removeLogo")}
+                    </button>
+                  ) : (
+                    <span className="text-[11px] text-ink-soft/75">
+                      {t("adminSettings.defaultLogo")}
+                    </span>
+                  )}
+                </div>
+
+                <p className="text-[11px] leading-5 text-ink-soft">
+                  {t("adminSettings.logoHint")}
+                </p>
+
+                {logoError ? (
+                  <p className="field-error" role="alert">
+                    {logoError}
+                  </p>
+                ) : null}
               </div>
             </div>
           </section>

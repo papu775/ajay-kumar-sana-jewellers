@@ -50,7 +50,7 @@ export function LanguageSwitcher({
       role="group"
       aria-label={t("language.switchTo")}
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border p-0.5",
+        "inline-flex max-w-full shrink-0 items-center gap-1 whitespace-nowrap rounded-full border p-0.5",
         variant === "dark"
           ? "border-gold-500/35 bg-maroon-950/40"
           : "border-maroon-900/15 bg-white/80",
@@ -79,7 +79,7 @@ export function LanguageSwitcher({
             disabled={isPending && !active}
             aria-pressed={active}
             className={cn(
-              "rounded-full px-2 py-1 text-[10px] font-semibold leading-none transition sm:text-[11px]",
+              "min-h-8 shrink-0 whitespace-nowrap rounded-full px-2 py-1 text-[10px] font-semibold leading-none transition sm:px-2.5 sm:text-[11px]",
               active
                 ? variant === "dark"
                   ? "bg-gold-500 text-maroon-950"

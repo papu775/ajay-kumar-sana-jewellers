@@ -233,15 +233,15 @@ async function ProductDetail({ params }: { params: ProductParams }) {
         </div>
       </div>
 
-      <div className="container-lux py-7 sm:py-10">
-        <div className="grid gap-7 lg:grid-cols-2 lg:gap-10">
+      <div className="container-lux min-w-0 py-7 sm:py-10">
+        <div className="grid min-w-0 gap-7 lg:grid-cols-2 lg:gap-10">
           <ProductGallery
             imageUrl={product.image_url}
             title={product.title}
           />
 
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
+          <div className="min-w-0">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
               {product.category ? (
                 <Link
                   href={`/products?category=${encodeURIComponent(product.category.slug)}`}
@@ -269,7 +269,7 @@ async function ProductDetail({ params }: { params: ProductParams }) {
 
             <h1
               itemProp="name"
-              className="mt-3 font-display text-2xl font-bold leading-tight tracking-tight text-maroon-900 sm:text-3xl lg:text-4xl"
+              className="mt-3 break-words font-display text-2xl font-bold leading-tight tracking-tight text-maroon-900 sm:text-3xl lg:text-4xl"
             >
               {product.title}
             </h1>
@@ -308,11 +308,11 @@ async function ProductDetail({ params }: { params: ProductParams }) {
                   className="mt-0.5 h-4 w-4 shrink-0 text-gold-600"
                   aria-hidden="true"
                 />
-                <div>
+                <div className="min-w-0">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-gold-700">
                     {t("product.specLabel")}
                   </p>
-                  <dd className="mt-0.5 text-sm font-medium text-ink">
+                  <dd className="mt-0.5 break-words text-sm font-medium text-ink">
                     {product.weight_or_spec}
                   </dd>
                 </div>
@@ -326,7 +326,7 @@ async function ProductDetail({ params }: { params: ProductParams }) {
                 </h2>
                 <p
                   itemProp="description"
-                  className="mt-2 whitespace-pre-line text-sm leading-7 text-ink-soft"
+                  className="mt-2 break-words whitespace-pre-line text-sm leading-7 text-ink-soft"
                 >
                   {product.description}
                 </p>
@@ -367,34 +367,42 @@ async function ProductDetail({ params }: { params: ProductParams }) {
               </p>
             </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-2 text-[11px] text-ink-soft">
-              <span className="flex items-center gap-1.5 rounded-lg bg-cream-100 px-2.5 py-2">
+            <div className="mt-6 grid min-w-0 grid-cols-2 gap-2 text-[11px] text-ink-soft">
+              <span className="flex min-w-0 items-center gap-1.5 rounded-lg bg-cream-100 px-2.5 py-2">
                 <ShieldCheck
-                  className="h-3.5 w-3.5 text-gold-600"
+                  className="h-3.5 w-3.5 shrink-0 text-gold-600"
                   aria-hidden="true"
                 />
-                {t("product.guarantees.hallmark")}
+                <span className="min-w-0 break-words">
+                  {t("product.guarantees.hallmark")}
+                </span>
               </span>
-              <span className="flex items-center gap-1.5 rounded-lg bg-cream-100 px-2.5 py-2">
+              <span className="flex min-w-0 items-center gap-1.5 rounded-lg bg-cream-100 px-2.5 py-2">
                 <RefreshCw
-                  className="h-3.5 w-3.5 text-gold-600"
+                  className="h-3.5 w-3.5 shrink-0 text-gold-600"
                   aria-hidden="true"
                 />
-                {t("product.guarantees.exchange")}
+                <span className="min-w-0 break-words">
+                  {t("product.guarantees.exchange")}
+                </span>
               </span>
-              <span className="flex items-center gap-1.5 rounded-lg bg-cream-100 px-2.5 py-2">
+              <span className="flex min-w-0 items-center gap-1.5 rounded-lg bg-cream-100 px-2.5 py-2">
                 <CreditCard
-                  className="h-3.5 w-3.5 text-gold-600"
+                  className="h-3.5 w-3.5 shrink-0 text-gold-600"
                   aria-hidden="true"
                 />
-                {t("product.guarantees.emi")}
+                <span className="min-w-0 break-words">
+                  {t("product.guarantees.emi")}
+                </span>
               </span>
-              <span className="flex items-center gap-1.5 rounded-lg bg-cream-100 px-2.5 py-2">
+              <span className="flex min-w-0 items-center gap-1.5 rounded-lg bg-cream-100 px-2.5 py-2">
                 <Truck
-                  className="h-3.5 w-3.5 text-gold-600"
+                  className="h-3.5 w-3.5 shrink-0 text-gold-600"
                   aria-hidden="true"
                 />
-                {t("product.guarantees.delivery")}
+                <span className="min-w-0 break-words">
+                  {t("product.guarantees.delivery")}
+                </span>
               </span>
             </div>
 
@@ -406,12 +414,12 @@ async function ProductDetail({ params }: { params: ProductParams }) {
 
         {related.length > 0 ? (
           <section className="mt-12 border-t border-gold-500/20 pt-8">
-            <div className="mb-5 flex items-end justify-between gap-3">
-              <div>
+            <div className="mb-5 flex min-w-0 items-end justify-between gap-3">
+              <div className="min-w-0">
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-700">
                   {t("product.relatedBadge")}
                 </p>
-                <h2 className="mt-1 font-display text-2xl font-bold text-maroon-900">
+                <h2 className="mt-1 break-words font-display text-xl font-bold text-maroon-900 sm:text-2xl">
                   {t("product.relatedTitle")}
                 </h2>
               </div>
@@ -426,7 +434,7 @@ async function ProductDetail({ params }: { params: ProductParams }) {
               ) : null}
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
               {related.map((item) => (
                 <ProductCard key={item.id} product={item} locale={locale} />
               ))}

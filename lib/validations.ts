@@ -100,6 +100,7 @@ export function createSettingsSchema(t: Translator) {
       1000,
       t("validation.settings.bannerUrlInvalid"),
     ),
+    logo_url: optionalText(1000, t("validation.settings.logoUrlInvalid")),
   });
 }
 

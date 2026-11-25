@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Gem } from "lucide-react";
 
@@ -13,10 +13,55 @@ import { cn } from "@/lib/utils";
 
 export function DesktopNav({ categories }: { categories: Category[] }) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const locale = useLocale().locale;
   const t = useT();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLLIElement>(null);
+
+  function isLinkActive(href: string): boolean {
+    const [basePath, queryString] = href.split("?");
+
+    if (basePath === "/") {
+      if (queryString) return false;
+      return pathname === "/";
+    }
+
+    if (basePath === "/products") {
+      if (queryString) {
+        const linkParams = new URLSearchParams(queryString);
+        const categoryParam = linkParams.get("category");
+        const sortParam = linkParams.get("sort");
+        const featuredParam = linkParams.get("featured");
+        const dailyParam = linkParams.get("daily");
+
+        if (pathname !== "/products") return false;
+        if (categoryParam) return searchParams.get("category") === categoryParam;
+        if (sortParam) return searchParams.get("sort") === sortParam;
+        if (featuredParam) return searchParams.get("featured") === featuredParam;
+        if (dailyParam) return searchParams.get("daily") === dailyParam;
+        return false;
+      }
+
+      // Default Collection link
+      if (pathname.startsWith("/products/")) return true;
+      if (pathname === "/products") {
+        const currentCategory = searchParams.get("category");
+        const currentSort = searchParams.get("sort");
+        if (
+          currentCategory === "bridal" ||
+          currentCategory === "puja" ||
+          currentSort === "new"
+        ) {
+          return false;
+        }
+        return true;
+      }
+      return false;
+    }
+
+    return pathname === basePath;
+  }
 
   useEffect(() => {
     function onClickOutside(event: MouseEvent) {
@@ -50,11 +95,7 @@ export function DesktopNav({ categories }: { categories: Category[] }) {
         <ul className="flex items-center gap-0.5">
           {NAV_LINKS.map((link) => {
             const isCollectionLink = "hasDropdown" in link && link.hasDropdown;
-            const basePath = link.href.split("?")[0];
-            const isActive =
-              basePath === "/"
-                ? pathname === "/"
-                : pathname === basePath || pathname.startsWith(`${basePath}/`);
+            const isActive = isLinkActive(link.href);
 
             return (
               <li
@@ -71,9 +112,9 @@ export function DesktopNav({ categories }: { categories: Category[] }) {
                       aria-expanded={dropdownOpen}
                       aria-haspopup="true"
                       className={cn(
-                        "inline-flex h-12 items-center gap-1 px-3 text-[13px] font-medium tracking-wide transition",
+                        "relative inline-flex h-12 items-center gap-1 px-3 text-[13px] font-medium tracking-wide transition after:absolute after:bottom-2 after:left-3 after:right-3 after:h-px after:origin-left after:scale-x-0 after:bg-gold-400 after:transition hover:text-gold-300 hover:after:scale-x-100",
                         isActive
-                          ? "text-gold-300"
+                          ? "text-gold-300 font-semibold after:scale-x-100"
                           : "text-cream-100/90 hover:text-gold-300",
                       )}
                     >

@@ -40,6 +40,7 @@ export type StoreSettings = {
   storeName: string;
   whatsappNumber: string;
   heroBannerUrl: string | null;
+  logoUrl?: string | null;
   offerText: string | null;
   openingHours: string;
   address: string;

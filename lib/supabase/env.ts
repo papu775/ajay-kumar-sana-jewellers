@@ -1,4 +1,4 @@
-const DEFAULT_WHATSAPP = "919732457348";
+const DEFAULT_WHATSAPP = "918972923500";
 
 export function getSupabaseEnv() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

@@ -33,6 +33,7 @@ export default async function AdminDashboardLayout({
     <AdminShell
       userEmail={user.email ?? "Admin"}
       storeName={settings.storeName}
+      logoUrl={settings.logoUrl}
     >
       {children}
     </AdminShell>

@@ -19,30 +19,30 @@ export function TopBar({
   const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
 
   return (
-    <div className="bg-maroon-950 text-gold-300">
-      <div className="container-lux flex h-9 items-center justify-between gap-2 text-[11px] sm:text-xs">
-        <div className="flex min-w-0 items-center gap-2">
+    <div className="w-full max-w-full overflow-x-clip bg-maroon-950 text-gold-300">
+      <div className="container-lux flex h-10 min-w-0 items-center justify-between gap-2 overflow-hidden text-[11px] sm:h-9 sm:text-xs">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
           <MapPin className="h-3.5 w-3.5 shrink-0 text-gold-400" aria-hidden="true" />
-          <span className="truncate">
+          <span className="min-w-0 truncate whitespace-nowrap">
             {localizeStoreText(settings.address, locale)}
           </span>
         </div>
 
-        <div className="hidden items-center gap-2 md:flex">
-          <Clock className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" />
-          <span>{localizeStoreText(settings.openingHours, locale)}</span>
+        <div className="hidden shrink-0 items-center gap-2 whitespace-nowrap md:flex">
+          <Clock className="h-3.5 w-3.5 shrink-0 text-gold-400" aria-hidden="true" />
+          <span className="truncate">{localizeStoreText(settings.openingHours, locale)}</span>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1 whitespace-nowrap sm:gap-2">
           <a
             href={`tel:+${settings.whatsappNumber}`}
-            className="inline-flex items-center gap-1.5 rounded-full px-1.5 py-1 transition hover:text-gold-400"
+            className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 transition hover:text-gold-400 active:scale-95"
             aria-label={`${t("topbar.callAria")} ${formatPhoneDisplay(
               settings.whatsappNumber,
             )}`}
           >
-            <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">
+            <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="hidden whitespace-nowrap sm:inline">
               {formatPhoneDisplay(settings.whatsappNumber)}
             </span>
           </a>
@@ -50,15 +50,15 @@ export function TopBar({
             href={`https://wa.me/${settings.whatsappNumber}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-full border border-gold-500/30 px-2 py-1 font-semibold transition hover:bg-gold-500/10"
+            className="inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-gold-500/30 px-2.5 font-semibold transition hover:bg-gold-500/10 active:scale-95"
           >
-            <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="hidden md:inline">{t("topbar.whatsapp")}</span>
+            <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="hidden whitespace-nowrap md:inline">{t("topbar.whatsapp")}</span>
           </a>
           <LanguageSwitcher
             variant="dark"
             showLabel={false}
-            className="ml-0.5"
+            className="ml-0.5 max-w-full shrink-0 whitespace-nowrap"
           />
         </div>
       </div>

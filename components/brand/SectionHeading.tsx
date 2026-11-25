@@ -45,7 +45,7 @@ export function SectionHeading({
       <h2
         id={id}
         className={cn(
-          "font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-[2.1rem]",
+          "break-words font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-[2.1rem]",
           light ? "text-gold-300" : "text-maroon-900",
         )}
       >
@@ -55,7 +55,7 @@ export function SectionHeading({
       {subtitle ? (
         <p
           className={cn(
-            "mx-auto mt-2 max-w-2xl text-sm leading-7 sm:text-base",
+            "mx-auto mt-2 max-w-2xl break-words text-sm leading-7 sm:text-base",
             align === "left" && "mx-0",
             light ? "text-cream-200/80" : "text-ink-soft",
           )}

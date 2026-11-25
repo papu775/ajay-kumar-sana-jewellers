@@ -142,7 +142,7 @@ async function ProductsHeader() {
       <div className="container-lux py-8 sm:py-10">
         <nav
           aria-label={t("common.breadcrumbAria")}
-          className="mb-3 flex items-center gap-1.5 text-[11px] text-ink-soft"
+          className="mb-3 flex min-w-0 flex-wrap items-center gap-1.5 text-[11px] text-ink-soft"
         >
           <Link href="/" className="transition hover:text-maroon-800">
             {t("products.breadcrumbHome")}
@@ -153,15 +153,15 @@ async function ProductsHeader() {
           </span>
         </nav>
 
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
+        <div className="flex min-w-0 flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="min-w-0">
             <div className="mb-2 flex items-center gap-2">
               <Gem className="h-5 w-5 text-gold-600" aria-hidden="true" />
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700">
                 {t("products.eyebrow")}
               </span>
             </div>
-            <h1 className="font-display text-3xl font-bold tracking-tight text-maroon-900 sm:text-4xl">
+            <h1 className="break-words font-display text-2xl font-bold tracking-tight text-maroon-900 sm:text-4xl">
               {t("products.title")}
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-7 text-ink-soft">
@@ -220,8 +220,8 @@ async function CatalogResults({
       });
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-col gap-4 rounded-2xl border border-gold-500/20 bg-cream-50 p-3 shadow-[0_16px_40px_-34px_rgba(74,4,4,0.5)] sm:p-4">
+    <div className="min-w-0 space-y-5">
+      <div className="flex min-w-0 flex-col gap-4 rounded-2xl border border-gold-500/20 bg-cream-50 p-3 shadow-[0_16px_40px_-34px_rgba(74,4,4,0.5)] sm:p-4">
         <CategoryFilter
           categories={categories}
           locale={locale}
@@ -262,8 +262,8 @@ async function CatalogResults({
           </p>
         ) : null}
 
-        <div className="flex flex-col justify-between gap-3 border-t border-gold-500/15 pt-3 sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-ink-soft">
+        <div className="flex min-w-0 flex-col justify-between gap-3 border-t border-gold-500/15 pt-3 sm:flex-row sm:items-center">
+          <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs text-ink-soft">
             <span className="font-semibold text-maroon-900">{resultLabel}</span>
             {query ? (
               <span className="rounded-full bg-cream-200/70 px-2.5 py-1">
@@ -349,7 +349,7 @@ async function CatalogResults({
           </div>
         )
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {products.map((product, index) => (
             <ProductCard
               key={product.id}
@@ -366,9 +366,9 @@ async function CatalogResults({
 
 function CatalogLoading() {
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <div className="rounded-2xl border border-gold-500/20 bg-cream-50 p-4">
-        <div className="flex gap-2">
+        <div className="flex min-w-0 gap-2 overflow-x-hidden">
           {Array.from({ length: 6 }).map((_, index) => (
             <div
               key={index}

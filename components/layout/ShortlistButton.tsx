@@ -31,9 +31,11 @@ export function ShortlistButton({
       type="button"
       onClick={openDrawer}
       className={cn(
-        "group relative inline-flex items-center gap-2 text-maroon-900 transition hover:text-maroon-700",
+        "group relative inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap text-maroon-900 transition active:scale-95",
+        variant === "icon" &&
+          "h-11 w-11 rounded-full border border-maroon-900/15 bg-white/70 hover:border-gold-500/50 hover:bg-cream-100",
         variant === "labelled" &&
-          "rounded-full border border-maroon-900/10 bg-white/70 px-3 py-2 text-xs font-semibold hover:border-gold-500/40 hover:bg-cream-100",
+          "min-h-11 rounded-full border border-maroon-900/10 bg-white/70 px-3.5 py-2 text-xs font-semibold hover:border-gold-500/40 hover:bg-cream-100",
         className,
       )}
       aria-label={t("shortlist.countAria", {
@@ -41,7 +43,7 @@ export function ShortlistButton({
         count: formatNumber(count, locale),
       })}
     >
-      <span className="relative">
+      <span className="relative shrink-0">
         <Heart
           className={cn(
             "h-5 w-5 transition group-hover:scale-110",
@@ -55,7 +57,7 @@ export function ShortlistButton({
           </span>
         ) : null}
       </span>
-      {variant === "labelled" ? <span>{resolvedLabel}</span> : null}
+      {variant === "labelled" ? <span className="whitespace-nowrap">{resolvedLabel}</span> : null}
     </button>
   );
 }

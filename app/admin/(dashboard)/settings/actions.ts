@@ -28,6 +28,7 @@ export async function updateSettingsAction(
     address: String(formData.get("address") ?? ""),
     offer_text: String(formData.get("offer_text") ?? ""),
     hero_banner_url: String(formData.get("hero_banner_url") ?? ""),
+    logo_url: String(formData.get("logo_url") ?? ""),
   });
 
   if (!parsed.success) {
@@ -39,18 +40,21 @@ export async function updateSettingsAction(
   }
 
   const supabase = await createClient();
+  const payload = {
+    id: 1,
+    store_name: parsed.data.store_name,
+    whatsapp_number: parsed.data.whatsapp_number,
+    opening_hours: parsed.data.opening_hours,
+    address: parsed.data.address,
+    offer_text: parsed.data.offer_text || null,
+    hero_banner_url: parsed.data.hero_banner_url || null,
+    logo_url: parsed.data.logo_url || null,
+    updated_at: new Date().toISOString(),
+  };
+
   const { error } = await supabase
     .from("store_settings")
-    .upsert({
-      id: 1,
-      store_name: parsed.data.store_name,
-      whatsapp_number: parsed.data.whatsapp_number,
-      opening_hours: parsed.data.opening_hours,
-      address: parsed.data.address,
-      offer_text: parsed.data.offer_text || null,
-      hero_banner_url: parsed.data.hero_banner_url || null,
-      updated_at: new Date().toISOString(),
-    })
+    .upsert(payload)
     .eq("id", 1);
 
   if (error) {

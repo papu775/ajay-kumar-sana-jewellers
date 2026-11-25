@@ -140,17 +140,17 @@ export function SearchBar({ className }: { className?: string }) {
   }
 
   return (
-    <div className={cn("relative w-full", className)}>
+    <div className={cn("relative w-full min-w-0 max-w-full", className)}>
       <form
         onSubmit={(event) => {
           event.preventDefault();
           goToResults();
         }}
         role="search"
-        className="relative"
+        className="relative min-w-0 max-w-full"
       >
         <Search
-          className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-maroon-800/60"
+          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-maroon-800/60 sm:left-4"
           aria-hidden="true"
         />
         <input
@@ -165,6 +165,8 @@ export function SearchBar({ className }: { className?: string }) {
           }}
           onKeyDown={onKeyDown}
           type="search"
+          enterKeyHint="search"
+          autoComplete="off"
           placeholder={t("search.placeholder")}
           aria-label={t("search.aria")}
           role="combobox"
@@ -174,7 +176,7 @@ export function SearchBar({ className }: { className?: string }) {
           aria-activedescendant={
             activeIndex >= 0 ? `${listId}-${activeIndex}` : undefined
           }
-          className="h-11 w-full rounded-full border border-gold-500/45 bg-white/95 pl-10 pr-24 text-sm text-ink shadow-sm outline-none transition placeholder:text-ink-soft/60 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/25 [&::-webkit-search-cancel-button]:hidden"
+          className="h-11 w-full min-w-0 max-w-full rounded-full border border-gold-500/45 bg-white/95 pl-9 pr-20 text-[13px] text-ink shadow-sm outline-none transition placeholder:text-ink-soft/60 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/25 sm:pl-10 sm:pr-24 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
         />
 
         {query ? (
@@ -184,7 +186,7 @@ export function SearchBar({ className }: { className?: string }) {
               handleQueryChange("");
               inputRef.current?.focus();
             }}
-            className="absolute right-[4.1rem] top-1/2 -translate-y-1/2 rounded-full p-1.5 text-ink-soft transition hover:bg-cream-100 hover:text-maroon-800"
+            className="absolute right-[3.4rem] top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-ink-soft transition hover:bg-cream-100 hover:text-maroon-800 sm:right-[4.1rem]"
             aria-label={t("search.clear")}
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -193,7 +195,7 @@ export function SearchBar({ className }: { className?: string }) {
 
         <button
           type="submit"
-          className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-maroon-800 to-maroon-950 text-gold-300 shadow-md transition hover:from-maroon-700 hover:to-maroon-900"
+          className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-maroon-800 to-maroon-950 text-gold-300 shadow-md transition hover:from-maroon-700 hover:to-maroon-900 active:scale-95"
           aria-label={t("search.submit")}
         >
           {loading ? (
@@ -205,7 +207,7 @@ export function SearchBar({ className }: { className?: string }) {
       </form>
 
       {phonetic?.bengali ? (
-        <p className="mt-1.5 px-1 text-[11px] text-maroon-900/70">
+        <p className="mt-1.5 max-w-full break-words px-1 text-[11px] text-maroon-900/70">
           <button
             type="button"
             onMouseDown={(event) => event.preventDefault()}
@@ -222,7 +224,7 @@ export function SearchBar({ className }: { className?: string }) {
           id={listId}
           role="listbox"
           aria-label={t("search.resultsAria")}
-          className="absolute left-0 right-0 top-[calc(100%+0.55rem)] z-50 overflow-hidden rounded-2xl border border-gold-500/30 bg-cream-50 shadow-2xl"
+          className="absolute left-0 right-0 top-[calc(100%+0.55rem)] z-50 max-w-full overflow-hidden rounded-2xl border border-gold-500/30 bg-cream-50 shadow-2xl"
         >
           {loading ? (
             <div className="flex items-center gap-2 px-4 py-4 text-sm text-ink-soft">
@@ -231,7 +233,7 @@ export function SearchBar({ className }: { className?: string }) {
             </div>
           ) : results.length > 0 ? (
             <>
-              <ul className="max-h-80 overflow-y-auto py-1.5">
+              <ul className="max-h-80 overflow-y-auto overflow-x-hidden py-1.5">
                 {results.map((result, index) => (
                   <li key={result.id}>
                     <button

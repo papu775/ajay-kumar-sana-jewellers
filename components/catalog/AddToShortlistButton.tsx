@@ -59,7 +59,7 @@ export function AddToShortlistButton({
           : t("shortlist.addAria", { name: item.title })
       }
       className={cn(
-        "inline-flex h-9 w-9 items-center justify-center rounded-full border bg-cream-50/95 shadow-sm backdrop-blur transition hover:scale-105",
+        "inline-flex h-11 w-11 items-center justify-center rounded-full border bg-cream-50/95 shadow-sm backdrop-blur transition hover:scale-105 active:scale-95",
         isSaved
           ? "border-maroon-700 bg-maroon-700 text-gold-300"
           : "border-gold-500/30 text-maroon-900 hover:border-gold-500 hover:text-maroon-700",
@@ -67,7 +67,7 @@ export function AddToShortlistButton({
       )}
     >
       <Heart
-        className={cn("h-4 w-4", isSaved && "fill-gold-300")}
+        className={cn("h-[18px] w-[18px]", isSaved && "fill-gold-300")}
         aria-hidden="true"
       />
     </button>

@@ -7,7 +7,8 @@ import {
   Phone,
 } from "lucide-react";
 
-import { Emblem } from "@/components/brand/Emblem";
+
+import { StoreLogo } from "@/components/brand/StoreLogo";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { NAV_LINKS } from "@/lib/constants";
 import { getCurrentYear } from "@/lib/data/time";
@@ -37,20 +38,25 @@ export async function Footer({
     <footer className="bg-maroon-motif text-cream-100">
       <div className="h-px bg-gradient-to-r from-transparent via-gold-500/70 to-transparent" />
 
-      <div className="container-lux grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10 lg:py-12">
-        <div>
-          <div className="flex items-center gap-3">
-            <Emblem id="footer" className="h-14 w-14" />
-            <div>
-              <p className="font-display text-lg font-bold leading-tight text-gold-300">
+      <div className="container-lux grid min-w-0 gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10 lg:py-12">
+        <div className="min-w-0">
+          <div className="flex min-w-0 items-center gap-3">
+            <StoreLogo
+              logoUrl={settings.logoUrl}
+              storeName={settings.storeName}
+              id="footer"
+              className="h-14 w-14 shrink-0"
+            />
+            <div className="min-w-0">
+              <p className="break-words font-display text-lg font-bold leading-tight text-gold-300">
                 {settings.storeName}
               </p>
-              <p className="mt-1 text-[10px] tracking-wide text-cream-200/70">
+              <p className="mt-1 break-words text-[10px] tracking-wide text-cream-200/70">
                 {t("footer.tagline")}
               </p>
             </div>
           </div>
-          <p className="mt-4 text-sm leading-7 text-cream-200/75">
+          <p className="mt-4 break-words text-sm leading-7 text-cream-200/75">
             {t("footer.about")}
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -71,10 +77,10 @@ export async function Footer({
               {t("common.call")}
             </a>
           </div>
-          <LanguageSwitcher variant="dark" className="mt-3" />
+          <LanguageSwitcher variant="dark" className="mt-3 max-w-full" />
         </div>
 
-        <div>
+        <div className="min-w-0">
           <h3 className="font-display text-base font-bold text-gold-300">
             {t("footer.quickLinks")}
           </h3>
@@ -101,7 +107,7 @@ export async function Footer({
           </ul>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <h3 className="font-display text-base font-bold text-gold-300">
             {t("footer.collection")}
           </h3>
@@ -120,7 +126,7 @@ export async function Footer({
           </ul>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <h3 className="font-display text-base font-bold text-gold-300">
             {t("footer.address")}
           </h3>
@@ -131,14 +137,18 @@ export async function Footer({
                 className="mt-0.5 h-4 w-4 shrink-0 text-gold-400"
                 aria-hidden="true"
               />
-              <span>{localizeStoreText(settings.address, locale)}</span>
+              <span className="min-w-0 break-words">
+                {localizeStoreText(settings.address, locale)}
+              </span>
             </li>
             <li className="flex items-start gap-2">
               <Clock
                 className="mt-0.5 h-4 w-4 shrink-0 text-gold-400"
                 aria-hidden="true"
               />
-              <span>{localizeStoreText(settings.openingHours, locale)}</span>
+              <span className="min-w-0 break-words">
+                {localizeStoreText(settings.openingHours, locale)}
+              </span>
             </li>
             <li className="flex items-start gap-2">
               <Phone
@@ -166,12 +176,12 @@ export async function Footer({
       </div>
 
       <div className="border-t border-gold-500/15">
-        <div className="container-lux flex flex-col items-center justify-between gap-2 py-4 text-center text-[11px] text-cream-200/55 sm:flex-row sm:text-left">
-          <p>
+        <div className="container-lux flex min-w-0 flex-col items-center justify-between gap-2 py-4 text-center text-[11px] text-cream-200/55 sm:flex-row sm:text-left">
+          <p className="min-w-0 break-words">
             © {formatNumber(year, locale)} {settings.storeName}.{" "}
             {t("footer.rights")}
           </p>
-          <p>{t("footer.note")}</p>
+          <p className="min-w-0 break-words">{t("footer.note")}</p>
         </div>
       </div>
     </footer>

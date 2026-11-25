@@ -41,7 +41,7 @@ export function ProductShowcase({
             {t("homeShowcase.empty")}
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {products.map((product, index) => (
               <ProductCard
                 key={product.id}
@@ -56,7 +56,7 @@ export function ProductShowcase({
         <div className="mt-6 text-center">
           <Link
             href={href}
-            className="link-underline text-sm font-semibold"
+            className="link-underline whitespace-nowrap text-sm font-semibold"
           >
             {hrefLabel ?? t("common.viewAll")}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

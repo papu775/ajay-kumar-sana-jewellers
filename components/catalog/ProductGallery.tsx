@@ -48,7 +48,7 @@ export function ProductGallery({
 
   return (
     <>
-      <div className="space-y-2.5">
+      <div className="min-w-0 max-w-full space-y-2.5">
         <div
           ref={frameRef}
           onMouseMove={onMouseMove}
@@ -110,7 +110,7 @@ export function ProductGallery({
               className="object-contain"
             />
           </div>
-          <p className="absolute bottom-5 left-1/2 z-10 max-w-xl -translate-x-1/2 rounded-full border border-gold-500/25 bg-maroon-950/70 px-4 py-2 text-center text-xs text-cream-100/80">
+          <p className="absolute bottom-5 left-1/2 z-10 line-clamp-2 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 rounded-2xl border border-gold-500/25 bg-maroon-950/70 px-4 py-2 text-center text-xs text-cream-100/80 sm:w-auto sm:rounded-full">
             {title}
           </p>
         </div>
