@@ -28,6 +28,7 @@ import {
   toggleOfferAction,
   updateOfferAction,
 } from "@/app/admin/(dashboard)/offers/actions";
+import { AdminPagination } from "@/components/admin/AdminPagination";
 import { useT } from "@/lib/i18n/client";
 import { formatNumber, type Locale } from "@/lib/i18n/dictionary";
 import { skipImageOptimization } from "@/lib/image";
@@ -51,8 +52,14 @@ export function OfferManager({
   const [notice, setNotice] = useState<string | null>(null);
   const [showAdd, setShowAdd] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const PAGE_SIZE = 10;
 
   const activeCount = offers.filter((offer) => offer.isActive).length;
+  const totalPages = Math.max(1, Math.ceil(offers.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * PAGE_SIZE;
+  const paginatedOffers = offers.slice(startIndex, startIndex + PAGE_SIZE);
 
   function run(task: () => Promise<{ success: boolean; message?: string }>) {
     setError(null);
@@ -146,7 +153,8 @@ export function OfferManager({
         </div>
       ) : (
         <div className="space-y-2.5">
-          {offers.map((offer, index) => {
+          {paginatedOffers.map((offer, index) => {
+            const globalIndex = startIndex + index;
             const editing = editingId === offer.id;
             const title =
               locale === "en"
@@ -185,7 +193,7 @@ export function OfferManager({
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="rounded-full bg-maroon-900/8 px-2 py-0.5 text-[10px] font-bold text-maroon-800">
-                        {formatNumber(index + 1, locale)}
+                        {formatNumber(globalIndex + 1, locale)}
                       </span>
                       <span
                         className={
@@ -211,7 +219,7 @@ export function OfferManager({
                     <button
                       type="button"
                       onClick={() => run(() => moveOfferAction(offer.id, "up"))}
-                      disabled={isPending || index === 0}
+                      disabled={isPending || globalIndex === 0}
                       className="inline-flex h-8 w-8 items-center justify-center rounded-full text-ink-soft transition hover:bg-cream-100 hover:text-maroon-800 disabled:opacity-30"
                       aria-label={t("adminOffers.moveUp")}
                       title={t("adminOffers.moveUp")}
@@ -224,7 +232,7 @@ export function OfferManager({
                       onClick={() =>
                         run(() => moveOfferAction(offer.id, "down"))
                       }
-                      disabled={isPending || index === offers.length - 1}
+                      disabled={isPending || globalIndex === offers.length - 1}
                       className="inline-flex h-8 w-8 items-center justify-center rounded-full text-ink-soft transition hover:bg-cream-100 hover:text-maroon-800 disabled:opacity-30"
                       aria-label={t("adminOffers.moveDown")}
                       title={t("adminOffers.moveDown")}
@@ -305,6 +313,15 @@ export function OfferManager({
               </article>
             );
           })}
+
+          <AdminPagination
+            currentPage={safePage}
+            totalPages={totalPages}
+            totalItems={offers.length}
+            pageSize={PAGE_SIZE}
+            locale={locale}
+            onPageChange={setCurrentPage}
+          />
         </div>
       )}
     </div>

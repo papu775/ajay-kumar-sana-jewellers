@@ -23,6 +23,7 @@ import {
   moveCmsPageAction,
   toggleCmsPageAction,
 } from "@/app/admin/(dashboard)/pages/actions";
+import { AdminPagination } from "@/components/admin/AdminPagination";
 import { cmsPageTitle, plainTextFromHtml } from "@/lib/cms";
 import { useT } from "@/lib/i18n/client";
 import { formatDate, formatNumber, type Locale } from "@/lib/i18n/dictionary";
@@ -46,6 +47,8 @@ export function CmsPageList({
     saved ? t("adminPages.saved") : null,
   );
   const [search, setSearch] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const PAGE_SIZE = 10;
 
   const publishedCount = pages.filter((page) => page.isPublished).length;
   const footerCount = pages.filter((page) => page.showInFooter).length;
@@ -60,6 +63,11 @@ export function CmsPageList({
       ),
     );
   }, [pages, search]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * PAGE_SIZE;
+  const paginatedPages = filtered.slice(startIndex, startIndex + PAGE_SIZE);
 
   function run(task: () => Promise<ActionResult>) {
     setError(null);
@@ -145,7 +153,10 @@ export function CmsPageList({
           <input
             type="search"
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={(event) => {
+              setSearch(event.target.value);
+              setCurrentPage(1);
+            }}
             className="input-lux pl-9"
             placeholder={t("adminPages.searchPlaceholder")}
             aria-label={t("adminPages.searchPlaceholder")}
@@ -177,7 +188,7 @@ export function CmsPageList({
         </div>
       ) : (
         <div className="space-y-2.5">
-          {filtered.map((page) => {
+          {paginatedPages.map((page) => {
             const index = pages.findIndex((item) => item.id === page.id);
             const title = cmsPageTitle(page, locale);
             const preview = plainTextFromHtml(
@@ -349,6 +360,15 @@ export function CmsPageList({
               </article>
             );
           })}
+
+          <AdminPagination
+            currentPage={safePage}
+            totalPages={totalPages}
+            totalItems={filtered.length}
+            pageSize={PAGE_SIZE}
+            locale={locale}
+            onPageChange={setCurrentPage}
+          />
         </div>
       )}
     </div>

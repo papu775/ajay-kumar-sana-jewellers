@@ -55,6 +55,15 @@ export type ProductWithCategory = Product & {
   gallery?: ProductImage[];
 };
 
+export type NavItem = {
+  id: string;
+  href: string;
+  labelBn: string;
+  labelEn: string;
+  isVisible: boolean;
+  hasDropdown?: boolean;
+};
+
 export type StoreSettings = {
   id: number;
   storeName: string;
@@ -63,6 +72,7 @@ export type StoreSettings = {
   offerText: string | null;
   openingHours: string;
   address: string;
+  headerNav?: NavItem[] | null;
   updatedAt: string | null;
 };
 
@@ -137,7 +147,8 @@ export type ProductFilters = {
   queries?: string[];
   featured?: boolean;
   dailyWear?: boolean;
-  sort?: "new" | "featured";
+  priceRange?: string | null;
+  sort?: "new" | "featured" | "price-asc" | "price-desc";
   limit?: number;
 };
 

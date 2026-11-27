@@ -5,13 +5,19 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Gem } from "lucide-react";
 
-import { NAV_LINKS } from "@/lib/constants";
+import { DEFAULT_NAV_ITEMS } from "@/lib/constants";
 import { useLocale, useT } from "@/lib/i18n/client";
 import { categoryLabel } from "@/lib/i18n/dictionary";
-import type { Category } from "@/lib/types";
+import type { Category, NavItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-export function DesktopNav({ categories }: { categories: Category[] }) {
+export function DesktopNav({
+  categories,
+  headerNav,
+}: {
+  categories: Category[];
+  headerNav?: NavItem[] | null;
+}) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const locale = useLocale().locale;
@@ -86,6 +92,10 @@ export function DesktopNav({ categories }: { categories: Category[] }) {
     };
   }, []);
 
+  const navItems = (
+    headerNav && headerNav.length > 0 ? headerNav : DEFAULT_NAV_ITEMS
+  ).filter((item) => item.isVisible !== false);
+
   return (
     <nav
       aria-label={t("nav.mainAria")}
@@ -93,13 +103,19 @@ export function DesktopNav({ categories }: { categories: Category[] }) {
     >
       <div className="container-lux flex h-[3.15rem] items-center justify-between gap-4">
         <ul className="flex items-center gap-0.5">
-          {NAV_LINKS.map((link) => {
-            const isCollectionLink = "hasDropdown" in link && link.hasDropdown;
+          {navItems.map((link) => {
+            const isCollectionLink = Boolean(
+              link.hasDropdown || link.id === "collection",
+            );
             const isActive = isLinkActive(link.href);
+            const label =
+              locale === "bn"
+                ? link.labelBn
+                : link.labelEn || link.labelBn;
 
             return (
               <li
-                key={link.key}
+                key={link.id}
                 className={cn("relative", isCollectionLink && "group")}
                 ref={isCollectionLink ? dropdownRef : undefined}
               >
@@ -118,7 +134,7 @@ export function DesktopNav({ categories }: { categories: Category[] }) {
                           : "text-cream-100/90 hover:text-gold-300",
                       )}
                     >
-                      {t(link.key)}
+                      {label}
                       <ChevronDown
                         className={cn(
                           "h-3.5 w-3.5 transition",
@@ -182,7 +198,7 @@ export function DesktopNav({ categories }: { categories: Category[] }) {
                         : "text-cream-100/90",
                     )}
                   >
-                    {t(link.key)}
+                    {label}
                   </Link>
                 )}
               </li>

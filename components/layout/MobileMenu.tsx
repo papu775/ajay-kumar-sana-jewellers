@@ -16,7 +16,7 @@ import {
 
 import { StoreLogo } from "@/components/brand/StoreLogo";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
-import { NAV_LINKS } from "@/lib/constants";
+import { DEFAULT_NAV_ITEMS } from "@/lib/constants";
 import { useLocale, useT } from "@/lib/i18n/client";
 import {
   categoryLabel,
@@ -293,38 +293,51 @@ export function MobileMenu({
 
               <nav aria-label={t("nav.mobileAria")} className="min-w-0">
                 <ul className="space-y-1">
-                  {NAV_LINKS.filter(
-                    (link) => !("hasDropdown" in link && link.hasDropdown),
-                  ).map((link) => {
-                    const active = isLinkActive(link.href);
+                  {(
+                    settings.headerNav && settings.headerNav.length > 0
+                      ? settings.headerNav
+                      : DEFAULT_NAV_ITEMS
+                  )
+                    .filter(
+                      (item) =>
+                        item.isVisible !== false &&
+                        !item.hasDropdown &&
+                        item.id !== "collection",
+                    )
+                    .map((link) => {
+                      const active = isLinkActive(link.href);
+                      const label =
+                        locale === "bn"
+                          ? link.labelBn
+                          : link.labelEn || link.labelBn;
 
-                    return (
-                      <li key={link.key}>
-                        <Link
-                          href={link.href}
-                          onClick={closeNow}
-                          aria-current={active ? "page" : undefined}
-                          className={cn(
-                            "flex min-h-11 min-w-0 items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm font-medium transition active:scale-[0.99]",
-                            active
-                              ? "border border-gold-500/40 bg-gold-500/15 font-semibold text-maroon-950"
-                              : "text-maroon-900 hover:bg-cream-200/70",
-                          )}
-                        >
-                          <span className="min-w-0 truncate">
-                            {t(link.key)}
-                          </span>
-                          <ChevronRight
+                      return (
+                        <li key={link.id}>
+                          <Link
+                            href={link.href}
+                            onClick={closeNow}
+                            aria-current={active ? "page" : undefined}
                             className={cn(
-                              "h-4 w-4 shrink-0",
-                              active ? "text-maroon-900" : "text-gold-600",
+                              "flex min-h-11 min-w-0 items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm font-medium transition active:scale-[0.99]",
+                              active
+                                ? "border border-gold-500/40 bg-gold-500/15 font-semibold text-maroon-950"
+                                : "text-maroon-900 hover:bg-cream-200/70",
                             )}
-                            aria-hidden="true"
-                          />
-                        </Link>
-                      </li>
-                    );
-                  })}
+                          >
+                            <span className="min-w-0 truncate">
+                              {label}
+                            </span>
+                            <ChevronRight
+                              className={cn(
+                                "h-4 w-4 shrink-0",
+                                active ? "text-maroon-900" : "text-gold-600",
+                              )}
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        </li>
+                      );
+                    })}
                 </ul>
               </nav>
 

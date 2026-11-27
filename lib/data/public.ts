@@ -10,6 +10,7 @@ import {
 import { createPublicClient } from "@/lib/supabase/public";
 import { getDefaultWhatsApp } from "@/lib/supabase/env";
 import { isLightweightProduct } from "@/lib/lightweight";
+import { extractPriceNumber, matchPriceRange } from "@/lib/price";
 import type {
   Category,
   CategorySummary,
@@ -19,6 +20,7 @@ import type {
   FaqRow,
   HeroSlide,
   HeroSlideRow,
+  NavItem,
   Offer,
   OfferRow,
   Product,
@@ -121,6 +123,9 @@ export function toStoreSettings(
     openingHours:
       row?.opening_hours?.trim() || STORE_FALLBACKS.openingHours,
     address: row?.address?.trim() || STORE_FALLBACKS.address,
+    headerNav: Array.isArray((row as unknown as { header_nav?: unknown })?.header_nav)
+      ? ((row as unknown as { header_nav: NavItem[] }).header_nav)
+      : null,
     updatedAt: row?.updated_at ?? null,
   };
 }
@@ -431,13 +436,33 @@ export async function getProducts(
     return [];
   }
 
-  const products = ((data ?? []) as ProductRowLike[]).map(toProduct);
+  let products = ((data ?? []) as ProductRowLike[]).map(toProduct);
 
   if (filters.dailyWear) {
-    return products.filter(isLightweightProduct).slice(0, limit);
+    products = products.filter(isLightweightProduct);
   }
 
-  return products;
+  if (filters.priceRange && filters.priceRange !== "all") {
+    products = products.filter((p) =>
+      matchPriceRange(extractPriceNumber(p.price_note), filters.priceRange),
+    );
+  }
+
+  if (filters.sort === "price-asc") {
+    products = products.slice().sort((a, b) => {
+      const pa = extractPriceNumber(a.price_note) ?? Number.MAX_SAFE_INTEGER;
+      const pb = extractPriceNumber(b.price_note) ?? Number.MAX_SAFE_INTEGER;
+      return pa - pb;
+    });
+  } else if (filters.sort === "price-desc") {
+    products = products.slice().sort((a, b) => {
+      const pa = extractPriceNumber(a.price_note) ?? -1;
+      const pb = extractPriceNumber(b.price_note) ?? -1;
+      return pb - pa;
+    });
+  }
+
+  return products.slice(0, limit);
 }
 
 export async function getProductById(

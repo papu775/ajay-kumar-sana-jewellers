@@ -1,4 +1,5 @@
 import type { TranslationKey } from "@/lib/i18n/dictionary";
+import type { NavItem } from "@/lib/types";
 
 export const STORE_FALLBACKS = {
   storeName: "অজয় কুমার সানা জুয়েলার্স",
@@ -7,6 +8,18 @@ export const STORE_FALLBACKS = {
   address: "রাজবলহাট, হুগলি, পশ্চিমবঙ্গ",
   offerText: "নতুন সংগ্রহে বিশেষ ছাড় ও পুরাতন সোনা বদলের সুবিধা",
 } as const;
+
+export const DEFAULT_NAV_ITEMS: NavItem[] = [
+  { id: "home", href: "/", labelBn: "হোম", labelEn: "Home", isVisible: true },
+  { id: "collection", href: "/products", labelBn: "গয়নার সম্ভার", labelEn: "Jewellery Collection", isVisible: true, hasDropdown: true },
+  { id: "bridal", href: "/products?category=bridal", labelBn: "বিয়ের গয়না", labelEn: "Bridal Collection", isVisible: true },
+  { id: "puja", href: "/products?category=puja", labelBn: "পূজা কালেকশন", labelEn: "Puja Collection", isVisible: true },
+  { id: "new", href: "/products?sort=new", labelBn: "নতুন ডিজাইন", labelEn: "New Designs", isVisible: true },
+  { id: "offer", href: "/#offer", labelBn: "অফার", labelEn: "Special Offers", isVisible: true },
+  { id: "about", href: "/about", labelBn: "আমাদের কথা", labelEn: "About Us", isVisible: true },
+  { id: "faq", href: "/faq", labelBn: "প্রশ্নোত্তর", labelEn: "FAQ", isVisible: true },
+  { id: "contact", href: "/contact", labelBn: "যোগাযোগ", labelEn: "Contact", isVisible: true },
+];
 
 export const NAV_LINKS = [
   { key: "nav.home", href: "/" },

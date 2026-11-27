@@ -7,6 +7,7 @@ import {
   toOffer,
   toProduct,
 } from "@/lib/data/public";
+import { extractPriceNumber, matchPriceRange } from "@/lib/price";
 import { createClient } from "@/lib/supabase/server";
 import type {
   Category,
@@ -54,22 +55,44 @@ export async function getAdminCategories(): Promise<Category[]> {
   }));
 }
 
+export type AdminProductFilters = {
+  search?: string;
+  categoryId?: string | null;
+  stock?: string | null;
+  price?: string | null;
+};
+
 export async function getAdminProducts(
-  search = "",
+  filtersOrSearch: string | AdminProductFilters = "",
 ): Promise<ProductWithCategory[]> {
+  const options: AdminProductFilters =
+    typeof filtersOrSearch === "string"
+      ? { search: filtersOrSearch }
+      : filtersOrSearch;
+
   const supabase = await createClient();
-  const term = sanitizeSearchTerm(search);
+  const term = sanitizeSearchTerm(options.search ?? "");
 
   let query = supabase
     .from("products")
     .select("*, category:categories(id,name,name_en,slug), product_images(*)")
     .order("created_at", { ascending: false })
-    .limit(200);
+    .limit(500);
 
   if (term) {
     query = query.or(
       `title.ilike.%${term}%,title_en.ilike.%${term}%,code.ilike.%${term}%`,
     );
+  }
+
+  if (options.categoryId) {
+    query = query.eq("category_id", options.categoryId);
+  }
+
+  if (options.stock === "in_stock") {
+    query = query.eq("is_available", true);
+  } else if (options.stock === "out_of_stock") {
+    query = query.eq("is_available", false);
   }
 
   const { data, error } = await query;
@@ -79,9 +102,36 @@ export async function getAdminProducts(
     return [];
   }
 
-  return (data ?? []).map((row) =>
+  let products = (data ?? []).map((row) =>
     toProduct(row as Parameters<typeof toProduct>[0]),
   );
+
+  if (options.price) {
+    if (
+      options.price === "under-25k" ||
+      options.price === "25k-50k" ||
+      options.price === "50k-100k" ||
+      options.price === "above-100k"
+    ) {
+      products = products.filter((p) =>
+        matchPriceRange(extractPriceNumber(p.price_note), options.price),
+      );
+    } else if (options.price === "low-to-high") {
+      products = products.slice().sort((a, b) => {
+        const pa = extractPriceNumber(a.price_note) ?? Number.MAX_SAFE_INTEGER;
+        const pb = extractPriceNumber(b.price_note) ?? Number.MAX_SAFE_INTEGER;
+        return pa - pb;
+      });
+    } else if (options.price === "high-to-low") {
+      products = products.slice().sort((a, b) => {
+        const pa = extractPriceNumber(a.price_note) ?? -1;
+        const pb = extractPriceNumber(b.price_note) ?? -1;
+        return pb - pa;
+      });
+    }
+  }
+
+  return products;
 }
 
 export async function getAdminProduct(

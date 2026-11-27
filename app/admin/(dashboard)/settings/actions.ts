@@ -3,9 +3,10 @@
 import { revalidatePath, updateTag } from "next/cache";
 
 import { getAdminUser } from "@/lib/auth";
+import type { Json } from "@/lib/database.types";
 import { getTranslator } from "@/lib/i18n/server";
 import { createClient } from "@/lib/supabase/server";
-import type { ActionResult } from "@/lib/types";
+import type { ActionResult, NavItem } from "@/lib/types";
 import { createSettingsSchema } from "@/lib/validations";
 
 export async function updateSettingsAction(
@@ -67,6 +68,42 @@ export async function updateSettingsAction(
   revalidatePath("/");
   revalidatePath("/admin/settings");
   revalidatePath("/contact");
+
+  return { success: true, message: t("adminActions.settingsSaved") };
+}
+
+export async function updateHeaderNavAction(
+  navItems: NavItem[],
+): Promise<ActionResult> {
+  const user = await getAdminUser();
+  const { t } = await getTranslator();
+  if (!user) {
+    return {
+      success: false,
+      message: t("adminActions.sessionExpired"),
+    };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("store_settings")
+    .update({
+      header_nav: navItems as unknown as Json,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", 1);
+
+  if (error) {
+    console.error("updateHeaderNavAction:", error.message);
+    return {
+      success: false,
+      message: t("adminActions.settingsSaveFailed"),
+    };
+  }
+
+  updateTag("store-settings");
+  revalidatePath("/", "layout");
+  revalidatePath("/admin/settings");
 
   return { success: true, message: t("adminActions.settingsSaved") };
 }

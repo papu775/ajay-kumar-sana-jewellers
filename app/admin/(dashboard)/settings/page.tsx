@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { ExternalLink } from "lucide-react";
 
+import { HeaderNavManager } from "@/components/admin/HeaderNavManager";
 import { HeroSliderManager } from "@/components/admin/HeroSliderManager";
 import { SettingsForm } from "@/components/admin/SettingsForm";
 import { getAdminHeroSlides, getAdminSettings } from "@/lib/data/admin";
@@ -47,6 +48,8 @@ export default async function AdminSettingsPage() {
       </div>
 
       <HeroSliderManager slides={slides} locale={locale} />
+
+      <HeaderNavManager initialNav={settings.headerNav ?? null} locale={locale} />
 
       <SettingsForm settings={settings} />
 

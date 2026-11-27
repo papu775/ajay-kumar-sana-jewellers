@@ -7,12 +7,22 @@ import { MobileMenu } from "@/components/layout/MobileMenu";
 import { SearchBar } from "@/components/layout/SearchBar";
 import { ShortlistButton } from "@/components/layout/ShortlistButton";
 import { StoreLogo } from "@/components/brand/StoreLogo";
-import { NAV_LINKS } from "@/lib/constants";
+import { DEFAULT_NAV_ITEMS } from "@/lib/constants";
 import { translate, type Locale } from "@/lib/i18n/dictionary";
-import type { Category, StoreSettings } from "@/lib/types";
+import type { Category, NavItem, StoreSettings } from "@/lib/types";
 import { formatPhoneDisplay } from "@/lib/utils";
 
-function DesktopNavFallback({ locale }: { locale: Locale }) {
+function DesktopNavFallback({
+  locale,
+  headerNav,
+}: {
+  locale: Locale;
+  headerNav?: NavItem[] | null;
+}) {
+  const items = (headerNav && headerNav.length > 0 ? headerNav : DEFAULT_NAV_ITEMS).filter(
+    (item) => item.isVisible !== false,
+  );
+
   return (
     <nav
       aria-label={translate(locale, "nav.mainAria")}
@@ -20,13 +30,13 @@ function DesktopNavFallback({ locale }: { locale: Locale }) {
     >
       <div className="container-lux flex h-12 items-center">
         <ul className="flex items-center gap-0.5">
-          {NAV_LINKS.map((link) => (
-            <li key={link.key}>
+          {items.map((link) => (
+            <li key={link.id}>
               <Link
                 href={link.href}
                 className="inline-flex h-12 items-center px-3 text-[13px] font-medium tracking-wide text-cream-100/90 transition hover:text-gold-300"
               >
-                {translate(locale, link.key)}
+                {locale === "bn" ? link.labelBn : link.labelEn || link.labelBn}
               </Link>
             </li>
           ))}
@@ -113,8 +123,18 @@ export function Navbar({
         <div className="gold-rule" />
       </div>
 
-      <Suspense fallback={<DesktopNavFallback locale={locale} />}>
-        <DesktopNav categories={categories} />
+      <Suspense
+        fallback={
+          <DesktopNavFallback
+            locale={locale}
+            headerNav={settings.headerNav}
+          />
+        }
+      >
+        <DesktopNav
+          categories={categories}
+          headerNav={settings.headerNav}
+        />
       </Suspense>
     </header>
   );

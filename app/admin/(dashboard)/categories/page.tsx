@@ -9,6 +9,7 @@ import {
   Tags,
 } from "lucide-react";
 
+import { AdminPagination } from "@/components/admin/AdminPagination";
 import { CategoryAddForm } from "@/components/admin/CategoryAddForm";
 import { CategoryRowActions } from "@/components/admin/CategoryRowActions";
 import {
@@ -24,6 +25,8 @@ import { getLocale } from "@/lib/i18n/server";
 
 export const instant = false;
 
+const PAGE_SIZE = 10;
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
 
@@ -33,8 +36,20 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function AdminCategoriesPage() {
+function readParam(value: string | string[] | undefined): string {
+  if (Array.isArray(value)) return value[0] ?? "";
+  return value ?? "";
+}
+
+export default async function AdminCategoriesPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ page?: string | string[] }>;
+}) {
   await connection();
+
+  const params = searchParams ? await searchParams : {};
+  const pageParam = Math.max(1, parseInt(readParam(params.page)) || 1);
 
   const [categories, counts, locale] = await Promise.all([
     getAdminCategories(),
@@ -48,6 +63,15 @@ export default async function AdminCategoriesPage() {
   ) => translate(locale, key, values);
 
   const activeCount = categories.filter((category) => category.is_active).length;
+
+  const totalItems = categories.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+  const currentPage = Math.min(pageParam, totalPages);
+  const startIndex = (currentPage - 1) * PAGE_SIZE;
+  const paginatedCategories = categories.slice(
+    startIndex,
+    startIndex + PAGE_SIZE,
+  );
 
   return (
     <div className="space-y-5">
@@ -108,106 +132,121 @@ export default async function AdminCategoriesPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {categories.map((category, index) => (
-                    <tr key={category.id}>
-                      <td className="text-xs font-semibold text-ink-soft">
-                        {formatNumber(index + 1, locale)}
-                      </td>
-                      <td>
-                        <div className="flex items-center gap-2.5">
-                          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-gold-500/25 bg-cream-100 text-gold-700">
-                            <Gem className="h-4 w-4" aria-hidden="true" />
+                  {paginatedCategories.map((category, index) => {
+                    const globalIndex = startIndex + index;
+                    return (
+                      <tr key={category.id}>
+                        <td className="text-xs font-semibold text-ink-soft">
+                          {formatNumber(globalIndex + 1, locale)}
+                        </td>
+                        <td>
+                          <div className="flex items-center gap-2.5">
+                            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-gold-500/25 bg-cream-100 text-gold-700">
+                              <Gem className="h-4 w-4" aria-hidden="true" />
+                            </span>
+                            <span className="font-semibold text-maroon-900">
+                              {categoryLabel(category, locale)}
+                            </span>
+                          </div>
+                        </td>
+                        <td className="font-mono text-[11px] text-ink-soft">
+                          {category.slug}
+                        </td>
+                        <td className="text-xs text-ink-soft">
+                          {t("adminCategories.productCount", {
+                            count: formatNumber(counts[category.id] ?? 0, locale),
+                          })}
+                        </td>
+                        <td>
+                          <span
+                            className={
+                              category.is_active ? "badge-green" : "badge-muted"
+                            }
+                          >
+                            {category.is_active
+                              ? t("adminCategories.visible")
+                              : t("adminCategories.hidden")}
                           </span>
-                          <span className="font-semibold text-maroon-900">
-                            {categoryLabel(category, locale)}
-                          </span>
-                        </div>
-                      </td>
-                      <td className="font-mono text-[11px] text-ink-soft">
-                        {category.slug}
-                      </td>
-                      <td className="text-xs text-ink-soft">
-                        {t("adminCategories.productCount", {
-                          count: formatNumber(counts[category.id] ?? 0, locale),
-                        })}
-                      </td>
-                      <td>
-                        <span
-                          className={
-                            category.is_active ? "badge-green" : "badge-muted"
-                          }
-                        >
-                          {category.is_active
-                            ? t("adminCategories.visible")
-                            : t("adminCategories.hidden")}
-                        </span>
-                      </td>
-                      <td>
-                        <div className="flex justify-end">
-                          <CategoryRowActions
-                            categoryId={category.id}
-                            categoryName={categoryLabel(category, locale)}
-                            isActive={category.is_active}
-                            productCount={counts[category.id] ?? 0}
-                            isFirst={index === 0}
-                            isLast={index === categories.length - 1}
-                          />
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
+                        </td>
+                        <td>
+                          <div className="flex justify-end">
+                            <CategoryRowActions
+                              categoryId={category.id}
+                              categoryName={categoryLabel(category, locale)}
+                              isActive={category.is_active}
+                              productCount={counts[category.id] ?? 0}
+                              isFirst={globalIndex === 0}
+                              isLast={globalIndex === categories.length - 1}
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
           </div>
 
           <div className="grid gap-3 md:hidden">
-            {categories.map((category, index) => (
-              <article key={category.id} className="admin-card p-3.5">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-gold-500/25 bg-cream-100 text-gold-700">
-                      <Gem className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <p className="font-semibold text-maroon-900">
-                        {categoryLabel(category, locale)}
-                      </p>
-                      <p className="font-mono text-[10px] text-ink-soft">
-                        {formatNumber(index + 1, locale)} • {category.slug}
-                      </p>
+            {paginatedCategories.map((category, index) => {
+              const globalIndex = startIndex + index;
+              return (
+                <article key={category.id} className="admin-card p-3.5">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-gold-500/25 bg-cream-100 text-gold-700">
+                        <Gem className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <p className="font-semibold text-maroon-900">
+                          {categoryLabel(category, locale)}
+                        </p>
+                        <p className="font-mono text-[10px] text-ink-soft">
+                          {formatNumber(globalIndex + 1, locale)} • {category.slug}
+                        </p>
+                      </div>
                     </div>
+                    <span
+                      className={
+                        category.is_active ? "badge-green" : "badge-muted"
+                      }
+                    >
+                      {category.is_active
+                        ? t("adminCategories.visible")
+                        : t("adminCategories.hidden")}
+                    </span>
                   </div>
-                  <span
-                    className={
-                      category.is_active ? "badge-green" : "badge-muted"
-                    }
-                  >
-                    {category.is_active
-                      ? t("adminCategories.visible")
-                      : t("adminCategories.hidden")}
-                  </span>
-                </div>
 
-                <div className="mt-3 flex items-center justify-between gap-2 border-t border-maroon-900/10 pt-2.5">
-                  <span className="inline-flex items-center gap-1 text-[11px] text-ink-soft">
-                    <Package className="h-3.5 w-3.5" aria-hidden="true" />
-                    {t("adminCategories.productCountLabel", {
-                      count: formatNumber(counts[category.id] ?? 0, locale),
-                    })}
-                  </span>
-                  <CategoryRowActions
-                    categoryId={category.id}
-                    categoryName={categoryLabel(category, locale)}
-                    isActive={category.is_active}
-                    productCount={counts[category.id] ?? 0}
-                    isFirst={index === 0}
-                    isLast={index === categories.length - 1}
-                  />
-                </div>
-              </article>
-            ))}
+                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-maroon-900/10 pt-2.5">
+                    <span className="inline-flex items-center gap-1 text-[11px] text-ink-soft">
+                      <Package className="h-3.5 w-3.5" aria-hidden="true" />
+                      {t("adminCategories.productCountLabel", {
+                        count: formatNumber(counts[category.id] ?? 0, locale),
+                      })}
+                    </span>
+                    <CategoryRowActions
+                      categoryId={category.id}
+                      categoryName={categoryLabel(category, locale)}
+                      isActive={category.is_active}
+                      productCount={counts[category.id] ?? 0}
+                      isFirst={globalIndex === 0}
+                      isLast={globalIndex === categories.length - 1}
+                    />
+                  </div>
+                </article>
+              );
+            })}
           </div>
+
+          <AdminPagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            totalItems={totalItems}
+            pageSize={PAGE_SIZE}
+            locale={locale}
+            basePath="/admin/categories"
+          />
         </>
       )}
 

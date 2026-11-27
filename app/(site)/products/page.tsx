@@ -3,10 +3,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ChevronRight, Feather, Gem, SearchX } from "lucide-react";
 
-import { CategoryFilter } from "@/components/catalog/CategoryFilter";
-import { ProductCard } from "@/components/catalog/ProductCard";
 import { ProductGridSkeleton } from "@/components/catalog/ProductGridSkeleton";
-import { SortSelect } from "@/components/catalog/SortSelect";
+import { ProductListWithLoadMore } from "@/components/catalog/ProductListWithLoadMore";
+import { StepProductFilter } from "@/components/catalog/StepProductFilter";
 import {
   getActiveCategories,
   getProducts,
@@ -14,7 +13,6 @@ import {
 } from "@/lib/data/public";
 import {
   categoryLabel,
-  formatNumber,
   translate,
 } from "@/lib/i18n/dictionary";
 import { getLocale } from "@/lib/i18n/server";
@@ -187,7 +185,12 @@ async function CatalogResults({
   ) => translate(locale, key, values);
   const query = readParam(params.q)?.trim() ?? "";
   const categorySlug = readParam(params.category)?.trim() ?? "";
-  const sort = readParam(params.sort) === "featured" ? "featured" : "new";
+  const price = readParam(params.price)?.trim() ?? "";
+  const rawSort = readParam(params.sort)?.trim() ?? "";
+  const sort =
+    rawSort === "featured" || rawSort === "price-asc" || rawSort === "price-desc"
+      ? rawSort
+      : "new";
   const featured = readParam(params.featured) === "1";
   const daily = readParam(params.daily) === "1";
 
@@ -206,105 +209,55 @@ async function CatalogResults({
     sort,
     featured,
     dailyWear: daily,
+    priceRange: price || null,
     limit: 100,
   });
 
-  const hasFilters = Boolean(query || categorySlug || featured || daily);
-  const narrowedDaily = daily && Boolean(query || categorySlug || featured);
-  const resultLabel = daily
-    ? t("products.resultCountDaily", {
-        count: formatNumber(products.length, locale),
-      })
-    : t("products.resultCount", {
-        count: formatNumber(products.length, locale),
-      });
+  const narrowedDaily = daily && Boolean(query || categorySlug || featured || price);
 
   return (
     <div className="min-w-0 space-y-5">
-      <div className="flex min-w-0 flex-col gap-4 rounded-2xl border border-gold-500/20 bg-cream-50 p-3 shadow-[0_16px_40px_-34px_rgba(38,4,9,0.5)] sm:p-4">
-        <CategoryFilter
-          categories={categories}
-          locale={locale}
-          activeSlug={activeCategory?.slug}
-          query={query}
-          sort={sort}
-          featured={featured}
-          daily={daily}
-        />
+      <StepProductFilter
+        categories={categories}
+        locale={locale}
+        activeCategorySlug={categorySlug}
+        activePrice={price}
+        activeSort={sort}
+        featured={featured}
+        daily={daily}
+        query={query}
+        totalResults={products.length}
+      />
 
-        {daily ? (
-          <p className="flex items-start gap-2 rounded-xl border border-gold-500/25 bg-gold-500/8 px-3 py-2.5 text-[11px] leading-5 text-maroon-800">
-            <Feather
-              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-700"
-              aria-hidden="true"
-            />
-            {t("products.dailyInfo")}
-          </p>
-        ) : null}
-
-        {phonetic?.bengali ? (
-          <p className="flex flex-wrap items-center gap-2 rounded-xl border border-gold-500/25 bg-cream-100/70 px-3 py-2.5 text-[11px] leading-5 text-maroon-900">
-            <span className="font-semibold text-gold-700">
-              {t("products.phoneticPrefix")}:
-            </span>
-            <span>
-              {t("products.phoneticHint", {
-                query: phonetic.original,
-                bengali: phonetic.bengali,
-              })}
-            </span>
-            <Link
-              href={`/products?q=${encodeURIComponent(phonetic.bengali)}`}
-              className="font-semibold text-maroon-800 underline decoration-gold-500/50 underline-offset-4 transition hover:text-maroon-700"
-            >
-              {t("products.phoneticAction", { bengali: phonetic.bengali })}
-            </Link>
-          </p>
-        ) : null}
-
-        <div className="flex min-w-0 flex-col justify-between gap-3 border-t border-gold-500/15 pt-3 sm:flex-row sm:items-center">
-          <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs text-ink-soft">
-            <span className="font-semibold text-maroon-900">{resultLabel}</span>
-            {query ? (
-              <span className="rounded-full bg-cream-200/70 px-2.5 py-1">
-                {t("products.searchChip", { query })}
-              </span>
-            ) : null}
-            {activeCategory ? (
-              <span className="rounded-full bg-cream-200/70 px-2.5 py-1">
-                {categoryLabel(activeCategory, locale)}
-              </span>
-            ) : null}
-            {featured ? (
-              <span className="rounded-full bg-gold-500/15 px-2.5 py-1 text-gold-700">
-                {t("products.featuredChip")}
-              </span>
-            ) : null}
-            {daily ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-gold-500/15 px-2.5 py-1 text-gold-700">
-                <Feather className="h-3 w-3" aria-hidden="true" />
-                {t("products.dailyChip")}
-              </span>
-            ) : null}
-            {hasFilters ? (
-              <Link
-                href="/products"
-                className="font-semibold text-maroon-800 underline decoration-gold-500/50 underline-offset-4 transition hover:text-maroon-700"
-              >
-                {t("products.clearFilters")}
-              </Link>
-            ) : null}
-          </div>
-
-          <SortSelect
-            value={sort}
-            query={query || undefined}
-            category={activeCategory?.slug}
-            featured={featured}
-            daily={daily}
+      {daily ? (
+        <p className="flex items-start gap-2 rounded-xl border border-gold-500/25 bg-gold-500/8 px-3 py-2.5 text-[11px] leading-5 text-maroon-800">
+          <Feather
+            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-700"
+            aria-hidden="true"
           />
-        </div>
-      </div>
+          {t("products.dailyInfo")}
+        </p>
+      ) : null}
+
+      {phonetic?.bengali ? (
+        <p className="flex flex-wrap items-center gap-2 rounded-xl border border-gold-500/25 bg-cream-100/70 px-3 py-2.5 text-[11px] leading-5 text-maroon-900">
+          <span className="font-semibold text-gold-700">
+            {t("products.phoneticPrefix")}:
+          </span>
+          <span>
+            {t("products.phoneticHint", {
+              query: phonetic.original,
+              bengali: phonetic.bengali,
+            })}
+          </span>
+          <Link
+            href={`/products?q=${encodeURIComponent(phonetic.bengali)}`}
+            className="font-semibold text-maroon-800 underline decoration-gold-500/50 underline-offset-4 transition hover:text-maroon-700"
+          >
+            {t("products.phoneticAction", { bengali: phonetic.bengali })}
+          </Link>
+        </p>
+      ) : null}
 
       {products.length === 0 ? (
         daily ? (
@@ -349,16 +302,7 @@ async function CatalogResults({
           </div>
         )
       ) : (
-        <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {products.map((product, index) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              locale={locale}
-              priority={index < 4}
-            />
-          ))}
-        </div>
+        <ProductListWithLoadMore products={products} locale={locale} />
       )}
     </div>
   );
