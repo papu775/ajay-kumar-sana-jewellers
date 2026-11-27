@@ -37,6 +37,34 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"cms_pages": {
+                  Row: {
+                    "content_bn": string,"content_en": string | null,"created_at": string | null,"display_order": number,"id": string,"is_published": boolean,"meta_description_bn": string | null,"meta_description_en": string | null,"show_in_footer": boolean,"slug": string,"title_bn": string,"title_en": string | null,"updated_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "content_bn"?: string,"content_en"?: string | null,"created_at"?: string | null,"display_order"?: number,"id"?: string,"is_published"?: boolean,"meta_description_bn"?: string | null,"meta_description_en"?: string | null,"show_in_footer"?: boolean,"slug": string,"title_bn": string,"title_en"?: string | null,"updated_at"?: string | null
+                  }
+                  Update: {
+                    "content_bn"?: string,"content_en"?: string | null,"created_at"?: string | null,"display_order"?: number,"id"?: string,"is_published"?: boolean,"meta_description_bn"?: string | null,"meta_description_en"?: string | null,"show_in_footer"?: boolean,"slug"?: string,"title_bn"?: string,"title_en"?: string | null,"updated_at"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"faqs": {
+                  Row: {
+                    "answer_bn": string,"answer_en": string | null,"created_at": string | null,"display_order": number,"id": string,"is_active": boolean,"question_bn": string,"question_en": string | null,"updated_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answer_bn": string,"answer_en"?: string | null,"created_at"?: string | null,"display_order"?: number,"id"?: string,"is_active"?: boolean,"question_bn": string,"question_en"?: string | null,"updated_at"?: string | null
+                  }
+                  Update: {
+                    "answer_bn"?: string,"answer_en"?: string | null,"created_at"?: string | null,"display_order"?: number,"id"?: string,"is_active"?: boolean,"question_bn"?: string,"question_en"?: string | null,"updated_at"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"hero_slides": {
                   Row: {
                     "badge_bn": string | null,"badge_en": string | null,"created_at": string | null,"cta_label_bn": string | null,"cta_label_en": string | null,"description_bn": string | null,"description_en": string | null,"display_order": number,"eyebrow_bn": string | null,"eyebrow_en": string | null,"href": string,"id": string,"image_url": string,"is_active": boolean,"tagline_bn": string | null,"tagline_en": string | null,"title1_bn": string,"title1_en": string | null,"title2_bn": string | null,"title2_en": string | null,"updated_at": string | null

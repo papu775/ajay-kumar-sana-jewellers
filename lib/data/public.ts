@@ -13,6 +13,10 @@ import { isLightweightProduct } from "@/lib/lightweight";
 import type {
   Category,
   CategorySummary,
+  CmsPage,
+  CmsPageRow,
+  Faq,
+  FaqRow,
   HeroSlide,
   HeroSlideRow,
   Offer,
@@ -121,6 +125,38 @@ export function toStoreSettings(
   };
 }
 
+export function toCmsPage(row: CmsPageRow): CmsPage {
+  return {
+    id: row.id,
+    slug: row.slug,
+    titleBn: row.title_bn,
+    titleEn: row.title_en,
+    contentBn: row.content_bn,
+    contentEn: row.content_en,
+    metaDescriptionBn: row.meta_description_bn,
+    metaDescriptionEn: row.meta_description_en,
+    isPublished: row.is_published,
+    showInFooter: row.show_in_footer,
+    displayOrder: row.display_order,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+export function toFaq(row: FaqRow): Faq {
+  return {
+    id: row.id,
+    questionBn: row.question_bn,
+    questionEn: row.question_en,
+    answerBn: row.answer_bn,
+    answerEn: row.answer_en,
+    displayOrder: row.display_order,
+    isActive: row.is_active,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
 export function toHeroSlide(row: HeroSlideRow): HeroSlide {
   return {
     id: row.id,
@@ -164,6 +200,71 @@ export async function getHeroSlides(): Promise<HeroSlide[]> {
   }
 
   return (data ?? []).map(toHeroSlide);
+}
+
+export async function getPublishedCmsPages(): Promise<CmsPage[]> {
+  "use cache";
+  cacheTag("cms-pages");
+  cacheLife("hours");
+
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from("cms_pages")
+    .select("*")
+    .eq("is_published", true)
+    .order("display_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error("getPublishedCmsPages:", error.message);
+    return [];
+  }
+
+  return (data ?? []).map(toCmsPage);
+}
+
+export async function getCmsPageBySlug(
+  slug: string,
+): Promise<CmsPage | null> {
+  "use cache";
+  cacheTag("cms-pages", `cms-page:${slug}`);
+  cacheLife("hours");
+
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from("cms_pages")
+    .select("*")
+    .eq("slug", slug)
+    .eq("is_published", true)
+    .maybeSingle();
+
+  if (error) {
+    console.error("getCmsPageBySlug:", error.message);
+    return null;
+  }
+
+  return data ? toCmsPage(data) : null;
+}
+
+export async function getFaqs(): Promise<Faq[]> {
+  "use cache";
+  cacheTag("faqs");
+  cacheLife("hours");
+
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from("faqs")
+    .select("*")
+    .eq("is_active", true)
+    .order("display_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error("getFaqs:", error.message);
+    return [];
+  }
+
+  return (data ?? []).map(toFaq);
 }
 
 export function toOffer(row: OfferRow): Offer {

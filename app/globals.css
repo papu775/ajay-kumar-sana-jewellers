@@ -466,6 +466,118 @@
     @apply transition hover:bg-cream-100/60;
   }
 
+  /* Rich HTML written in the admin CKEditor and shown on public CMS pages. */
+  .cms-content {
+    @apply break-words text-[15px] leading-8 text-ink-soft sm:text-base;
+  }
+
+  .cms-content > * + * {
+    @apply mt-4;
+  }
+
+  .cms-content > p:first-of-type {
+    @apply text-base leading-8 text-ink sm:text-[17px];
+  }
+
+  .cms-content h2 {
+    @apply mt-8 scroll-mt-28 border-b border-gold-500/25 pb-2 font-display text-xl font-bold text-maroon-900 sm:text-2xl;
+  }
+
+  .cms-content h3 {
+    @apply mt-6 scroll-mt-28 font-display text-lg font-bold text-maroon-900;
+  }
+
+  .cms-content > h2:first-child {
+    @apply mt-0;
+  }
+
+  .cms-content h4,
+  .cms-content h5,
+  .cms-content h6 {
+    @apply mt-5 font-display text-base font-bold text-maroon-900;
+  }
+
+  .cms-content p {
+    @apply text-[15px] leading-8 text-ink-soft sm:text-base;
+  }
+
+  .cms-content ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+
+  .cms-content ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+
+  .cms-content li::marker {
+    color: rgba(196, 148, 42, 0.9);
+  }
+
+  .cms-content li > ul,
+  .cms-content li > ol {
+    @apply mt-1.5;
+  }
+
+  .cms-content a {
+    @apply font-semibold text-maroon-800 underline decoration-gold-500/50 underline-offset-4 transition hover:text-maroon-700;
+  }
+
+  .cms-content strong,
+  .cms-content b {
+    @apply font-semibold text-maroon-900;
+  }
+
+  .cms-content blockquote {
+    @apply border-l-4 border-gold-500/50 bg-cream-100/70 px-4 py-3 italic text-maroon-900;
+  }
+
+  .cms-content hr {
+    @apply my-6 border-maroon-900/10;
+  }
+
+  .cms-content table {
+    @apply w-full border-collapse text-sm;
+  }
+
+  .cms-content th,
+  .cms-content td {
+    @apply border border-maroon-900/10 px-3 py-2 text-left align-top;
+  }
+
+  .cms-content th {
+    @apply bg-cream-100 font-semibold text-maroon-900;
+  }
+
+  .cms-content img {
+    @apply my-4 h-auto max-w-full rounded-xl border border-gold-500/25;
+  }
+
+  .cms-content figcaption {
+    @apply mt-1.5 text-center text-xs text-ink-soft;
+  }
+
+  /* CKEditor inside the admin dashboard. */
+  .ckeditor-lux {
+    --ck-border-radius: 0.75rem;
+    --ck-font-size-base: 14px;
+  }
+
+  .ckeditor-lux .ck.ck-editor__main > .ck-editor__editable {
+    @apply border-maroon-900/15 bg-white;
+    min-height: 16rem;
+    max-height: 32rem;
+    overflow-y: auto;
+  }
+
+  .ckeditor-lux .ck.ck-toolbar {
+    @apply border-maroon-900/15 bg-cream-100/70;
+    flex-wrap: wrap;
+  }
+
+  .ckeditor-lux .ck.ck-editor__editable:focus {
+    box-shadow: 0 0 0 2px rgba(217, 177, 60, 0.25);
+  }
+
   .animate-fade-up {
     animation: fade-up 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }

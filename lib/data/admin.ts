@@ -1,9 +1,17 @@
 import "server-only";
 
-import { toHeroSlide, toOffer, toProduct } from "@/lib/data/public";
+import {
+  toCmsPage,
+  toFaq,
+  toHeroSlide,
+  toOffer,
+  toProduct,
+} from "@/lib/data/public";
 import { createClient } from "@/lib/supabase/server";
 import type {
   Category,
+  CmsPage,
+  Faq,
   HeroSlide,
   Offer,
   ProductImageRow,
@@ -163,6 +171,70 @@ export async function getAdminHeroSlides(): Promise<HeroSlide[]> {
   }
 
   return (data ?? []).map(toHeroSlide);
+}
+
+export async function getAdminCmsPages(): Promise<CmsPage[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("cms_pages")
+    .select("*")
+    .order("display_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error("getAdminCmsPages:", error.message);
+    return [];
+  }
+
+  return (data ?? []).map(toCmsPage);
+}
+
+export async function getAdminCmsPage(id: string): Promise<CmsPage | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("cms_pages")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("getAdminCmsPage:", error.message);
+    return null;
+  }
+
+  return data ? toCmsPage(data) : null;
+}
+
+export async function getAdminFaqs(): Promise<Faq[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("faqs")
+    .select("*")
+    .order("display_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error("getAdminFaqs:", error.message);
+    return [];
+  }
+
+  return (data ?? []).map(toFaq);
+}
+
+export async function getAdminFaq(id: string): Promise<Faq | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("faqs")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("getAdminFaq:", error.message);
+    return null;
+  }
+
+  return data ? toFaq(data) : null;
 }
 
 export async function getAdminOffers(): Promise<Offer[]> {

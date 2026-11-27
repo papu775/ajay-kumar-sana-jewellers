@@ -10,6 +10,8 @@ export type HeroSlideRow =
 export type ProductImageRow =
   Database["public"]["Tables"]["product_images"]["Row"];
 export type OfferRow = Database["public"]["Tables"]["offers"]["Row"];
+export type CmsPageRow = Database["public"]["Tables"]["cms_pages"]["Row"];
+export type FaqRow = Database["public"]["Tables"]["faqs"]["Row"];
 
 export type Category = {
   id: string;
@@ -100,6 +102,34 @@ export type Offer = {
   updatedAt: string | null;
 };
 
+export type CmsPage = {
+  id: string;
+  slug: string;
+  titleBn: string;
+  titleEn: string | null;
+  contentBn: string;
+  contentEn: string | null;
+  metaDescriptionBn: string | null;
+  metaDescriptionEn: string | null;
+  isPublished: boolean;
+  showInFooter: boolean;
+  displayOrder: number;
+  createdAt: string | null;
+  updatedAt: string | null;
+};
+
+export type Faq = {
+  id: string;
+  questionBn: string;
+  questionEn: string | null;
+  answerBn: string;
+  answerEn: string | null;
+  displayOrder: number;
+  isActive: boolean;
+  createdAt: string | null;
+  updatedAt: string | null;
+};
+
 export type ProductFilters = {
   categoryId?: string | null;
   query?: string;
@@ -124,5 +154,6 @@ export type ShortlistItem = {
 export type ActionResult = {
   success: boolean;
   message?: string;
+  id?: string;
   fieldErrors?: Record<string, string[]>;
 };

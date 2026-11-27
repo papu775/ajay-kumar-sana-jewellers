@@ -2,15 +2,17 @@ import type { MetadataRoute } from "next";
 
 import {
   getActiveCategories,
+  getPublishedCmsPages,
   getSitemapProducts,
 } from "@/lib/data/public";
 import { getSiteUrl } from "@/lib/supabase/env";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = getSiteUrl();
-  const [products, categories] = await Promise.all([
+  const [products, categories, cmsPages] = await Promise.all([
     getSitemapProducts(),
     getActiveCategories(),
+    getPublishedCmsPages(),
   ]);
 
   const now = new Date();
@@ -40,6 +42,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    {
+      url: `${base}/faq`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
   ];
 
   const categoryRoutes: MetadataRoute.Sitemap = categories.map((category) => ({
@@ -56,5 +64,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...productRoutes];
+  const cmsRoutes: MetadataRoute.Sitemap = cmsPages.map((page) => ({
+    url: `${base}/${page.slug}`,
+    lastModified: page.updatedAt ? new Date(page.updatedAt) : now,
+    changeFrequency: "monthly",
+    priority: 0.5,
+  }));
+
+  return [...staticRoutes, ...categoryRoutes, ...productRoutes, ...cmsRoutes];
 }

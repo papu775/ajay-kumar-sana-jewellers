@@ -6,7 +6,9 @@ import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   BadgePercent,
+  FileText,
   Gem,
+  HelpCircle,
   Menu,
   Package,
   QrCode,
@@ -27,6 +29,8 @@ const ICONS = {
   package: Package,
   tags: Tags,
   tag: BadgePercent,
+  pages: FileText,
+  faq: HelpCircle,
   settings: Settings,
 } as const;
 

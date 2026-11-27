@@ -11,6 +11,7 @@ import {
 import { StoreLogo } from "@/components/brand/StoreLogo";
 import { GoldOrnament } from "@/components/brand/GoldOrnament";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { cmsPageTitle } from "@/lib/cms";
 import { NAV_LINKS } from "@/lib/constants";
 import { getCurrentYear } from "@/lib/data/time";
 import {
@@ -20,16 +21,18 @@ import {
   translate,
   type Locale,
 } from "@/lib/i18n/dictionary";
-import type { Category, StoreSettings } from "@/lib/types";
+import type { Category, CmsPage, StoreSettings } from "@/lib/types";
 import { formatPhoneDisplay } from "@/lib/utils";
 
 export async function Footer({
   settings,
   categories,
+  pages,
   locale,
 }: {
   settings: StoreSettings;
   categories: Category[];
+  pages: CmsPage[];
   locale: Locale;
 }) {
   const year = await getCurrentYear();
@@ -98,6 +101,16 @@ export async function Footer({
                   className="text-sm text-cream-200/75 transition hover:text-gold-300"
                 >
                   {t(link.key)}
+                </Link>
+              </li>
+            ))}
+            {pages.map((page) => (
+              <li key={page.id}>
+                <Link
+                  href={`/${page.slug}`}
+                  className="text-sm text-cream-200/75 transition hover:text-gold-300"
+                >
+                  {cmsPageTitle(page, locale)}
                 </Link>
               </li>
             ))}

@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { isCmsTextEmpty } from "@/lib/cms";
+import { RESERVED_CMS_SLUGS } from "@/lib/constants";
 import {
   createTranslator,
   type Translator,
@@ -158,6 +160,61 @@ export function createOfferSchema(t: Translator) {
   });
 }
 
+export function createCmsPageSchema(t: Translator) {
+  return z.object({
+    slug: z
+      .string()
+      .trim()
+      .min(2, t("validation.cms.slugMin"))
+      .max(80, t("validation.cms.slugMax"))
+      .regex(
+        /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+        t("validation.cms.slugFormat"),
+      )
+      .refine(
+        (value) =>
+          !(RESERVED_CMS_SLUGS as readonly string[]).includes(value),
+        t("validation.cms.slugReserved"),
+      ),
+    title_bn: z
+      .string()
+      .trim()
+      .min(2, t("validation.cms.titleMin"))
+      .max(160, t("validation.cms.titleMax")),
+    title_en: optionalText(160, t("validation.cms.titleMax")),
+    content_bn: z
+      .string()
+      .max(200_000, t("validation.cms.contentMax"))
+      .refine(
+        (value) => !isCmsTextEmpty(value),
+        t("validation.cms.contentRequired"),
+      ),
+    content_en: optionalText(200_000, t("validation.cms.contentMax")),
+    meta_description_bn: optionalText(300, t("validation.cms.metaMax")),
+    meta_description_en: optionalText(300, t("validation.cms.metaMax")),
+    is_published: z.boolean(),
+    show_in_footer: z.boolean(),
+  });
+}
+
+export function createFaqSchema(t: Translator) {
+  return z.object({
+    question_bn: z
+      .string()
+      .trim()
+      .min(4, t("validation.faq.questionMin"))
+      .max(300, t("validation.faq.questionMax")),
+    question_en: optionalText(300, t("validation.faq.questionMax")),
+    answer_bn: z
+      .string()
+      .trim()
+      .min(2, t("validation.faq.answerMin"))
+      .max(5000, t("validation.faq.answerMax")),
+    answer_en: optionalText(5000, t("validation.faq.answerMax")),
+    is_active: z.boolean(),
+  });
+}
+
 export function createLoginSchema(t: Translator) {
   return z.object({
     email: z
@@ -198,11 +255,15 @@ const defaultTranslator = createTranslator("bn");
 export const productSchema = createProductSchema(defaultTranslator);
 export const categorySchema = createCategorySchema(defaultTranslator);
 export const settingsSchema = createSettingsSchema(defaultTranslator);
+export const cmsPageSchema = createCmsPageSchema(defaultTranslator);
+export const faqSchema = createFaqSchema(defaultTranslator);
 export const loginSchema = createLoginSchema(defaultTranslator);
 export const inquirySchema = createInquirySchema(defaultTranslator);
 
 export type ProductInput = z.infer<typeof productSchema>;
 export type CategoryInput = z.infer<typeof categorySchema>;
 export type SettingsInput = z.infer<typeof settingsSchema>;
+export type CmsPageInput = z.infer<typeof cmsPageSchema>;
+export type FaqInput = z.infer<typeof faqSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type InquiryInput = z.infer<typeof inquirySchema>;

@@ -20,7 +20,7 @@ function DesktopNavFallback({ locale }: { locale: Locale }) {
     >
       <div className="container-lux flex h-12 items-center">
         <ul className="flex items-center gap-0.5">
-          {NAV_LINKS.slice(0, 7).map((link) => (
+          {NAV_LINKS.map((link) => (
             <li key={link.key}>
               <Link
                 href={link.href}
@@ -51,7 +51,7 @@ export function Navbar({
     <header className="sticky top-0 z-40 w-full max-w-full border-b border-gold-500/30 bg-cream-50/95 shadow-[0_12px_34px_-28px_rgba(38,4,9,0.7)] backdrop-blur supports-[backdrop-filter]:bg-cream-50/92">
       <div className="h-0.5 bg-gradient-to-r from-transparent via-gold-500/70 to-transparent" />
 
-      <div className="container-lux flex min-w-0 flex-col gap-2.5 py-2.5 lg:flex-row lg:items-center lg:gap-6 lg:py-3.5">
+      <div className="container-lux flex min-w-0 flex-col gap-2.5 py-2.5 lg:flex-row lg:items-center lg:gap-4 lg:py-3.5">
         <div className="flex min-w-0 items-center justify-between gap-2 sm:gap-3 lg:flex-1 lg:justify-start">
           <Link
             href="/"
@@ -82,7 +82,7 @@ export function Navbar({
           </div>
         </div>
 
-        <div className="w-full min-w-0 max-w-full shrink-0 lg:max-w-sm xl:max-w-md">
+        <div className="w-full min-w-0 max-w-full shrink-0 lg:max-w-[17.5rem] xl:max-w-md">
           <SearchBar />
         </div>
 

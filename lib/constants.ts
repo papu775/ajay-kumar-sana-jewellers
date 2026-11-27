@@ -16,6 +16,7 @@ export const NAV_LINKS = [
   { key: "nav.new", href: "/products?sort=new" },
   { key: "nav.offer", href: "/#offer" },
   { key: "nav.about", href: "/about" },
+  { key: "nav.faq", href: "/faq" },
   { key: "nav.contact", href: "/contact" },
 ] as const satisfies ReadonlyArray<{
   key: TranslationKey;
@@ -108,12 +109,38 @@ export const ADMIN_NAV = [
   { labelKey: "adminProducts.title", href: "/admin/products", icon: "package" },
   { labelKey: "adminCategories.title", href: "/admin/categories", icon: "tags" },
   { labelKey: "adminOffers.title", href: "/admin/offers", icon: "tag" },
+  { labelKey: "adminPages.title", href: "/admin/pages", icon: "pages" },
+  { labelKey: "adminFaqs.title", href: "/admin/faqs", icon: "faq" },
   { labelKey: "adminSettings.title", href: "/admin/settings", icon: "settings" },
 ] as const satisfies ReadonlyArray<{
   labelKey: TranslationKey;
   href: string;
   icon: string;
 }>;
+
+/**
+ * Slugs that already belong to a real route. A CMS page with one of these
+ * slugs would be shadowed by the static route and become unreachable.
+ */
+export const RESERVED_CMS_SLUGS = [
+  "about",
+  "admin",
+  "api",
+  "contact",
+  "error",
+  "favicon.ico",
+  "faq",
+  "icon.svg",
+  "images",
+  "login",
+  "not-found",
+  "p",
+  "pages",
+  "products",
+  "qr",
+  "robots.txt",
+  "sitemap.xml",
+] as const;
 
 export const CATEGORY_ICON: Record<string, string> = {
   necklace: "necklace",

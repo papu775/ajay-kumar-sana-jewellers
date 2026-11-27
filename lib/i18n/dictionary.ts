@@ -75,6 +75,7 @@ const bn = {
   "nav.new": "নতুন সংগ্রহ",
   "nav.offer": "বিশেষ অফার",
   "nav.about": "আমাদের সম্পর্কে",
+  "nav.faq": "সাধারণ প্রশ্ন",
   "nav.contact": "যোগাযোগ",
   "nav.jewelryTypes": "গয়নার ধরন",
   "nav.allJewelry": "সব গয়না",
@@ -433,6 +434,52 @@ const bn = {
   "aboutPage.viewCollection": "সংগ্রহ দেখুন",
   "aboutPage.imageAlt": "অজয় কুমার সানা জুয়েলার্সের দোকানের ভেতরের দৃশ্য",
 
+  "cmsPage.eyebrow": "তথ্য",
+  "cmsPage.lastUpdated": "সর্বশেষ আপডেট:",
+  "cmsPage.notFoundTitle": "পেজটি পাওয়া যায়নি",
+  "cmsPage.notFoundDescription":
+    "এই ঠিকানায় কোনো প্রকাশিত পেজ নেই। হয়তো পেজটি সরানো হয়েছে বা লিংকটি ভুল।",
+  "cmsPage.backHome": "হোমপেজে ফিরুন",
+  "cmsPage.browseCollection": "গয়নার সংগ্রহ দেখুন",
+  "cmsPage.contactCtaTitle": "আরও কিছু জানতে চান?",
+  "cmsPage.contactCtaDescription":
+    "যেকোনো প্রশ্ন, বুকিং বা পরামর্শের জন্য আমাদের সাথে যোগাযোগ করুন।",
+  "cmsPage.contact": "যোগাযোগ করুন",
+  "cmsPage.readTime": "{count} মিনিটে পড়া যায়",
+  "cmsPage.moreInfo": "আরও তথ্য",
+  "cmsPage.moreInfoDescription":
+    "এই ওয়েবসাইটের অন্যান্য নীতিমালা ও প্রয়োজনীয় তথ্য",
+  "cmsPage.helpEyebrow": "সহায়তা",
+  "cmsPage.information": "তথ্য",
+
+  "faqPage.eyebrow": "সহায়তা",
+  "faqPage.title": "সাধারণ প্রশ্ন ও উত্তর",
+  "faqPage.subtitle":
+    "গয়না, বুকিং, মূল্য ও পুরাতন সোনা বদল নিয়ে গ্রাহকদের সবচেয়ে সাধারণ প্রশ্নের উত্তর এক জায়গায়।",
+  "faqPage.searchPlaceholder": "প্রশ্ন খুঁজুন...",
+  "faqPage.searchAria": "প্রশ্নে খুঁজুন",
+  "faqPage.count": "{count}টি প্রশ্ন",
+  "faqPage.noResultsTitle": "এই প্রশ্নের উত্তর পাওয়া যায়নি",
+  "faqPage.noResultsDescription":
+    "অন্য শব্দ দিয়ে খুঁজুন অথবা সরাসরি আমাদের সাথে যোগাযোগ করুন।",
+  "faqPage.clearSearch": "সার্চ মুছুন",
+  "faqPage.showAnswer": "উত্তর দেখুন",
+  "faqPage.hideAnswer": "উত্তর লুকান",
+  "faqPage.stillTitle": "উত্তর পাননি?",
+  "faqPage.stillDescription":
+    "ফোন করুন বা WhatsApp-এ মেসেজ করুন—আমরা দ্রুত উত্তর দেওয়ার চেষ্টা করব।",
+  "faqPage.call": "কল করুন",
+  "faqPage.whatsapp": "WhatsApp করুন",
+  "faqPage.browse": "গয়নার সংগ্রহ দেখুন",
+  "faqPage.moreInfo": "আরও তথ্য",
+  "faqPage.moreInfoDescription":
+    "নীতিমালা ও অন্যান্য প্রয়োজনীয় তথ্য পড়ুন।",
+  "faqPage.helpEyebrow": "ব্যক্তিগত সহায়তা",
+  "faqPage.lastUpdated": "সর্বশেষ আপডেট:",
+  "faqPage.emptyTitle": "শীঘ্রই প্রশ্ন যোগ করা হবে",
+  "faqPage.emptyDescription":
+    "এই মুহূর্তে কোনো প্রকাশিত প্রশ্ন নেই। যোগাযোগের জন্য আমরা সবসময় প্রস্তুত।",
+
   "qr.pageTitle": "দোকানের QR কোড",
   "qr.pageDescription":
     "অজয় কুমার সানা জুয়েলার্সের ওয়েবসাইটের QR কোড—দোকানের কাউন্টারে স্ক্যান করে সম্পূর্ণ গয়নার সংগ্রহ দেখুন।",
@@ -761,6 +808,179 @@ const bn = {
   "adminSettings.viewSite": "ওয়েবসাইটে পরিবর্তন দেখুন",
   "adminSettings.saved": "দোকানের সেটিংস সংরক্ষণ করা হয়েছে।",
 
+  "adminPages.title": "কনটেন্ট পেজ",
+  "adminPages.subtitle":
+    "ওয়েবসাইটের কাস্টম পেজ তৈরি করুন ও সম্পাদনা করুন—যেমন গোপনীয়তা নীতি, শর্তাবলী ও বুকিং নীতি।",
+  "adminPages.addTitle": "নতুন পেজ যোগ করুন",
+  "adminPages.addDescription":
+    "পেজের শিরোনাম, URL স্লাগ ও বিষয়বস্তু দিন। প্রকাশ করলে সাথে সাথে ওয়েবসাইটে দেখা যাবে।",
+  "adminPages.emptyTitle": "এখনো কোনো পেজ নেই",
+  "adminPages.emptyDescription":
+    "প্রথম কনটেন্ট পেজটি যোগ করুন—যেমন গোপনীয়তা নীতি বা শর্তাবলী।",
+  "adminPages.count": "{count}টি পেজ • {published}টি প্রকাশিত",
+  "adminPages.slug": "URL স্লাগ",
+  "adminPages.slugHint":
+    "শুধু ছোট ইংরেজি অক্ষর, সংখ্যা ও হাইফেন। যেমন: privacy-policy",
+  "adminPages.slugPlaceholder": "privacy-policy",
+  "adminPages.titleBn": "শিরোনাম (বাংলা)",
+  "adminPages.titleBnPlaceholder": "গোপনীয়তা নীতি",
+  "adminPages.titleEn": "শিরোনাম (English)",
+  "adminPages.titleEnPlaceholder": "Privacy Policy",
+  "adminPages.contentBn": "বিষয়বস্তু (বাংলা)",
+  "adminPages.contentEn": "বিষয়বস্তু (English)",
+  "adminPages.contentHint":
+    "শিরোনাম, তালিকা, লিংক, টেবিল—এডিটরের টুলবার দিয়ে লেখা সাজান।",
+  "adminPages.contentEnHint":
+    "খালি রাখলে ইংরেজি সাইটে বাংলা বিষয়বস্তুই দেখানো হবে।",
+  "adminPages.metaBn": "SEO বিবরণ (বাংলা)",
+  "adminPages.metaEn": "SEO বিবরণ (English)",
+  "adminPages.metaHint":
+    "সর্বোচ্চ ৩০০ অক্ষর। খালি রাখলে বিষয়বস্তু থেকেই সারসংক্ষেপ তৈরি হবে।",
+  "adminPages.published": "প্রকাশিত",
+  "adminPages.publishedHint": "প্রকাশিত পেজ ওয়েবসাইটে দেখা যাবে।",
+  "adminPages.showInFooter": "ফুটারে দেখান",
+  "adminPages.showInFooterHint":
+    "পেজটির লিংক ওয়েবসাইটের ফুটারে যোগ হবে।",
+  "adminPages.save": "পেজ সংরক্ষণ করুন",
+  "adminPages.add": "পেজ যোগ করুন",
+  "adminPages.edit": "সম্পাদনা",
+  "adminPages.delete": "পেজ মুছে ফেলুন",
+  "adminPages.deleteConfirm": "এই পেজটি কি স্থায়ীভাবে মুছে ফেলবেন?",
+  "adminPages.publish": "পেজ প্রকাশ করুন",
+  "adminPages.unpublish": "পেজ অপ্রকাশিত করুন",
+  "adminPages.moveUp": "পেজ উপরে সরান",
+  "adminPages.moveDown": "পেজ নিচে সরান",
+  "adminPages.active": "প্রকাশিত",
+  "adminPages.inactive": "অপ্রকাশিত",
+  "adminPages.footerBadge": "ফুটার",
+  "adminPages.view": "পেজ দেখুন",
+  "adminPages.actionFailed": "কাজটি সম্পন্ন করা যায়নি।",
+  "adminPages.lastUpdated": "সর্বশেষ আপডেট:",
+  "adminPages.editorLoading": "এডিটর লোড হচ্ছে...",
+  "adminPages.editorAria": "সমৃদ্ধ টেক্সট এডিটর",
+  "adminPages.newPage": "নতুন পেজ",
+  "adminPages.createTitle": "নতুন কনটেন্ট পেজ",
+  "adminPages.createSubtitle":
+    "শিরোনাম ও বিষয়বস্তু দিয়ে নতুন পেজ তৈরি করুন। প্রকাশ করলে সাথে সাথে ওয়েবসাইটে দেখা যাবে।",
+  "adminPages.editTitle": "পেজ সম্পাদনা",
+  "adminPages.editSubtitle":
+    "বিষয়বস্তু ও সেটিংস পরিবর্তন করে সংরক্ষণ করুন।",
+  "adminPages.backToList": "সব পেজে ফিরুন",
+  "adminPages.saved": "পেজ সংরক্ষণ করা হয়েছে।",
+  "adminPages.created": "নতুন পেজ তৈরি হয়েছে।",
+  "adminPages.notFoundTitle": "পেজটি পাওয়া যায়নি",
+  "adminPages.notFoundDescription":
+    "এই আইডিতে কোনো পেজ নেই। হয়তো পেজটি মুছে ফেলা হয়েছে।",
+  "adminPages.statsTotal": "মোট পেজ",
+  "adminPages.statsPublished": "প্রকাশিত",
+  "adminPages.statsDraft": "খসড়া",
+  "adminPages.statsFooter": "ফুটার লিংক",
+  "adminPages.searchPlaceholder": "পেজের নাম বা স্লাগ খুঁজুন",
+  "adminPages.noResults": "কোনো পেজ পাওয়া যায়নি",
+  "adminPages.noResultsHint":
+    "অন্য নাম দিয়ে খুঁজুন অথবা নতুন পেজ তৈরি করুন।",
+  "adminPages.tabBn": "বাংলা",
+  "adminPages.tabEn": "English",
+  "adminPages.bnSectionTitle": "বাংলা বিষয়বস্তু",
+  "adminPages.bnSectionHint":
+    "সাইটে বাংলা ভাষা নির্বাচন করলে এই লেখা দেখানো হবে।",
+  "adminPages.enSectionTitle": "English content",
+  "adminPages.enSectionHint":
+    "খালি রাখলে ইংরেজি সাইটে বাংলা বিষয়বস্তুই দেখানো হবে।",
+  "adminPages.settingsTitle": "পেজ সেটিংস",
+  "adminPages.publishTitle": "প্রকাশ",
+  "adminPages.linkTitle": "পাবলিক লিংক",
+  "adminPages.linkDescription":
+    "এই পেজটি ওয়েবসাইটে যে ঠিকানায় দেখা যাবে।",
+  "adminPages.regenerateSlug": "শিরোনাম থেকে তৈরি",
+  "adminPages.viewLive": "লাইভ পেজ দেখুন",
+  "adminPages.seoTitle": "SEO",
+  "adminPages.seoDescription":
+    "সার্চ ইঞ্জিন ও সোশ্যাল শেয়ারে দেখানো সংক্ষিপ্ত বিবরণ।",
+  "adminPages.contentPlaceholder": "এখানে পেজের বিষয়বস্তু লিখুন...",
+  "adminPages.statusLabel": "অবস্থা",
+  "adminPages.titleLabel": "পেজের শিরোনাম",
+  "adminPages.helpTitle": "লেখার টিপস",
+  "adminPages.helpTip1":
+    "শিরোনাম ছোট ও স্পষ্ট রাখুন—এটি মেনু ও SEO-তে কাজে লাগে।",
+  "adminPages.helpTip2":
+    "বড় অংশকে H2/H3 শিরোনামে ভাগ করুন, যাতে পড়তে সহজ হয়।",
+  "adminPages.helpTip3":
+    "প্রয়োজনীয় লিংক ও তালিকা যোগ করুন; মোবাইলেও যাচাই করুন।",
+  "adminPages.actions": "কাজ",
+  "adminPages.draftBadge": "খসড়া",
+  "adminPages.emptyHint": "প্রথম কনটেন্ট পেজ তৈরি করুন",
+  "adminPages.slugLabel": "স্লাগ",
+  "adminPages.slugAutoHint": "শিরোনাম থেকে স্বয়ংক্রিয়ভাবে তৈরি হয়",
+
+  "adminFaqs.title": "সাধারণ প্রশ্ন",
+  "adminFaqs.subtitle":
+    "গ্রাহকদের সাধারণ প্রশ্ন ও উত্তর বাংলা এবং ইংরেজিতে পরিচালনা করুন। এগুলো ওয়েবসাইটের /faq পেজে অ্যাকর্ডিয়নে দেখা যায়।",
+  "adminFaqs.count": "{count}টি প্রশ্ন • {active}টি সক্রিয়",
+  "adminFaqs.addTitle": "নতুন প্রশ্ন",
+  "adminFaqs.emptyTitle": "এখনো কোনো প্রশ্ন নেই",
+  "adminFaqs.emptyDescription":
+    "প্রথম প্রশ্ন-উত্তর যোগ করুন—যেমন গয়নার হলমার্ক, পুরাতন সোনা বদল বা বুকিং সম্পর্কে।",
+  "adminFaqs.statsTotal": "মোট প্রশ্ন",
+  "adminFaqs.statsActive": "সক্রিয়",
+  "adminFaqs.searchPlaceholder": "প্রশ্ন খুঁজুন",
+  "adminFaqs.noResults": "কোনো প্রশ্ন পাওয়া যায়নি",
+  "adminFaqs.noResultsHint":
+    "অন্য শব্দ দিয়ে খুঁজুন অথবা নতুন প্রশ্ন যোগ করুন।",
+  "adminFaqs.newPage": "নতুন প্রশ্ন",
+  "adminFaqs.createTitle": "নতুন প্রশ্ন যোগ করুন",
+  "adminFaqs.createSubtitle":
+    "প্রশ্ন ও উত্তর দুই ভাষায় লিখুন। সক্রিয় রাখলে সাথে সাথে /faq পেজে দেখা যাবে।",
+  "adminFaqs.editTitle": "প্রশ্ন সম্পাদনা",
+  "adminFaqs.editSubtitle": "প্রশ্ন, উত্তর ও দৃশ্যমানতা পরিবর্তন করুন।",
+  "adminFaqs.back": "প্রশ্নের তালিকায় ফিরুন",
+  "adminFaqs.contentTitle": "প্রশ্ন ও উত্তর",
+  "adminFaqs.contentSubtitle":
+    "সংক্ষিপ্ত প্রশ্ন এবং সহজ ভাষায় উত্তর লিখুন।",
+  "adminFaqs.bnSection": "বাংলা প্রশ্ন ও উত্তর",
+  "adminFaqs.enSection": "English question and answer",
+  "adminFaqs.questionBn": "প্রশ্ন (বাংলা)",
+  "adminFaqs.questionEn": "প্রশ্ন (English)",
+  "adminFaqs.answerBn": "উত্তর (বাংলা)",
+  "adminFaqs.answerEn": "উত্তর (English)",
+  "adminFaqs.questionBnPlaceholder": "যেমন: গয়না কি হলমার্কযুক্ত?",
+  "adminFaqs.questionEnPlaceholder": "e.g. Is the jewellery hallmarked?",
+  "adminFaqs.answerBnPlaceholder":
+    "গ্রাহকের প্রশ্নের সরাসরি, সহজ ও তথ্যপূর্ণ উত্তর লিখুন।",
+  "adminFaqs.answerEnPlaceholder":
+    "Write a direct, simple and informative answer.",
+  "adminFaqs.questionHint": "সর্বোচ্চ ৩০০ অক্ষর",
+  "adminFaqs.answerHint":
+    "সর্বোচ্চ ৫,০০০ অক্ষর • নতুন লাইন ব্যবহার করতে পারেন",
+  "adminFaqs.visibilityTitle": "দৃশ্যমানতা",
+  "adminFaqs.active": "সক্রিয়",
+  "adminFaqs.inactive": "নিষ্ক্রিয়",
+  "adminFaqs.activeHint":
+    "সক্রিয় প্রশ্ন ওয়েবসাইটের /faq পেজে দেখা যায়।",
+  "adminFaqs.edit": "সম্পাদনা",
+  "adminFaqs.delete": "প্রশ্ন মুছুন",
+  "adminFaqs.deleteConfirm": "এই প্রশ্নটি স্থায়ীভাবে মুছে ফেলবেন?",
+  "adminFaqs.publish": "প্রশ্ন সক্রিয় করুন",
+  "adminFaqs.hide": "প্রশ্ন নিষ্ক্রিয় করুন",
+  "adminFaqs.moveUp": "প্রশ্ন উপরে সরান",
+  "adminFaqs.moveDown": "প্রশ্ন নিচে সরান",
+  "adminFaqs.save": "প্রশ্ন সংরক্ষণ করুন",
+  "adminFaqs.add": "প্রশ্ন যোগ করুন",
+  "adminFaqs.saved": "প্রশ্ন সংরক্ষণ করা হয়েছে।",
+  "adminFaqs.added": "নতুন প্রশ্ন যোগ করা হয়েছে।",
+  "adminFaqs.notFoundTitle": "প্রশ্নটি পাওয়া যায়নি",
+  "adminFaqs.notFoundDescription":
+    "এই আইডিতে কোনো প্রশ্ন নেই। হয়তো এটি মুছে ফেলা হয়েছে।",
+  "adminFaqs.actionFailed": "কাজটি সম্পন্ন করা যায়নি।",
+  "adminFaqs.tipsTitle": "ভালো FAQ লেখার টিপস",
+  "adminFaqs.tip1":
+    "গ্রাহক যেভাবে প্রশ্ন করেন, সেই ভাষাতেই প্রশ্নটি লিখুন।",
+  "adminFaqs.tip2":
+    "উত্তর শুরুতে সরাসরি উত্তর দিন, তারপর বিস্তারিত লিখুন।",
+  "adminFaqs.tip3":
+    "ইংরেজি সংস্করণ দিন—ইংরেজি ভাষার গ্রাহকরাও যেন পড়তে পারেন।",
+  "adminFaqs.answerPreview": "উত্তরের ঝলক",
+
   "validation.product.titleMin": "গয়নার নাম কমপক্ষে ২ অক্ষরের হতে হবে",
   "validation.product.titleMax": "গয়নার নাম ১৬০ অক্ষরের মধ্যে হতে হবে",
   "validation.product.titleEnMin": "গয়নার ইংরেজি নাম কমপক্ষে ২ অক্ষরের হতে হবে",
@@ -788,6 +1008,21 @@ const bn = {
   "validation.offer.descriptionMax": "অফারের বিবরণ ৩০০ অক্ষরের মধ্যে হতে হবে",
   "validation.offer.imageInvalid": "ছবির URL সঠিক নয়",
   "validation.offer.hrefInvalid": "লিংক সঠিক নয়",
+  "validation.cms.slugMin": "স্লাগ কমপক্ষে ২ অক্ষরের হতে হবে",
+  "validation.cms.slugMax": "স্লাগ ৮০ অক্ষরের মধ্যে হতে হবে",
+  "validation.cms.slugFormat":
+    "স্লাগে শুধু ছোট ইংরেজি অক্ষর, সংখ্যা ও হাইফেন ব্যবহার করুন",
+  "validation.cms.slugReserved":
+    "এই স্লাগটি সাইটের অন্য একটি পেজে ব্যবহৃত হয়েছে। অন্য স্লাগ দিন।",
+  "validation.cms.titleMin": "পেজের শিরোনাম কমপক্ষে ২ অক্ষরের হতে হবে",
+  "validation.cms.titleMax": "শিরোনাম ১৬০ অক্ষরের মধ্যে হতে হবে",
+  "validation.cms.contentRequired": "পেজের বিষয়বস্তু লিখুন",
+  "validation.cms.contentMax": "বিষয়বস্তু ২,০০,০০০ অক্ষরের মধ্যে হতে হবে",
+  "validation.cms.metaMax": "SEO বিবরণ ৩০০ অক্ষরের মধ্যে হতে হবে",
+  "validation.faq.questionMin": "প্রশ্ন কমপক্ষে ৪ অক্ষরের হতে হবে",
+  "validation.faq.questionMax": "প্রশ্ন ৩০০ অক্ষরের মধ্যে হতে হবে",
+  "validation.faq.answerMin": "উত্তর লিখুন",
+  "validation.faq.answerMax": "উত্তর ৫,০০০ অক্ষরের মধ্যে হতে হবে",
   "validation.settings.storeNameMin": "দোকানের নাম কমপক্ষে ২ অক্ষরের হতে হবে",
   "validation.settings.storeNameMax": "দোকানের নাম ১২০ অক্ষরের মধ্যে হতে হবে",
   "validation.settings.whatsappInvalid":
@@ -924,6 +1159,44 @@ const bn = {
   "adminActions.offerOrderUpdated": "অফারের ক্রম আপডেট হয়েছে।",
   "adminActions.offerDeleteFailed": "অফার মোছা যায়নি।",
   "adminActions.offerDeleted": "অফার মুছে ফেলা হয়েছে।",
+  "adminActions.invalidCmsPageId": "পেজের আইডি সঠিক নয়।",
+  "adminActions.cmsPageNotFound": "পেজটি পাওয়া যায়নি।",
+  "adminActions.cmsPageFetchFailed": "পেজের তথ্য পাওয়া যায়নি।",
+  "adminActions.cmsPageAdded": "নতুন পেজ যোগ করা হয়েছে।",
+  "adminActions.cmsPageAddFailed":
+    "পেজ যোগ করা যায়নি। আবার চেষ্টা করুন।",
+  "adminActions.cmsPageSaved": "পেজ সংরক্ষণ করা হয়েছে।",
+  "adminActions.cmsPageSaveFailed":
+    "পেজ সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।",
+  "adminActions.cmsPageToggleFailed":
+    "পেজের অবস্থা পরিবর্তন করা যায়নি।",
+  "adminActions.cmsPagePublished": "পেজটি প্রকাশ করা হয়েছে।",
+  "adminActions.cmsPageUnpublished": "পেজটি অপ্রকাশিত করা হয়েছে।",
+  "adminActions.cmsPageListFailed": "পেজ তালিকা পাওয়া যায়নি।",
+  "adminActions.cmsPageMoveFailed": "পেজের ক্রম পরিবর্তন করা যায়নি।",
+  "adminActions.cmsPageOrderUpdated": "পেজের ক্রম আপডেট হয়েছে।",
+  "adminActions.cmsPageDeleteFailed": "পেজ মোছা যায়নি।",
+  "adminActions.cmsPageDeleted": "পেজ মুছে ফেলা হয়েছে।",
+  "adminActions.cmsDuplicateSlug":
+    "এই স্লাগটি আগে থেকেই ব্যবহৃত হয়েছে। অন্য স্লাগ দিন।",
+  "adminActions.cmsDuplicateSlugField": "এই স্লাগটি ইতিমধ্যে ব্যবহৃত হয়েছে",
+  "adminActions.invalidFaqId": "প্রশ্নের আইডি সঠিক নয়।",
+  "adminActions.faqNotFound": "প্রশ্নটি পাওয়া যায়নি।",
+  "adminActions.faqFetchFailed": "প্রশ্নের তথ্য পাওয়া যায়নি।",
+  "adminActions.faqAdded": "নতুন প্রশ্ন যোগ করা হয়েছে।",
+  "adminActions.faqAddFailed":
+    "প্রশ্ন যোগ করা যায়নি। আবার চেষ্টা করুন।",
+  "adminActions.faqSaved": "প্রশ্ন সংরক্ষণ করা হয়েছে।",
+  "adminActions.faqSaveFailed":
+    "প্রশ্ন সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।",
+  "adminActions.faqToggleFailed": "প্রশ্নের অবস্থা পরিবর্তন করা যায়নি।",
+  "adminActions.faqPublished": "প্রশ্নটি সক্রিয় করা হয়েছে।",
+  "adminActions.faqUnpublished": "প্রশ্নটি নিষ্ক্রিয় করা হয়েছে।",
+  "adminActions.faqListFailed": "প্রশ্নের তালিকা পাওয়া যায়নি।",
+  "adminActions.faqMoveFailed": "প্রশ্নের ক্রম পরিবর্তন করা যায়নি।",
+  "adminActions.faqOrderUpdated": "প্রশ্নের ক্রম আপডেট হয়েছে।",
+  "adminActions.faqDeleted": "প্রশ্ন মুছে ফেলা হয়েছে।",
+  "adminActions.faqDeleteFailed": "প্রশ্ন মোছা যায়নি।",
   "adminActions.productImagesSaveFailed":
     "পণ্যের অতিরিক্ত ছবি সংরক্ষণ করা যায়নি।",
   "adminActions.categoryRequired": "আগে একটি ক্যাটাগরি যোগ করুন",
@@ -1021,6 +1294,7 @@ const en: Dictionary = {
   "nav.new": "New Arrivals",
   "nav.offer": "Special Offers",
   "nav.about": "About Us",
+  "nav.faq": "FAQ",
   "nav.contact": "Contact",
   "nav.jewelryTypes": "Jewellery types",
   "nav.allJewelry": "All jewellery",
@@ -1387,6 +1661,52 @@ const en: Dictionary = {
   "aboutPage.viewCollection": "View collection",
   "aboutPage.imageAlt": "Inside the Ajay Kumar Sana Jewellers store",
 
+  "cmsPage.eyebrow": "Information",
+  "cmsPage.lastUpdated": "Last updated:",
+  "cmsPage.notFoundTitle": "Page not found",
+  "cmsPage.notFoundDescription":
+    "There is no published page at this address. It may have been removed or the link is incorrect.",
+  "cmsPage.backHome": "Back to home",
+  "cmsPage.browseCollection": "Browse the collection",
+  "cmsPage.contactCtaTitle": "Need more information?",
+  "cmsPage.contactCtaDescription":
+    "Contact us for any question, booking request or advice.",
+  "cmsPage.contact": "Contact us",
+  "cmsPage.readTime": "{count} min read",
+  "cmsPage.moreInfo": "More information",
+  "cmsPage.moreInfoDescription":
+    "Other policies and essential information on this website",
+  "cmsPage.helpEyebrow": "Help",
+  "cmsPage.information": "Information",
+
+  "faqPage.eyebrow": "Help",
+  "faqPage.title": "Frequently Asked Questions",
+  "faqPage.subtitle":
+    "Answers to the questions customers ask most about jewellery, booking, pricing and old gold exchange—all in one place.",
+  "faqPage.searchPlaceholder": "Search questions...",
+  "faqPage.searchAria": "Search questions",
+  "faqPage.count": "{count} questions",
+  "faqPage.noResultsTitle": "No answer found for that question",
+  "faqPage.noResultsDescription":
+    "Try another word or contact us directly.",
+  "faqPage.clearSearch": "Clear search",
+  "faqPage.showAnswer": "Show answer",
+  "faqPage.hideAnswer": "Hide answer",
+  "faqPage.stillTitle": "Didn't find your answer?",
+  "faqPage.stillDescription":
+    "Call us or send a message on WhatsApp—we will do our best to reply quickly.",
+  "faqPage.call": "Call us",
+  "faqPage.whatsapp": "Message on WhatsApp",
+  "faqPage.browse": "Browse the collection",
+  "faqPage.moreInfo": "More information",
+  "faqPage.moreInfoDescription":
+    "Read our policies and other essential information.",
+  "faqPage.helpEyebrow": "Personal help",
+  "faqPage.lastUpdated": "Last updated:",
+  "faqPage.emptyTitle": "Questions coming soon",
+  "faqPage.emptyDescription":
+    "There are no published questions right now. We are always happy to help you directly.",
+
   "qr.pageTitle": "Store QR code",
   "qr.pageDescription":
     "QR code for the Ajay Kumar Sana Jewellers website—scan it at the store counter to browse the full jewellery collection.",
@@ -1714,6 +2034,179 @@ const en: Dictionary = {
   "adminSettings.lastUpdated": "Last updated:",
   "adminSettings.viewSite": "View changes on the website",
   "adminSettings.saved": "Store settings saved.",
+
+  "adminPages.title": "Content pages",
+  "adminPages.subtitle":
+    "Create and edit custom website pages—such as the privacy policy, terms and booking policy.",
+  "adminPages.addTitle": "Add a new page",
+  "adminPages.addDescription":
+    "Enter the page title, URL slug and content. Publish it to make it visible on the website immediately.",
+  "adminPages.emptyTitle": "No pages yet",
+  "adminPages.emptyDescription":
+    "Add your first content page—for example a privacy policy or terms.",
+  "adminPages.count": "{count} pages • {published} published",
+  "adminPages.slug": "URL slug",
+  "adminPages.slugHint":
+    "Use lowercase English letters, numbers and hyphens only. Example: privacy-policy",
+  "adminPages.slugPlaceholder": "privacy-policy",
+  "adminPages.titleBn": "Title (Bengali)",
+  "adminPages.titleBnPlaceholder": "গোপনীয়তা নীতি",
+  "adminPages.titleEn": "Title (English)",
+  "adminPages.titleEnPlaceholder": "Privacy Policy",
+  "adminPages.contentBn": "Content (Bengali)",
+  "adminPages.contentEn": "Content (English)",
+  "adminPages.contentHint":
+    "Use the editor toolbar to add headings, lists, links and tables.",
+  "adminPages.contentEnHint":
+    "Leave empty to show the Bengali content on the English site.",
+  "adminPages.metaBn": "SEO description (Bengali)",
+  "adminPages.metaEn": "SEO description (English)",
+  "adminPages.metaHint":
+    "Maximum 300 characters. Leave empty to generate a summary from the content.",
+  "adminPages.published": "Published",
+  "adminPages.publishedHint": "A published page is visible on the website.",
+  "adminPages.showInFooter": "Show in footer",
+  "adminPages.showInFooterHint":
+    "Add a link to this page in the website footer.",
+  "adminPages.save": "Save page",
+  "adminPages.add": "Add page",
+  "adminPages.edit": "Edit",
+  "adminPages.delete": "Delete page",
+  "adminPages.deleteConfirm": "Delete this page permanently?",
+  "adminPages.publish": "Publish page",
+  "adminPages.unpublish": "Unpublish page",
+  "adminPages.moveUp": "Move page up",
+  "adminPages.moveDown": "Move page down",
+  "adminPages.active": "Published",
+  "adminPages.inactive": "Unpublished",
+  "adminPages.footerBadge": "Footer",
+  "adminPages.view": "View page",
+  "adminPages.actionFailed": "The action could not be completed.",
+  "adminPages.lastUpdated": "Last updated:",
+  "adminPages.editorLoading": "Loading editor...",
+  "adminPages.editorAria": "Rich text editor",
+  "adminPages.newPage": "New page",
+  "adminPages.createTitle": "Create a new page",
+  "adminPages.createSubtitle":
+    "Create a page with a title and content. Publish it to make it visible on the website immediately.",
+  "adminPages.editTitle": "Edit page",
+  "adminPages.editSubtitle":
+    "Update the content and settings, then save your changes.",
+  "adminPages.backToList": "Back to all pages",
+  "adminPages.saved": "Page saved.",
+  "adminPages.created": "The new page has been created.",
+  "adminPages.notFoundTitle": "Page not found",
+  "adminPages.notFoundDescription":
+    "There is no page with this id. It may have been deleted.",
+  "adminPages.statsTotal": "Total pages",
+  "adminPages.statsPublished": "Published",
+  "adminPages.statsDraft": "Drafts",
+  "adminPages.statsFooter": "Footer links",
+  "adminPages.searchPlaceholder": "Search pages by name or slug",
+  "adminPages.noResults": "No pages found",
+  "adminPages.noResultsHint":
+    "Try another name or create a new page.",
+  "adminPages.tabBn": "বাংলা",
+  "adminPages.tabEn": "English",
+  "adminPages.bnSectionTitle": "Bengali content",
+  "adminPages.bnSectionHint":
+    "This text is shown when Bengali is selected on the website.",
+  "adminPages.enSectionTitle": "English content",
+  "adminPages.enSectionHint":
+    "Leave empty to show the Bengali content on the English site.",
+  "adminPages.settingsTitle": "Page settings",
+  "adminPages.publishTitle": "Publishing",
+  "adminPages.linkTitle": "Public link",
+  "adminPages.linkDescription":
+    "The address where visitors will find this page.",
+  "adminPages.regenerateSlug": "Generate from title",
+  "adminPages.viewLive": "View live page",
+  "adminPages.seoTitle": "SEO",
+  "adminPages.seoDescription":
+    "The summary shown in search results and social shares.",
+  "adminPages.contentPlaceholder": "Write the page content here...",
+  "adminPages.statusLabel": "Status",
+  "adminPages.titleLabel": "Page title",
+  "adminPages.helpTitle": "Writing tips",
+  "adminPages.helpTip1":
+    "Keep the title short and clear—it appears in menus and SEO.",
+  "adminPages.helpTip2":
+    "Break long sections into H2/H3 headings so they are easy to scan.",
+  "adminPages.helpTip3":
+    "Add useful links and lists, and check the page on mobile.",
+  "adminPages.actions": "Actions",
+  "adminPages.draftBadge": "Draft",
+  "adminPages.emptyHint": "Create your first content page",
+  "adminPages.slugLabel": "Slug",
+  "adminPages.slugAutoHint": "Generated automatically from the title",
+
+  "adminFaqs.title": "Frequently asked questions",
+  "adminFaqs.subtitle":
+    "Manage the questions and answers customers ask most, in Bengali and English. They appear in an accordion on the /faq page.",
+  "adminFaqs.count": "{count} questions • {active} active",
+  "adminFaqs.addTitle": "New question",
+  "adminFaqs.emptyTitle": "No questions yet",
+  "adminFaqs.emptyDescription":
+    "Add your first question and answer—for example about hallmarking, old gold exchange or booking.",
+  "adminFaqs.statsTotal": "Total questions",
+  "adminFaqs.statsActive": "Active",
+  "adminFaqs.searchPlaceholder": "Search questions",
+  "adminFaqs.noResults": "No questions found",
+  "adminFaqs.noResultsHint":
+    "Try another word or add a new question.",
+  "adminFaqs.newPage": "New question",
+  "adminFaqs.createTitle": "Add a new question",
+  "adminFaqs.createSubtitle":
+    "Write the question and answer in both languages. Keep it active to show it on the /faq page immediately.",
+  "adminFaqs.editTitle": "Edit question",
+  "adminFaqs.editSubtitle":
+    "Update the question, answer and visibility.",
+  "adminFaqs.back": "Back to the question list",
+  "adminFaqs.contentTitle": "Question and answer",
+  "adminFaqs.contentSubtitle":
+    "Use a short question and a clear, plain-language answer.",
+  "adminFaqs.bnSection": "Bengali question and answer",
+  "adminFaqs.enSection": "English question and answer",
+  "adminFaqs.questionBn": "Question (Bengali)",
+  "adminFaqs.questionEn": "Question (English)",
+  "adminFaqs.answerBn": "Answer (Bengali)",
+  "adminFaqs.answerEn": "Answer (English)",
+  "adminFaqs.questionBnPlaceholder": "e.g. গয়না কি হলমার্কযুক্ত?",
+  "adminFaqs.questionEnPlaceholder": "e.g. Is the jewellery hallmarked?",
+  "adminFaqs.answerBnPlaceholder":
+    "Write a direct, simple and informative answer to the customer's question.",
+  "adminFaqs.answerEnPlaceholder":
+    "Write a direct, simple and informative answer.",
+  "adminFaqs.questionHint": "Maximum 300 characters",
+  "adminFaqs.answerHint": "Maximum 5,000 characters • new lines allowed",
+  "adminFaqs.visibilityTitle": "Visibility",
+  "adminFaqs.active": "Active",
+  "adminFaqs.inactive": "Inactive",
+  "adminFaqs.activeHint":
+    "Active questions are visible on the /faq page of the website.",
+  "adminFaqs.edit": "Edit",
+  "adminFaqs.delete": "Delete question",
+  "adminFaqs.deleteConfirm": "Delete this question permanently?",
+  "adminFaqs.publish": "Activate question",
+  "adminFaqs.hide": "Deactivate question",
+  "adminFaqs.moveUp": "Move question up",
+  "adminFaqs.moveDown": "Move question down",
+  "adminFaqs.save": "Save question",
+  "adminFaqs.add": "Add question",
+  "adminFaqs.saved": "Question saved.",
+  "adminFaqs.added": "New question added.",
+  "adminFaqs.notFoundTitle": "Question not found",
+  "adminFaqs.notFoundDescription":
+    "There is no question with this id. It may have been deleted.",
+  "adminFaqs.actionFailed": "The action could not be completed.",
+  "adminFaqs.tipsTitle": "Tips for a good FAQ",
+  "adminFaqs.tip1":
+    "Write the question in the same words customers use when they ask it.",
+  "adminFaqs.tip2":
+    "Answer directly in the first sentence, then add the details.",
+  "adminFaqs.tip3":
+    "Add an English version so English-speaking customers can read it too.",
+  "adminFaqs.answerPreview": "Answer preview",
   "adminActions.invalidHeroSlideId": "The slide id is not valid.",
   "adminActions.heroSlideNotFound": "The slide was not found.",
   "adminActions.heroSlideFetchFailed": "The slide data could not be loaded.",
@@ -1749,6 +2242,45 @@ const en: Dictionary = {
   "adminActions.offerOrderUpdated": "The offer order was updated.",
   "adminActions.offerDeleteFailed": "The offer could not be deleted.",
   "adminActions.offerDeleted": "The offer has been deleted.",
+  "adminActions.invalidCmsPageId": "The page id is not valid.",
+  "adminActions.cmsPageNotFound": "The page was not found.",
+  "adminActions.cmsPageFetchFailed": "The page data could not be loaded.",
+  "adminActions.cmsPageAdded": "New page added.",
+  "adminActions.cmsPageAddFailed":
+    "The page could not be added. Please try again.",
+  "adminActions.cmsPageSaved": "Page saved.",
+  "adminActions.cmsPageSaveFailed":
+    "The page could not be saved. Please try again.",
+  "adminActions.cmsPageToggleFailed":
+    "The page status could not be changed.",
+  "adminActions.cmsPagePublished": "The page is now published.",
+  "adminActions.cmsPageUnpublished": "The page has been unpublished.",
+  "adminActions.cmsPageListFailed": "The page list could not be loaded.",
+  "adminActions.cmsPageMoveFailed": "The page order could not be changed.",
+  "adminActions.cmsPageOrderUpdated": "The page order was updated.",
+  "adminActions.cmsPageDeleteFailed": "The page could not be deleted.",
+  "adminActions.cmsPageDeleted": "The page has been deleted.",
+  "adminActions.cmsDuplicateSlug":
+    "This slug is already in use. Please choose another slug.",
+  "adminActions.cmsDuplicateSlugField": "This slug is already in use",
+  "adminActions.invalidFaqId": "The question id is not valid.",
+  "adminActions.faqNotFound": "The question was not found.",
+  "adminActions.faqFetchFailed": "The question data could not be loaded.",
+  "adminActions.faqAdded": "New question added.",
+  "adminActions.faqAddFailed":
+    "The question could not be added. Please try again.",
+  "adminActions.faqSaved": "Question saved.",
+  "adminActions.faqSaveFailed":
+    "The question could not be saved. Please try again.",
+  "adminActions.faqToggleFailed":
+    "The question status could not be changed.",
+  "adminActions.faqPublished": "The question is now active.",
+  "adminActions.faqUnpublished": "The question has been deactivated.",
+  "adminActions.faqListFailed": "The question list could not be loaded.",
+  "adminActions.faqMoveFailed": "The question order could not be changed.",
+  "adminActions.faqOrderUpdated": "The question order was updated.",
+  "adminActions.faqDeleted": "The question has been deleted.",
+  "adminActions.faqDeleteFailed": "The question could not be deleted.",
   "adminActions.productImagesSaveFailed":
     "The extra product images could not be saved.",
   "validation.product.titleMin": "Jewellery name must be at least 2 characters",
@@ -1778,6 +2310,26 @@ const en: Dictionary = {
   "validation.offer.descriptionMax": "Offer description must be within 300 characters",
   "validation.offer.imageInvalid": "The image URL is not valid",
   "validation.offer.hrefInvalid": "The link is not valid",
+  "validation.cms.slugMin": "The slug must be at least 2 characters.",
+  "validation.cms.slugMax": "The slug must be 80 characters or fewer.",
+  "validation.cms.slugFormat":
+    "Use lowercase English letters, numbers and hyphens in the slug.",
+  "validation.cms.slugReserved":
+    "This slug is already used by another page on the site. Choose a different slug.",
+  "validation.cms.titleMin": "The page title must be at least 2 characters.",
+  "validation.cms.titleMax": "The title must be 160 characters or fewer.",
+  "validation.cms.contentRequired": "Write the page content.",
+  "validation.cms.contentMax":
+    "The content must be 200,000 characters or fewer.",
+  "validation.cms.metaMax":
+    "The SEO description must be 300 characters or fewer.",
+  "validation.faq.questionMin":
+    "The question must be at least 4 characters.",
+  "validation.faq.questionMax":
+    "The question must be 300 characters or fewer.",
+  "validation.faq.answerMin": "Write the answer.",
+  "validation.faq.answerMax":
+    "The answer must be 5,000 characters or fewer.",
   "validation.settings.storeNameMin": "Store name must be at least 2 characters",
   "validation.settings.storeNameMax": "Store name must be within 120 characters",
   "validation.settings.whatsappInvalid":
