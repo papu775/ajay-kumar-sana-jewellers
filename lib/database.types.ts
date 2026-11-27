@@ -149,14 +149,28 @@ isOneToOne: false
                   ]
                 },"store_settings": {
                   Row: {
-                    "address": string | null,"header_nav": Json | null,"id": number,"logo_url": string | null,"offer_text": string | null,"opening_hours": string | null,"store_name": string,"updated_at": string | null,"whatsapp_number": string
+                    "address": string | null,"header_nav": Json | null,"id": number,"logo_url": string | null,"offer_text": string | null,"opening_hours": string | null,"store_name": string,"updated_at": string | null,"whatsapp_number": string,"show_gold_rates": boolean | null,"gold_rates": Json | null,"show_reviews": boolean | null,"contact_settings": Json | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "address"?: string | null,"header_nav"?: Json | null,"id"?: number,"logo_url"?: string | null,"offer_text"?: string | null,"opening_hours"?: string | null,"store_name"?: string,"updated_at"?: string | null,"whatsapp_number"?: string
+                    "address"?: string | null,"header_nav"?: Json | null,"id"?: number,"logo_url"?: string | null,"offer_text"?: string | null,"opening_hours"?: string | null,"store_name"?: string,"updated_at"?: string | null,"whatsapp_number"?: string,"show_gold_rates"?: boolean | null,"gold_rates"?: Json | null,"show_reviews"?: boolean | null,"contact_settings"?: Json | null
                   }
                   Update: {
-                    "address"?: string | null,"header_nav"?: Json | null,"id"?: number,"logo_url"?: string | null,"offer_text"?: string | null,"opening_hours"?: string | null,"store_name"?: string,"updated_at"?: string | null,"whatsapp_number"?: string
+                    "address"?: string | null,"header_nav"?: Json | null,"id"?: number,"logo_url"?: string | null,"offer_text"?: string | null,"opening_hours"?: string | null,"store_name"?: string,"updated_at"?: string | null,"whatsapp_number"?: string,"show_gold_rates"?: boolean | null,"gold_rates"?: Json | null,"show_reviews"?: boolean | null,"contact_settings"?: Json | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"customer_reviews": {
+                  Row: {
+                    "id": string,"name": string,"location": string | null,"purchase": string | null,"rating": number,"comment": string,"is_approved": boolean,"created_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"name": string,"location"?: string | null,"purchase"?: string | null,"rating": number,"comment": string,"is_approved"?: boolean,"created_at"?: string
+                  }
+                  Update: {
+                    "id"?: string,"name"?: string,"location"?: string | null,"purchase"?: string | null,"rating"?: number,"comment"?: string,"is_approved"?: boolean,"created_at"?: string
                   }
                   Relationships: [
                     

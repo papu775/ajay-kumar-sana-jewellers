@@ -3,6 +3,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { ShortlistDrawer } from "@/components/catalog/ShortlistDrawer";
 import { ShortlistHydrator } from "@/components/layout/ShortlistHydrator";
 import { TopBar } from "@/components/layout/TopBar";
+import { GoldRateTicker } from "@/components/home/GoldRateTicker";
+import { VipConcierge } from "@/components/layout/VipConcierge";
 import {
   getActiveCategories,
   getPublishedCmsPages,
@@ -43,6 +45,7 @@ export default async function SiteLayout({
       <JsonLd data={[storeJsonLd, websiteJsonLd]} />
 
       <TopBar settings={settings} locale={locale} />
+      <GoldRateTicker settings={settings} />
       <Navbar settings={settings} categories={categories} locale={locale} />
       <main id="main-content" className="min-w-0 flex-1">
         {children}
@@ -55,6 +58,7 @@ export default async function SiteLayout({
       />
       <ShortlistDrawer settings={settings} />
       <ShortlistHydrator />
+      <VipConcierge settings={settings} />
     </div>
   );
 }

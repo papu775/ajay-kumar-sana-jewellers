@@ -592,6 +592,45 @@
     background-size: 200% 100%;
     animation: shimmer 1.6s infinite linear;
   }
+
+  .gold-glow {
+    box-shadow: 0 0 25px -4px rgba(217, 177, 60, 0.45);
+  }
+
+  .gold-glow-lg {
+    box-shadow: 0 0 45px -8px rgba(217, 177, 60, 0.6);
+  }
+
+  .glass-lux {
+    background: rgba(255, 253, 247, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(217, 177, 60, 0.35);
+  }
+
+  .glass-dark-lux {
+    background: rgba(38, 4, 9, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(217, 177, 60, 0.3);
+  }
+
+  .animate-pulse-gold {
+    animation: pulse-gold 2.5s infinite;
+  }
+}
+
+@keyframes pulse-gold {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(217, 177, 60, 0.5);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.02);
+    box-shadow: 0 0 20px 4px rgba(217, 177, 60, 0.3);
+  }
 }
 
 @keyframes fade-up {

@@ -6,7 +6,7 @@ import { getAdminUser } from "@/lib/auth";
 import type { Json } from "@/lib/database.types";
 import { getTranslator } from "@/lib/i18n/server";
 import { createClient } from "@/lib/supabase/server";
-import type { ActionResult, NavItem } from "@/lib/types";
+import type { ActionResult, ContactSettingsConfig, GoldRatesConfig, NavItem } from "@/lib/types";
 import { createSettingsSchema } from "@/lib/validations";
 
 export async function updateSettingsAction(
@@ -106,4 +106,82 @@ export async function updateHeaderNavAction(
   revalidatePath("/admin/settings");
 
   return { success: true, message: t("adminActions.settingsSaved") };
+}
+
+export async function updateGoldRatesAction({
+  showGoldRates,
+  goldRates,
+}: {
+  showGoldRates: boolean;
+  goldRates: GoldRatesConfig;
+}): Promise<ActionResult> {
+  const user = await getAdminUser();
+  const { t } = await getTranslator();
+  if (!user) {
+    return {
+      success: false,
+      message: t("adminActions.sessionExpired"),
+    };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("store_settings")
+    .update({
+      show_gold_rates: showGoldRates,
+      gold_rates: goldRates as unknown as Json,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", 1);
+
+  if (error) {
+    console.error("updateGoldRatesAction:", error.message);
+    return {
+      success: false,
+      message: t("adminActions.settingsSaveFailed"),
+    };
+  }
+
+  updateTag("store-settings");
+  revalidatePath("/", "layout");
+  revalidatePath("/admin/settings");
+
+  return { success: true, message: t("adminGoldRates.saved") };
+}
+
+export async function updateContactSettingsAction(
+  contactSettings: ContactSettingsConfig,
+): Promise<ActionResult> {
+  const user = await getAdminUser();
+  const { t } = await getTranslator();
+  if (!user) {
+    return {
+      success: false,
+      message: t("adminActions.sessionExpired"),
+    };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("store_settings")
+    .update({
+      contact_settings: contactSettings as unknown as Json,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", 1);
+
+  if (error) {
+    console.error("updateContactSettingsAction:", error.message);
+    return {
+      success: false,
+      message: t("adminActions.settingsSaveFailed"),
+    };
+  }
+
+  updateTag("store-settings");
+  revalidatePath("/", "layout");
+  revalidatePath("/contact");
+  revalidatePath("/admin/settings");
+
+  return { success: true, message: t("adminContact.saved") };
 }

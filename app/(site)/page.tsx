@@ -1,16 +1,25 @@
 import type { Metadata } from "next";
 
 import { AboutSection } from "@/components/home/AboutSection";
+import { BridalHeritageShowcase } from "@/components/home/BridalHeritageShowcase";
 import { CategoryGrid } from "@/components/home/CategoryGrid";
 import { CollectionBanners } from "@/components/home/CollectionBanners";
+import { CustomerTestimonials } from "@/components/home/CustomerTestimonials";
 import { DailyWearSection } from "@/components/home/DailyWearSection";
 import { HeroSection } from "@/components/home/HeroSection";
 import { OfferRibbon } from "@/components/home/OfferRibbon";
 import { ProductShowcase } from "@/components/home/ProductShowcase";
+import { PurityAssurance } from "@/components/home/PurityAssurance";
 import { ServiceHighlights } from "@/components/home/ServiceHighlights";
 import { StatsStrip } from "@/components/home/StatsStrip";
 import { TrustStrip } from "@/components/home/TrustStrip";
-import { getAboutSettings, getHeroSlides, getHomepageData, getStoreSettings } from "@/lib/data/public";
+import {
+  getAboutSettings,
+  getCustomerReviews,
+  getHeroSlides,
+  getHomepageData,
+  getStoreSettings,
+} from "@/lib/data/public";
 import { translate } from "@/lib/i18n/dictionary";
 import { getLocale } from "@/lib/i18n/server";
 import { getStoreJsonLd, JsonLd } from "@/lib/jsonld";
@@ -92,7 +101,13 @@ export default async function HomePage() {
     locale,
     { settings, showcase, featured, newArrivals, dailyWear, heroSlides, offers },
     about,
-  ] = await Promise.all([getLocale(), getHomepageData(), getAboutSettings()]);
+    reviews,
+  ] = await Promise.all([
+    getLocale(),
+    getHomepageData(),
+    getAboutSettings(),
+    getCustomerReviews(),
+  ]);
 
   const siteUrl = getSiteUrl();
   const storeJsonLd = getStoreJsonLd(
@@ -116,12 +131,14 @@ export default async function HomePage() {
       <HeroSection settings={settings} slides={heroSlides} locale={locale} />
       <TrustStrip locale={locale} />
       <CategoryGrid categories={showcase} locale={locale} />
+      <BridalHeritageShowcase settings={settings} />
       <DailyWearSection products={dailyWear} locale={locale} />
       <CollectionBanners
         bridalImage={bridalImage}
         pujaImage={pujaImage}
         locale={locale}
       />
+      <PurityAssurance />
       <ServiceHighlights locale={locale} />
       <OfferRibbon settings={settings} offers={offers} locale={locale} />
       <ProductShowcase
@@ -140,6 +157,10 @@ export default async function HomePage() {
         hrefLabel={t("homeShowcase.new.cta")}
         tone="plain"
         locale={locale}
+      />
+      <CustomerTestimonials
+        reviews={reviews}
+        isEnabled={settings.showReviews !== false}
       />
       <AboutSection settings={settings} about={about} locale={locale} />
       <StatsStrip locale={locale} />

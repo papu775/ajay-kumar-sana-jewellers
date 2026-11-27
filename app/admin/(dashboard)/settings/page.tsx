@@ -3,6 +3,8 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { ArrowRight, ExternalLink, Sparkles } from "lucide-react";
 
+import { ContactSettingsManager } from "@/components/admin/ContactSettingsManager";
+import { GoldRatesManager } from "@/components/admin/GoldRatesManager";
 import { HeaderNavManager } from "@/components/admin/HeaderNavManager";
 import { HeroSliderManager } from "@/components/admin/HeroSliderManager";
 import { SettingsForm } from "@/components/admin/SettingsForm";
@@ -68,11 +70,20 @@ export default async function AdminSettingsPage() {
         </Link>
       </div>
 
+      <GoldRatesManager
+        initialShow={settings.showGoldRates}
+        initialRates={settings.goldRates}
+      />
+
       <HeroSliderManager slides={slides} locale={locale} />
 
       <HeaderNavManager initialNav={settings.headerNav ?? null} locale={locale} />
 
       <SettingsForm settings={settings} />
+
+      <ContactSettingsManager
+        initialSettings={settings.contactSettings}
+      />
 
       <div className="flex flex-col justify-between gap-2 border-t border-maroon-900/10 pt-3 text-[11px] text-ink-soft sm:flex-row sm:items-center">
         <span>

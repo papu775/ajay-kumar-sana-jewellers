@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Clock,
+  Mail,
   MapPin,
   MessageCircle,
   Phone,
@@ -68,10 +69,24 @@ export default async function ContactPage() {
   const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
   const siteUrl = getSiteUrl();
 
+  const contact = settings.contactSettings;
+  const pageTitle =
+    locale === "en"
+      ? contact?.headingEn || contact?.headingBn || t("contactPage.title")
+      : contact?.headingBn || t("contactPage.title");
+  const pageDesc =
+    locale === "en"
+      ? contact?.descriptionEn || contact?.descriptionBn || t("contactPage.description")
+      : contact?.descriptionBn || t("contactPage.description");
+
+  const mapsLink =
+    contact?.googleMapsEmbed ||
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${settings.storeName} ${settings.address}`)}`;
+
   const storeJsonLd = getStoreJsonLd(settings, siteUrl);
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
     { name: t("common.home"), url: siteUrl },
-    { name: t("contactPage.title"), url: `${siteUrl}/contact` },
+    { name: pageTitle, url: `${siteUrl}/contact` },
   ]);
 
   return (
@@ -87,10 +102,10 @@ export default async function ContactPage() {
             {t("contactPage.eyebrow")}
           </p>
           <h1 className="mt-2 break-words font-display text-2xl font-bold text-maroon-900 sm:text-4xl lg:text-5xl">
-            {t("contactPage.title")}
+            {pageTitle}
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-ink-soft sm:text-base">
-            {t("contactPage.description")}
+            {pageDesc}
           </p>
         </div>
       </section>
@@ -117,7 +132,7 @@ export default async function ContactPage() {
                     {localizeStoreText(settings.address, locale)}
                   </p>
                   <a
-                    href="https://www.google.com/maps/search/?api=1&query=Rajbalhat+Hooghly+West+Bengal"
+                    href={mapsLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-maroon-800 hover:text-maroon-700"
@@ -127,6 +142,26 @@ export default async function ContactPage() {
                   </a>
                 </div>
               </div>
+
+              {/* Email Card if available */}
+              {contact?.email && (
+                <div className="flex items-start gap-3 rounded-2xl border border-gold-500/20 bg-white/70 p-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold-500/30 bg-cream-100 text-gold-700">
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold uppercase tracking-wider text-gold-700">
+                      ইমেইল / Email
+                    </p>
+                    <a
+                      href={`mailto:${contact.email}`}
+                      className="mt-1 block text-sm font-semibold text-maroon-900 hover:text-maroon-700"
+                    >
+                      {contact.email}
+                    </a>
+                  </div>
+                </div>
+              )}
 
               <div className="flex items-start gap-3 rounded-2xl border border-gold-500/20 bg-white/70 p-4">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold-500/30 bg-cream-100 text-gold-700">

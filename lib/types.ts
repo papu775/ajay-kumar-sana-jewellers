@@ -66,6 +66,34 @@ export type NavItem = {
   hasDropdown?: boolean;
 };
 
+export type GoldRatesConfig = {
+  "24k": number;
+  "22k": number;
+  "18k": number;
+  silver: number;
+};
+
+export type ContactSettingsConfig = {
+  headingBn: string;
+  headingEn: string | null;
+  descriptionBn: string;
+  descriptionEn: string | null;
+  secondaryPhone: string | null;
+  email: string | null;
+  googleMapsEmbed: string | null;
+};
+
+export type CustomerReview = {
+  id: string;
+  name: string;
+  location: string | null;
+  purchase: string | null;
+  rating: number;
+  comment: string;
+  isApproved: boolean;
+  createdAt: string;
+};
+
 export type StoreSettings = {
   id: number;
   storeName: string;
@@ -75,6 +103,10 @@ export type StoreSettings = {
   openingHours: string;
   address: string;
   headerNav?: NavItem[] | null;
+  showGoldRates?: boolean;
+  goldRates?: GoldRatesConfig;
+  showReviews?: boolean;
+  contactSettings?: ContactSettingsConfig;
   updatedAt: string | null;
 };
 

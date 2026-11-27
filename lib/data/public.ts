@@ -5,6 +5,8 @@ import { cacheLife, cacheTag } from "next/cache";
 import {
   CATEGORY_IMAGE_FALLBACK,
   DEFAULT_ABOUT_SETTINGS,
+  DEFAULT_CONTACT_SETTINGS,
+  DEFAULT_GOLD_RATES,
   HOME_CATEGORY_SLUGS,
   STORE_FALLBACKS,
 } from "@/lib/constants";
@@ -21,6 +23,7 @@ import type {
   CategorySummary,
   CmsPage,
   CmsPageRow,
+  CustomerReview,
   Faq,
   FaqRow,
   HeroSlide,
@@ -131,6 +134,35 @@ export function toStoreSettings(
     headerNav: Array.isArray((row as unknown as { header_nav?: unknown })?.header_nav)
       ? ((row as unknown as { header_nav: NavItem[] }).header_nav)
       : null,
+    showGoldRates: (row as unknown as { show_gold_rates?: boolean | null })?.show_gold_rates !== false,
+    goldRates: (() => {
+      const r = (row as unknown as { gold_rates?: unknown })?.gold_rates as Record<string, number> | undefined;
+      if (r && typeof r === "object") {
+        return {
+          "24k": Number(r["24k"]) || DEFAULT_GOLD_RATES["24k"],
+          "22k": Number(r["22k"]) || DEFAULT_GOLD_RATES["22k"],
+          "18k": Number(r["18k"]) || DEFAULT_GOLD_RATES["18k"],
+          silver: Number(r.silver) || DEFAULT_GOLD_RATES.silver,
+        };
+      }
+      return DEFAULT_GOLD_RATES;
+    })(),
+    showReviews: (row as unknown as { show_reviews?: boolean | null })?.show_reviews !== false,
+    contactSettings: (() => {
+      const c = (row as unknown as { contact_settings?: unknown })?.contact_settings as Record<string, string> | undefined;
+      if (c && typeof c === "object") {
+        return {
+          headingBn: c.heading_bn || DEFAULT_CONTACT_SETTINGS.headingBn,
+          headingEn: c.heading_en || DEFAULT_CONTACT_SETTINGS.headingEn,
+          descriptionBn: c.description_bn || DEFAULT_CONTACT_SETTINGS.descriptionBn,
+          descriptionEn: c.description_en || DEFAULT_CONTACT_SETTINGS.descriptionEn,
+          secondaryPhone: c.secondary_phone || null,
+          email: c.email || DEFAULT_CONTACT_SETTINGS.email,
+          googleMapsEmbed: c.google_maps_embed || null,
+        };
+      }
+      return DEFAULT_CONTACT_SETTINGS;
+    })(),
     updatedAt: row?.updated_at ?? null,
   };
 }
@@ -758,4 +790,90 @@ export async function getHomepageData() {
     heroSlides,
     offers,
   };
+}
+
+export const DEFAULT_CUSTOMER_REVIEWS: CustomerReview[] = [
+  {
+    id: "review-1",
+    name: "অর্পিতা ব্যানার্জী",
+    location: "রাজবলহাট, হুগলি",
+    purchase: "ব্রাইডাল নেকলেস ও কানবালা সেট",
+    rating: 5,
+    comment:
+      "আমার বিয়ের সম্পূর্ণ গয়না অজয় কুমার সানা জুয়েলার্স থেকেই তৈরি করিয়েছি। নিখুঁত কারিগরি আর হলমার্কের নিশ্চয়তা সত্যিই প্রশংসনীয়। পরিবারের সবাই ডিজাইন দেখে মুগ্ধ হয়েছেন।",
+    isApproved: true,
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: "review-2",
+    name: "সৌমেন পাল",
+    location: "তারকেশ্বর, হুগলি",
+    purchase: "পুরাতন সোনা বদল ও সোনার বালা",
+    rating: 5,
+    comment:
+      "পুরাতন সোনা বদলে নতুন বালা কিনেছি। ওজনে বা মূল্যে কোনো অস্বচ্ছতা ছিল না। ক্যারেটোমিটারে চোখের সামনে পরীক্ষা করে ন্যায্য দর দিয়েছেন। এরকম বিশ্বাসযোগ্য দোকান সচরাচর মেলে না।",
+    isApproved: true,
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: "review-3",
+    name: "মৌসুমী মুখার্জী",
+    location: "শ্রীরামপুর, হুগলি",
+    purchase: "ডেইলি ওয়্যার চেন ও আংটি",
+    rating: 5,
+    comment:
+      "ওয়েবসাইটে ডিজাইন দেখে WhatsApp-এ কথা বলেছিলাম। ওনারা এত সুন্দরভাবে গাইড করেছেন এবং দ্রুত ডেলিভারির ব্যবস্থা করেছেন যা আমাকে মুগ্ধ করেছে। অবশ্যই আবার আসব।",
+    isApproved: true,
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: "review-4",
+    name: "দেবাশিস ঘোষাল",
+    location: "হরিপাল, হুগলি",
+    purchase: "মেয়ের অন্নপ্রাশনের সোনার হার ও চুড়ি",
+    rating: 5,
+    comment:
+      "আমাদের পরিবারের তিন প্রজন্মের বিশ্বাস অজয় কুমার সানা জুয়েলার্স। যেকোনো শুভ অনুষ্ঠানে আমরা এদের কাছেই আসি। সোনার বিশুদ্ধতা ও ব্যবহার এক কথায় অসাধারণ।",
+    isApproved: true,
+    createdAt: new Date().toISOString(),
+  },
+];
+
+export async function getCustomerReviews(): Promise<CustomerReview[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("customer-reviews");
+
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from("customer_reviews")
+    .select("*")
+    .eq("is_approved", true)
+    .order("created_at", { ascending: false });
+
+  if (error || !data || data.length === 0) {
+    return DEFAULT_CUSTOMER_REVIEWS;
+  }
+
+  return (
+    data as Array<{
+      id: string;
+      name: string;
+      location: string | null;
+      purchase: string | null;
+      rating: number;
+      comment: string;
+      is_approved: boolean;
+      created_at: string;
+    }>
+  ).map((r) => ({
+    id: r.id,
+    name: r.name,
+    location: r.location,
+    purchase: r.purchase,
+    rating: r.rating,
+    comment: r.comment,
+    isApproved: r.is_approved,
+    createdAt: r.created_at,
+  }));
 }

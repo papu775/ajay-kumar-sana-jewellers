@@ -1,5 +1,5 @@
 import type { TranslationKey } from "@/lib/i18n/dictionary";
-import type { AboutSettings, NavItem } from "@/lib/types";
+import type { AboutSettings, ContactSettingsConfig, GoldRatesConfig, NavItem } from "@/lib/types";
 
 export const STORE_FALLBACKS = {
   storeName: "অজয় কুমার সানা জুয়েলার্স",
@@ -8,6 +8,23 @@ export const STORE_FALLBACKS = {
   address: "রাজবলহাট, হুগলি, পশ্চিমবঙ্গ",
   offerText: "নতুন সংগ্রহে বিশেষ ছাড় ও পুরাতন সোনা বদলের সুবিধা",
 } as const;
+
+export const DEFAULT_GOLD_RATES: GoldRatesConfig = {
+  "24k": 7850,
+  "22k": 7250,
+  "18k": 5980,
+  silver: 94,
+};
+
+export const DEFAULT_CONTACT_SETTINGS: ContactSettingsConfig = {
+  headingBn: "যোগাযোগ করুন",
+  headingEn: "Contact Us",
+  descriptionBn: "যেকোনো গয়না, কাস্টম অর্ডার বা পরামর্শের জন্য আমাদের সাথে কথা বলুন।",
+  descriptionEn: "Reach out to us for hallmark jewellery inquiries, custom design orders or store visits.",
+  secondaryPhone: "",
+  email: "ajaykumarsanajewellers@gmail.com",
+  googleMapsEmbed: "",
+};
 
 export const DEFAULT_NAV_ITEMS: NavItem[] = [
   { id: "home", href: "/", labelBn: "হোম", labelEn: "Home", isVisible: true },
@@ -124,6 +141,7 @@ export const ADMIN_NAV = [
   { labelKey: "adminOffers.title", href: "/admin/offers", icon: "tag" },
   { labelKey: "adminPages.title", href: "/admin/pages", icon: "pages" },
   { labelKey: "adminFaqs.title", href: "/admin/faqs", icon: "faq" },
+  { labelKey: "adminReviews.title", href: "/admin/reviews", icon: "star" },
   { labelKey: "adminAbout.title", href: "/admin/about", icon: "about" },
   { labelKey: "adminSettings.title", href: "/admin/settings", icon: "settings" },
 ] as const satisfies ReadonlyArray<{

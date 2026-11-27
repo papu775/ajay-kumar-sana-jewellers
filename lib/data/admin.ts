@@ -13,6 +13,7 @@ import type {
   AboutSettingsRow,
   Category,
   CmsPage,
+  CustomerReview,
   Faq,
   HeroSlide,
   Offer,
@@ -337,4 +338,38 @@ export async function getAdminAboutSettings(): Promise<AboutSettingsRow | null> 
   }
 
   return data;
+}
+
+export async function getAdminCustomerReviews(): Promise<CustomerReview[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("customer_reviews")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error || !data) {
+    return [];
+  }
+
+  return (
+    data as Array<{
+      id: string;
+      name: string;
+      location: string | null;
+      purchase: string | null;
+      rating: number;
+      comment: string;
+      is_approved: boolean;
+      created_at: string;
+    }>
+  ).map((r) => ({
+    id: r.id,
+    name: r.name,
+    location: r.location,
+    purchase: r.purchase,
+    rating: r.rating,
+    comment: r.comment,
+    isApproved: r.is_approved,
+    createdAt: r.created_at,
+  }));
 }

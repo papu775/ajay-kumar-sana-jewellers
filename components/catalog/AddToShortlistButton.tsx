@@ -1,5 +1,6 @@
 "use client";
 
+import confetti from "canvas-confetti";
 import { Heart } from "lucide-react";
 
 import { useT } from "@/lib/i18n/client";
@@ -25,11 +26,35 @@ export function AddToShortlistButton({
   const isSaved =
     hasHydrated && items.some((existing) => existing.id === item.id);
 
+  const handleClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!isSaved) {
+      // Fire subtle gold sparkle confetti
+      try {
+        confetti({
+          particleCount: 28,
+          spread: 55,
+          origin: {
+            x: e.clientX / window.innerWidth,
+            y: e.clientY / window.innerHeight,
+          },
+          colors: ["#eeca63", "#d9b13c", "#bd922a", "#f8e18e", "#6d0b17"],
+          ticks: 200,
+          gravity: 1.2,
+          scalar: 0.8,
+        });
+      } catch {
+        // graceful fallback if canvas is unavailable
+      }
+    }
+    toggleItem(item);
+  };
+
   if (variant === "full") {
     return (
       <button
         type="button"
-        onClick={() => toggleItem(item)}
+        onClick={handleClick}
         aria-pressed={isSaved}
         className={cn(
           "btn",
@@ -51,7 +76,7 @@ export function AddToShortlistButton({
   return (
     <button
       type="button"
-      onClick={() => toggleItem(item)}
+      onClick={handleClick}
       aria-pressed={isSaved}
       aria-label={
         isSaved

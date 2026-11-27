@@ -153,19 +153,19 @@ export function HeroSection({
       <div className="container-lux relative z-20 flex min-h-[520px] min-w-0 flex-col justify-center py-10 sm:min-h-[580px] sm:py-12 lg:min-h-[610px]">
         <div className="mx-auto w-full min-w-0 max-w-2xl text-center lg:ml-auto lg:mr-0 lg:max-w-xl lg:text-left">
           <div className="mb-4 flex min-w-0 flex-wrap items-center justify-center gap-2 lg:justify-start">
-            <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-gold-500/40 bg-maroon-950/60 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-gold-300 shadow-sm backdrop-blur">
+            <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-gold-500/40 bg-maroon-950/70 px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-gold-300 shadow-sm backdrop-blur">
               <MapPin
                 className="h-3.5 w-3.5 shrink-0 text-gold-400"
                 aria-hidden="true"
               />
               <span className="min-w-0 truncate">{t("hero.location")}</span>
             </span>
+            <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-gold-400/50 bg-gold-500/15 px-3.5 py-1.5 text-[11px] font-bold text-gold-200 shadow-sm backdrop-blur">
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-gold-300" />
+              <span>100% BIS 916 Hallmark</span>
+            </span>
             {activeSlide.eyebrowBn || activeSlide.eyebrowEn ? (
               <span className="inline-flex max-w-full items-center gap-1 rounded-full border border-cream-200/25 bg-maroon-950/50 px-3 py-1.5 text-[11px] font-medium text-cream-100/90 shadow-sm backdrop-blur">
-                <Sparkles
-                  className="h-3.5 w-3.5 shrink-0 text-gold-400"
-                  aria-hidden="true"
-                />
                 <span className="min-w-0 truncate">
                   {localized(
                     locale,

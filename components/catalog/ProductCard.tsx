@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
 
 import { AddToShortlistButton } from "@/components/catalog/AddToShortlistButton";
 import { PRODUCT_IMAGE_FALLBACK } from "@/lib/constants";
@@ -49,7 +49,7 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        "group relative flex min-w-0 max-w-full flex-col overflow-hidden rounded-2xl border border-gold-500/30 bg-cream-50 shadow-[0_18px_40px_-30px_rgba(38,4,9,0.6)] transition duration-300 hover:-translate-y-1 hover:border-gold-500/65 hover:shadow-lux",
+        "group relative flex min-w-0 max-w-full flex-col overflow-hidden rounded-2xl border border-gold-500/30 bg-cream-50 shadow-[0_18px_40px_-30px_rgba(38,4,9,0.6)] transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-500/80 hover:shadow-lux",
         className,
       )}
     >
@@ -65,18 +65,19 @@ export function ProductCard({
             fill
             priority={priority}
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-cover transition duration-700 group-hover:scale-105"
+            className="object-cover transition-transform duration-700 group-hover:scale-108"
             unoptimized={skipImageOptimization(imageUrl)}
           />
-          <span className="absolute inset-0 bg-gradient-to-t from-maroon-950/55 via-transparent to-transparent opacity-70" />
-          <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-300/40 to-transparent" />
+          <span className="absolute inset-0 bg-gradient-to-t from-maroon-950/65 via-transparent to-transparent opacity-75" />
+          <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-300/50 to-transparent" />
         </Link>
 
+        {/* Top Badges & Actions */}
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-2.5">
           <div className="pointer-events-auto flex flex-col items-start gap-1.5">
             {product.is_featured ? (
               <span className="badge-gold bg-cream-50/95 shadow-sm">
-                <Sparkles className="h-3 w-3" aria-hidden="true" />
+                <Sparkles className="h-3 w-3 text-gold-600" aria-hidden="true" />
                 {t("common.featured")}
               </span>
             ) : null}
@@ -90,6 +91,14 @@ export function ProductCard({
             <AddToShortlistButton item={shortlistItem} />
           </div>
         </div>
+
+        {/* Bottom Hallmark Guarantee Pill */}
+        <div className="pointer-events-none absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-[10px] text-gold-200">
+          <span className="inline-flex items-center gap-1 rounded-full bg-maroon-950/80 px-2 py-0.5 border border-gold-500/30 backdrop-blur-sm">
+            <ShieldCheck className="h-3 w-3 text-gold-400" />
+            <span>22K BIS 916</span>
+          </span>
+        </div>
       </div>
 
       <div className="flex flex-1 flex-col p-3.5 sm:p-4">
@@ -99,11 +108,8 @@ export function ProductCard({
           </p>
         ) : null}
 
-        <h3 className="mt-1 line-clamp-2 font-display text-base font-bold leading-snug text-maroon-900 sm:text-[17px]">
-          <Link
-            href={`/products/${product.id}`}
-            className="transition hover:text-maroon-700"
-          >
+        <h3 className="mt-1 line-clamp-2 font-display text-base font-bold leading-snug text-maroon-900 transition-colors group-hover:text-maroon-700 sm:text-[17px]">
+          <Link href={`/products/${product.id}`}>
             {title}
           </Link>
         </h3>
@@ -120,13 +126,13 @@ export function ProductCard({
           </p>
         ) : null}
 
-        <div className="mt-auto flex min-w-0 flex-wrap items-end justify-between gap-x-2 gap-y-1 pt-3">
+        <div className="mt-auto flex min-w-0 flex-wrap items-end justify-between gap-x-2 gap-y-1 pt-3 border-t border-gold-500/15">
           <p className="min-w-0 break-words text-xs font-bold text-maroon-800 sm:text-sm">
             {priceNote || t("common.contactForPrice")}
           </p>
           <Link
             href={`/products/${product.id}`}
-            className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap text-[11px] font-semibold text-maroon-900 transition hover:text-maroon-700"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[11px] font-semibold text-maroon-900 transition hover:text-gold-700"
           >
             {t("common.details")}
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
