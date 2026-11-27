@@ -12,6 +12,8 @@ export type ProductImageRow =
 export type OfferRow = Database["public"]["Tables"]["offers"]["Row"];
 export type CmsPageRow = Database["public"]["Tables"]["cms_pages"]["Row"];
 export type FaqRow = Database["public"]["Tables"]["faqs"]["Row"];
+export type AboutSettingsRow =
+  Database["public"]["Tables"]["about_settings"]["Row"];
 
 export type Category = {
   id: string;
@@ -137,6 +139,79 @@ export type Faq = {
   displayOrder: number;
   isActive: boolean;
   createdAt: string | null;
+  updatedAt: string | null;
+};
+
+export type AboutValueItem = {
+  id: string;
+  icon: string;
+  titleBn: string;
+  titleEn: string | null;
+  descriptionBn: string;
+  descriptionEn: string | null;
+};
+
+export type AboutJourneyItem = {
+  id: string;
+  yearBn: string;
+  yearEn: string | null;
+  titleBn: string;
+  titleEn: string | null;
+  descriptionBn: string;
+  descriptionEn: string | null;
+};
+
+export type AboutSettings = {
+  id: number;
+  eyebrowBn: string;
+  eyebrowEn: string | null;
+  titleBn: string;
+  titleEn: string | null;
+  descriptionBn: string;
+  descriptionEn: string | null;
+
+  imageUrl: string;
+  imageAltBn: string | null;
+  imageAltEn: string | null;
+  yearsBadgeBn: string;
+  yearsBadgeEn: string;
+  yearsLabelBn: string;
+  yearsLabelEn: string;
+  storyHeadingBn: string;
+  storyHeadingEn: string;
+  storyP1Bn: string;
+  storyP1En: string | null;
+  storyP2Bn: string;
+  storyP2En: string | null;
+  storyP3Bn: string;
+  storyP3En: string | null;
+
+  stat1ValueBn: string | null;
+  stat1ValueEn: string | null;
+  stat1LabelBn: string | null;
+  stat1LabelEn: string | null;
+  stat2ValueBn: string | null;
+  stat2ValueEn: string | null;
+  stat2LabelBn: string | null;
+  stat2LabelEn: string | null;
+
+  valuesTitleBn: string | null;
+  valuesTitleEn: string | null;
+  valuesSubtitleBn: string | null;
+  valuesSubtitleEn: string | null;
+  values: AboutValueItem[];
+
+  journeyTitleBn: string | null;
+  journeyTitleEn: string | null;
+  journeySubtitleBn: string | null;
+  journeySubtitleEn: string | null;
+  journey: AboutJourneyItem[];
+
+  ctaTitleBn: string | null;
+  ctaTitleEn: string | null;
+  ctaDescriptionBn: string | null;
+  ctaDescriptionEn: string | null;
+
   updatedAt: string | null;
 };
 

@@ -10,7 +10,7 @@ import { ProductShowcase } from "@/components/home/ProductShowcase";
 import { ServiceHighlights } from "@/components/home/ServiceHighlights";
 import { StatsStrip } from "@/components/home/StatsStrip";
 import { TrustStrip } from "@/components/home/TrustStrip";
-import { getHeroSlides, getHomepageData, getStoreSettings } from "@/lib/data/public";
+import { getAboutSettings, getHeroSlides, getHomepageData, getStoreSettings } from "@/lib/data/public";
 import { translate } from "@/lib/i18n/dictionary";
 import { getLocale } from "@/lib/i18n/server";
 import { getStoreJsonLd, JsonLd } from "@/lib/jsonld";
@@ -91,7 +91,8 @@ export default async function HomePage() {
   const [
     locale,
     { settings, showcase, featured, newArrivals, dailyWear, heroSlides, offers },
-  ] = await Promise.all([getLocale(), getHomepageData()]);
+    about,
+  ] = await Promise.all([getLocale(), getHomepageData(), getAboutSettings()]);
 
   const siteUrl = getSiteUrl();
   const storeJsonLd = getStoreJsonLd(
@@ -140,7 +141,7 @@ export default async function HomePage() {
         tone="plain"
         locale={locale}
       />
-      <AboutSection settings={settings} locale={locale} />
+      <AboutSection settings={settings} about={about} locale={locale} />
       <StatsStrip locale={locale} />
     </>
   );

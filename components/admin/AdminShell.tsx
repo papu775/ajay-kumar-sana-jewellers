@@ -13,6 +13,7 @@ import {
   Package,
   QrCode,
   Settings,
+  Sparkles,
   Tags,
   X,
 } from "lucide-react";
@@ -31,6 +32,7 @@ const ICONS = {
   tag: BadgePercent,
   pages: FileText,
   faq: HelpCircle,
+  about: Sparkles,
   settings: Settings,
 } as const;
 

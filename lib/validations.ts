@@ -249,12 +249,89 @@ export function createInquirySchema(t: Translator) {
   });
 }
 
+export function createAboutSettingsSchema(_t?: Translator) {
+  return z.object({
+    eyebrow_bn: z.string().trim().min(1, "Eyebrow is required").max(100),
+    eyebrow_en: optionalText(100, "Maximum 100 characters"),
+    title_bn: z.string().trim().min(1, "Title is required").max(160),
+    title_en: optionalText(160, "Maximum 160 characters"),
+    description_bn: z.string().trim().min(1, "Description is required").max(1000),
+    description_en: optionalText(1000, "Maximum 1000 characters"),
+
+    image_url: z.string().trim().min(1, "Image URL is required").max(1000),
+    image_alt_bn: optionalText(140, "Maximum 140 characters"),
+    image_alt_en: optionalText(140, "Maximum 140 characters"),
+    years_badge_bn: z.string().trim().min(1, "Years badge is required").max(30),
+    years_badge_en: z.string().trim().min(1, "Years badge is required").max(30),
+    years_label_bn: z.string().trim().min(1, "Years label is required").max(80),
+    years_label_en: z.string().trim().min(1, "Years label is required").max(80),
+    story_heading_bn: z.string().trim().min(1, "Story heading is required").max(200),
+    story_heading_en: optionalText(200, "Maximum 200 characters"),
+    story_p1_bn: z.string().trim().min(1, "Paragraph 1 is required").max(3000),
+    story_p1_en: optionalText(3000, "Maximum 3000 characters"),
+    story_p2_bn: z.string().trim().min(1, "Paragraph 2 is required").max(3000),
+    story_p2_en: optionalText(3000, "Maximum 3000 characters"),
+    story_p3_bn: z.string().trim().min(1, "Paragraph 3 is required").max(3000),
+    story_p3_en: optionalText(3000, "Maximum 3000 characters"),
+
+    stat1_value_bn: optionalText(40, "Maximum 40 characters"),
+    stat1_value_en: optionalText(40, "Maximum 40 characters"),
+    stat1_label_bn: optionalText(80, "Maximum 80 characters"),
+    stat1_label_en: optionalText(80, "Maximum 80 characters"),
+    stat2_value_bn: optionalText(40, "Maximum 40 characters"),
+    stat2_value_en: optionalText(40, "Maximum 40 characters"),
+    stat2_label_bn: optionalText(80, "Maximum 80 characters"),
+    stat2_label_en: optionalText(80, "Maximum 80 characters"),
+
+    values_title_bn: optionalText(120, "Maximum 120 characters"),
+    values_title_en: optionalText(120, "Maximum 120 characters"),
+    values_subtitle_bn: optionalText(400, "Maximum 400 characters"),
+    values_subtitle_en: optionalText(400, "Maximum 400 characters"),
+    values: z
+      .array(
+        z.object({
+          id: z.string(),
+          icon: z.string().default("shield"),
+          title_bn: z.string().trim().min(1, "Value title is required"),
+          title_en: optionalText(120, "Maximum 120 characters"),
+          description_bn: z.string().trim().min(1, "Value description is required"),
+          description_en: optionalText(600, "Maximum 600 characters"),
+        }),
+      )
+      .default([]),
+
+    journey_title_bn: optionalText(120, "Maximum 120 characters"),
+    journey_title_en: optionalText(120, "Maximum 120 characters"),
+    journey_subtitle_bn: optionalText(400, "Maximum 400 characters"),
+    journey_subtitle_en: optionalText(400, "Maximum 400 characters"),
+    journey: z
+      .array(
+        z.object({
+          id: z.string(),
+          year_bn: z.string().trim().min(1, "Year is required"),
+          year_en: optionalText(40, "Maximum 40 characters"),
+          title_bn: z.string().trim().min(1, "Milestone title is required"),
+          title_en: optionalText(140, "Maximum 140 characters"),
+          description_bn: z.string().trim().min(1, "Milestone description is required"),
+          description_en: optionalText(600, "Maximum 600 characters"),
+        }),
+      )
+      .default([]),
+
+    cta_title_bn: optionalText(200, "Maximum 200 characters"),
+    cta_title_en: optionalText(200, "Maximum 200 characters"),
+    cta_description_bn: optionalText(600, "Maximum 600 characters"),
+    cta_description_en: optionalText(600, "Maximum 600 characters"),
+  });
+}
+
 const defaultTranslator = createTranslator("bn");
 
 /** Default Bengali schemas, kept for type inference and non-UI usage. */
 export const productSchema = createProductSchema(defaultTranslator);
 export const categorySchema = createCategorySchema(defaultTranslator);
 export const settingsSchema = createSettingsSchema(defaultTranslator);
+export const aboutSettingsSchema = createAboutSettingsSchema(defaultTranslator);
 export const cmsPageSchema = createCmsPageSchema(defaultTranslator);
 export const faqSchema = createFaqSchema(defaultTranslator);
 export const loginSchema = createLoginSchema(defaultTranslator);
@@ -263,6 +340,7 @@ export const inquirySchema = createInquirySchema(defaultTranslator);
 export type ProductInput = z.infer<typeof productSchema>;
 export type CategoryInput = z.infer<typeof categorySchema>;
 export type SettingsInput = z.infer<typeof settingsSchema>;
+export type AboutSettingsInput = z.infer<typeof aboutSettingsSchema>;
 export type CmsPageInput = z.infer<typeof cmsPageSchema>;
 export type FaqInput = z.infer<typeof faqSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;

@@ -23,7 +23,21 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "categories": {
+            "about_settings": {
+                  Row: {
+                    "cta_description_bn": string | null,"cta_description_en": string | null,"cta_title_bn": string | null,"cta_title_en": string | null,"description_bn": string,"description_en": string | null,"eyebrow_bn": string,"eyebrow_en": string | null,"id": number,"image_alt_bn": string | null,"image_alt_en": string | null,"image_url": string,"journey": NonNullable<Json>,"journey_subtitle_bn": string | null,"journey_subtitle_en": string | null,"journey_title_bn": string | null,"journey_title_en": string | null,"stat1_label_bn": string | null,"stat1_label_en": string | null,"stat1_value_bn": string | null,"stat1_value_en": string | null,"stat2_label_bn": string | null,"stat2_label_en": string | null,"stat2_value_bn": string | null,"stat2_value_en": string | null,"story_heading_bn": string,"story_heading_en": string,"story_p1_bn": string,"story_p1_en": string | null,"story_p2_bn": string,"story_p2_en": string | null,"story_p3_bn": string,"story_p3_en": string | null,"title_bn": string,"title_en": string | null,"updated_at": string,"values": NonNullable<Json>,"values_subtitle_bn": string | null,"values_subtitle_en": string | null,"values_title_bn": string | null,"values_title_en": string | null,"years_badge_bn": string,"years_badge_en": string,"years_label_bn": string,"years_label_en": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cta_description_bn"?: string | null,"cta_description_en"?: string | null,"cta_title_bn"?: string | null,"cta_title_en"?: string | null,"description_bn"?: string,"description_en"?: string | null,"eyebrow_bn"?: string,"eyebrow_en"?: string | null,"id"?: number,"image_alt_bn"?: string | null,"image_alt_en"?: string | null,"image_url"?: string,"journey"?: NonNullable<Json>,"journey_subtitle_bn"?: string | null,"journey_subtitle_en"?: string | null,"journey_title_bn"?: string | null,"journey_title_en"?: string | null,"stat1_label_bn"?: string | null,"stat1_label_en"?: string | null,"stat1_value_bn"?: string | null,"stat1_value_en"?: string | null,"stat2_label_bn"?: string | null,"stat2_label_en"?: string | null,"stat2_value_bn"?: string | null,"stat2_value_en"?: string | null,"story_heading_bn"?: string,"story_heading_en"?: string,"story_p1_bn"?: string,"story_p1_en"?: string | null,"story_p2_bn"?: string,"story_p2_en"?: string | null,"story_p3_bn"?: string,"story_p3_en"?: string | null,"title_bn"?: string,"title_en"?: string | null,"updated_at"?: string,"values"?: NonNullable<Json>,"values_subtitle_bn"?: string | null,"values_subtitle_en"?: string | null,"values_title_bn"?: string | null,"values_title_en"?: string | null,"years_badge_bn"?: string,"years_badge_en"?: string,"years_label_bn"?: string,"years_label_en"?: string
+                  }
+                  Update: {
+                    "cta_description_bn"?: string | null,"cta_description_en"?: string | null,"cta_title_bn"?: string | null,"cta_title_en"?: string | null,"description_bn"?: string,"description_en"?: string | null,"eyebrow_bn"?: string,"eyebrow_en"?: string | null,"id"?: number,"image_alt_bn"?: string | null,"image_alt_en"?: string | null,"image_url"?: string,"journey"?: NonNullable<Json>,"journey_subtitle_bn"?: string | null,"journey_subtitle_en"?: string | null,"journey_title_bn"?: string | null,"journey_title_en"?: string | null,"stat1_label_bn"?: string | null,"stat1_label_en"?: string | null,"stat1_value_bn"?: string | null,"stat1_value_en"?: string | null,"stat2_label_bn"?: string | null,"stat2_label_en"?: string | null,"stat2_value_bn"?: string | null,"stat2_value_en"?: string | null,"story_heading_bn"?: string,"story_heading_en"?: string,"story_p1_bn"?: string,"story_p1_en"?: string | null,"story_p2_bn"?: string,"story_p2_en"?: string | null,"story_p3_bn"?: string,"story_p3_en"?: string | null,"title_bn"?: string,"title_en"?: string | null,"updated_at"?: string,"values"?: NonNullable<Json>,"values_subtitle_bn"?: string | null,"values_subtitle_en"?: string | null,"values_title_bn"?: string | null,"values_title_en"?: string | null,"years_badge_bn"?: string,"years_badge_en"?: string,"years_label_bn"?: string,"years_label_en"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"categories": {
                   Row: {
                     "created_at": string | null,"display_order": number | null,"id": string,"is_active": boolean | null,"name": string,"name_en": string | null,"slug": string
                   }
@@ -39,28 +53,28 @@ export type Database = {
                   ]
                 },"cms_pages": {
                   Row: {
-                    "content_bn": string,"content_en": string | null,"created_at": string | null,"display_order": number,"id": string,"is_published": boolean,"meta_description_bn": string | null,"meta_description_en": string | null,"show_in_footer": boolean,"slug": string,"title_bn": string,"title_en": string | null,"updated_at": string | null
+                    "content_bn": string,"content_en": string | null,"created_at": string,"display_order": number,"id": string,"is_published": boolean,"meta_description_bn": string | null,"meta_description_en": string | null,"show_in_footer": boolean,"slug": string,"title_bn": string,"title_en": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "content_bn"?: string,"content_en"?: string | null,"created_at"?: string | null,"display_order"?: number,"id"?: string,"is_published"?: boolean,"meta_description_bn"?: string | null,"meta_description_en"?: string | null,"show_in_footer"?: boolean,"slug": string,"title_bn": string,"title_en"?: string | null,"updated_at"?: string | null
+                    "content_bn"?: string,"content_en"?: string | null,"created_at"?: string,"display_order"?: number,"id"?: string,"is_published"?: boolean,"meta_description_bn"?: string | null,"meta_description_en"?: string | null,"show_in_footer"?: boolean,"slug": string,"title_bn": string,"title_en"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "content_bn"?: string,"content_en"?: string | null,"created_at"?: string | null,"display_order"?: number,"id"?: string,"is_published"?: boolean,"meta_description_bn"?: string | null,"meta_description_en"?: string | null,"show_in_footer"?: boolean,"slug"?: string,"title_bn"?: string,"title_en"?: string | null,"updated_at"?: string | null
+                    "content_bn"?: string,"content_en"?: string | null,"created_at"?: string,"display_order"?: number,"id"?: string,"is_published"?: boolean,"meta_description_bn"?: string | null,"meta_description_en"?: string | null,"show_in_footer"?: boolean,"slug"?: string,"title_bn"?: string,"title_en"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     
                   ]
                 },"faqs": {
                   Row: {
-                    "answer_bn": string,"answer_en": string | null,"created_at": string | null,"display_order": number,"id": string,"is_active": boolean,"question_bn": string,"question_en": string | null,"updated_at": string | null
+                    "answer_bn": string,"answer_en": string | null,"created_at": string,"display_order": number,"id": string,"is_active": boolean,"question_bn": string,"question_en": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "answer_bn": string,"answer_en"?: string | null,"created_at"?: string | null,"display_order"?: number,"id"?: string,"is_active"?: boolean,"question_bn": string,"question_en"?: string | null,"updated_at"?: string | null
+                    "answer_bn": string,"answer_en"?: string | null,"created_at"?: string,"display_order"?: number,"id"?: string,"is_active"?: boolean,"question_bn": string,"question_en"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "answer_bn"?: string,"answer_en"?: string | null,"created_at"?: string | null,"display_order"?: number,"id"?: string,"is_active"?: boolean,"question_bn"?: string,"question_en"?: string | null,"updated_at"?: string | null
+                    "answer_bn"?: string,"answer_en"?: string | null,"created_at"?: string,"display_order"?: number,"id"?: string,"is_active"?: boolean,"question_bn"?: string,"question_en"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     

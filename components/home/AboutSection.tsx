@@ -11,7 +11,7 @@ import {
 
 import { SectionHeading } from "@/components/brand/SectionHeading";
 import { translate, type Locale } from "@/lib/i18n/dictionary";
-import type { StoreSettings } from "@/lib/types";
+import type { AboutSettings, StoreSettings } from "@/lib/types";
 
 const TRUST_BADGES = [
   {
@@ -38,12 +38,22 @@ const TRUST_BADGES = [
 
 export function AboutSection({
   settings,
+  about,
   locale,
 }: {
   settings: StoreSettings;
+  about?: AboutSettings | null;
   locale: Locale;
 }) {
   const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
+  const isBn = locale === "bn";
+
+  const imageUrl = about?.imageUrl || "/images/storefront.webp";
+  const years = (isBn ? about?.yearsBadgeBn : about?.yearsBadgeEn) || about?.yearsBadgeBn || t("aboutSection.years");
+  const yearsLabel = (isBn ? about?.yearsLabelBn : about?.yearsLabelEn) || about?.yearsLabelBn || t("aboutSection.yearsLabel");
+  const heading = (isBn ? about?.storyHeadingBn : about?.storyHeadingEn) || about?.storyHeadingBn || t("aboutSection.title");
+  const storyP1 = (isBn ? about?.storyP1Bn : about?.storyP1En) || about?.storyP1Bn || t("aboutSection.p1");
+  const storyP2 = (isBn ? about?.storyP2Bn : about?.storyP2En) || about?.storyP2Bn || t("aboutSection.p2");
 
   return (
     <section className="bg-cream-50 py-12 sm:py-16">
@@ -52,7 +62,7 @@ export function AboutSection({
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border-2 border-gold-500/40 p-1.5 shadow-lux ring-1 ring-gold-300/20 ring-offset-2 ring-offset-cream-50">
             <div className="relative h-full w-full overflow-hidden rounded-xl">
               <Image
-                src="/images/storefront.webp"
+                src={imageUrl}
                 alt={t("aboutSection.imageAlt")}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -64,10 +74,10 @@ export function AboutSection({
 
           <div className="absolute -bottom-4 -right-2 rounded-2xl border border-gold-500/35 bg-maroon-950 px-4 py-3 text-center shadow-xl sm:-right-4">
             <p className="font-display text-2xl font-bold text-gold-300">
-              {t("aboutSection.years")}
+              {years}
             </p>
             <p className="text-[10px] font-medium tracking-wide text-cream-200/75">
-              {t("aboutSection.yearsLabel")}
+              {yearsLabel}
             </p>
           </div>
 
@@ -79,7 +89,7 @@ export function AboutSection({
 
         <div className="min-w-0">
           <SectionHeading
-            title={t("aboutSection.title")}
+            title={heading}
             align="left"
             className="mb-5"
           />
@@ -89,9 +99,9 @@ export function AboutSection({
               <span className="font-semibold text-maroon-900">
                 {settings.storeName}
               </span>{" "}
-              — {t("aboutSection.p1")}
+              — {storyP1}
             </p>
-            <p>{t("aboutSection.p2")}</p>
+            <p>{storyP2}</p>
           </div>
 
           <div className="mt-6 grid gap-2">

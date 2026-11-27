@@ -10,6 +10,7 @@ import {
 import { extractPriceNumber, matchPriceRange } from "@/lib/price";
 import { createClient } from "@/lib/supabase/server";
 import type {
+  AboutSettingsRow,
   Category,
   CmsPage,
   Faq,
@@ -320,4 +321,20 @@ export async function getAdminStats() {
     categories: categories.count ?? 0,
     unavailable: unavailable.count ?? 0,
   };
+}
+
+export async function getAdminAboutSettings(): Promise<AboutSettingsRow | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("about_settings")
+    .select("*")
+    .eq("id", 1)
+    .maybeSingle();
+
+  if (error) {
+    console.error("getAdminAboutSettings:", error.message);
+    return null;
+  }
+
+  return data;
 }

@@ -4,6 +4,7 @@ import { cacheLife, cacheTag } from "next/cache";
 
 import {
   CATEGORY_IMAGE_FALLBACK,
+  DEFAULT_ABOUT_SETTINGS,
   HOME_CATEGORY_SLUGS,
   STORE_FALLBACKS,
 } from "@/lib/constants";
@@ -12,6 +13,10 @@ import { getDefaultWhatsApp } from "@/lib/supabase/env";
 import { isLightweightProduct } from "@/lib/lightweight";
 import { extractPriceNumber, matchPriceRange } from "@/lib/price";
 import type {
+  AboutJourneyItem,
+  AboutSettings,
+  AboutSettingsRow,
+  AboutValueItem,
   Category,
   CategorySummary,
   CmsPage,
@@ -160,6 +165,138 @@ export function toFaq(row: FaqRow): Faq {
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
+}
+
+export function toAboutSettings(row: AboutSettingsRow | null): AboutSettings {
+  if (!row) {
+    return DEFAULT_ABOUT_SETTINGS;
+  }
+
+  const values: AboutValueItem[] = Array.isArray(row.values)
+    ? (
+        row.values as unknown as Array<{
+          id?: string;
+          icon?: string;
+          title_bn?: string;
+          title_en?: string;
+          description_bn?: string;
+          description_en?: string;
+        }>
+      ).map((v, i) => ({
+        id: v.id || `value-${i}`,
+        icon: v.icon || "shield",
+        titleBn: v.title_bn || "",
+        titleEn: v.title_en || null,
+        descriptionBn: v.description_bn || "",
+        descriptionEn: v.description_en || null,
+      }))
+    : DEFAULT_ABOUT_SETTINGS.values;
+
+  const journey: AboutJourneyItem[] = Array.isArray(row.journey)
+    ? (
+        row.journey as unknown as Array<{
+          id?: string;
+          year_bn?: string;
+          year_en?: string;
+          title_bn?: string;
+          title_en?: string;
+          description_bn?: string;
+          description_en?: string;
+        }>
+      ).map((j, i) => ({
+        id: j.id || `journey-${i}`,
+        yearBn: j.year_bn || "",
+        yearEn: j.year_en || null,
+        titleBn: j.title_bn || "",
+        titleEn: j.title_en || null,
+        descriptionBn: j.description_bn || "",
+        descriptionEn: j.description_en || null,
+      }))
+    : DEFAULT_ABOUT_SETTINGS.journey;
+
+  return {
+    id: 1,
+    eyebrowBn: row.eyebrow_bn || DEFAULT_ABOUT_SETTINGS.eyebrowBn,
+    eyebrowEn: row.eyebrow_en ?? DEFAULT_ABOUT_SETTINGS.eyebrowEn,
+    titleBn: row.title_bn || DEFAULT_ABOUT_SETTINGS.titleBn,
+    titleEn: row.title_en ?? DEFAULT_ABOUT_SETTINGS.titleEn,
+    descriptionBn: row.description_bn || DEFAULT_ABOUT_SETTINGS.descriptionBn,
+    descriptionEn: row.description_en ?? DEFAULT_ABOUT_SETTINGS.descriptionEn,
+
+    imageUrl: row.image_url || DEFAULT_ABOUT_SETTINGS.imageUrl,
+    imageAltBn: row.image_alt_bn ?? DEFAULT_ABOUT_SETTINGS.imageAltBn,
+    imageAltEn: row.image_alt_en ?? DEFAULT_ABOUT_SETTINGS.imageAltEn,
+    yearsBadgeBn: row.years_badge_bn || DEFAULT_ABOUT_SETTINGS.yearsBadgeBn,
+    yearsBadgeEn: row.years_badge_en || DEFAULT_ABOUT_SETTINGS.yearsBadgeEn,
+    yearsLabelBn: row.years_label_bn || DEFAULT_ABOUT_SETTINGS.yearsLabelBn,
+    yearsLabelEn: row.years_label_en || DEFAULT_ABOUT_SETTINGS.yearsLabelEn,
+    storyHeadingBn:
+      row.story_heading_bn || DEFAULT_ABOUT_SETTINGS.storyHeadingBn,
+    storyHeadingEn:
+      row.story_heading_en || DEFAULT_ABOUT_SETTINGS.storyHeadingEn,
+    storyP1Bn: row.story_p1_bn || DEFAULT_ABOUT_SETTINGS.storyP1Bn,
+    storyP1En: row.story_p1_en ?? DEFAULT_ABOUT_SETTINGS.storyP1En,
+    storyP2Bn: row.story_p2_bn || DEFAULT_ABOUT_SETTINGS.storyP2Bn,
+    storyP2En: row.story_p2_en ?? DEFAULT_ABOUT_SETTINGS.storyP2En,
+    storyP3Bn: row.story_p3_bn || DEFAULT_ABOUT_SETTINGS.storyP3Bn,
+    storyP3En: row.story_p3_en ?? DEFAULT_ABOUT_SETTINGS.storyP3En,
+
+    stat1ValueBn: row.stat1_value_bn ?? DEFAULT_ABOUT_SETTINGS.stat1ValueBn,
+    stat1ValueEn: row.stat1_value_en ?? DEFAULT_ABOUT_SETTINGS.stat1ValueEn,
+    stat1LabelBn: row.stat1_label_bn ?? DEFAULT_ABOUT_SETTINGS.stat1LabelBn,
+    stat1LabelEn: row.stat1_label_en ?? DEFAULT_ABOUT_SETTINGS.stat1LabelEn,
+    stat2ValueBn: row.stat2_value_bn ?? DEFAULT_ABOUT_SETTINGS.stat2ValueBn,
+    stat2ValueEn: row.stat2_value_en ?? DEFAULT_ABOUT_SETTINGS.stat2ValueEn,
+    stat2LabelBn: row.stat2_label_bn ?? DEFAULT_ABOUT_SETTINGS.stat2LabelBn,
+    stat2LabelEn: row.stat2_label_en ?? DEFAULT_ABOUT_SETTINGS.stat2LabelEn,
+
+    valuesTitleBn: row.values_title_bn ?? DEFAULT_ABOUT_SETTINGS.valuesTitleBn,
+    valuesTitleEn: row.values_title_en ?? DEFAULT_ABOUT_SETTINGS.valuesTitleEn,
+    valuesSubtitleBn:
+      row.values_subtitle_bn ?? DEFAULT_ABOUT_SETTINGS.valuesSubtitleBn,
+    valuesSubtitleEn:
+      row.values_subtitle_en ?? DEFAULT_ABOUT_SETTINGS.valuesSubtitleEn,
+    values,
+
+    journeyTitleBn:
+      row.journey_title_bn ?? DEFAULT_ABOUT_SETTINGS.journeyTitleBn,
+    journeyTitleEn:
+      row.journey_title_en ?? DEFAULT_ABOUT_SETTINGS.journeyTitleEn,
+    journeySubtitleBn:
+      row.journey_subtitle_bn ?? DEFAULT_ABOUT_SETTINGS.journeySubtitleBn,
+    journeySubtitleEn:
+      row.journey_subtitle_en ?? DEFAULT_ABOUT_SETTINGS.journeySubtitleEn,
+    journey,
+
+    ctaTitleBn: row.cta_title_bn ?? DEFAULT_ABOUT_SETTINGS.ctaTitleBn,
+    ctaTitleEn: row.cta_title_en ?? DEFAULT_ABOUT_SETTINGS.ctaTitleEn,
+    ctaDescriptionBn:
+      row.cta_description_bn ?? DEFAULT_ABOUT_SETTINGS.ctaDescriptionBn,
+    ctaDescriptionEn:
+      row.cta_description_en ?? DEFAULT_ABOUT_SETTINGS.ctaDescriptionEn,
+
+    updatedAt: row.updated_at,
+  };
+}
+
+export async function getAboutSettings(): Promise<AboutSettings> {
+  "use cache";
+  cacheTag("about-settings");
+  cacheLife("hours");
+
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from("about_settings")
+    .select("*")
+    .eq("id", 1)
+    .maybeSingle();
+
+  if (error) {
+    console.error("getAboutSettings:", error.message);
+    return DEFAULT_ABOUT_SETTINGS;
+  }
+
+  return toAboutSettings(data);
 }
 
 export function toHeroSlide(row: HeroSlideRow): HeroSlide {

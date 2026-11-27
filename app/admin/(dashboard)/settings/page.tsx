@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { connection } from "next/server";
-import { ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink, Sparkles } from "lucide-react";
 
 import { HeaderNavManager } from "@/components/admin/HeaderNavManager";
 import { HeroSliderManager } from "@/components/admin/HeroSliderManager";
@@ -45,6 +46,26 @@ export default async function AdminSettingsPage() {
         <p className="mt-1 text-xs text-ink-soft">
           {t("adminSettings.subtitle")}
         </p>
+      </div>
+
+      <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-gold-500/30 bg-cream-100/60 p-4 sm:flex-row sm:items-center">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-maroon-900 text-gold-300">
+            <Sparkles className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <div>
+            <h2 className="font-display text-sm font-bold text-maroon-900">
+              {t("adminAbout.title")}
+            </h2>
+            <p className="text-xs text-ink-soft">
+              {t("adminAbout.subtitle")}
+            </p>
+          </div>
+        </div>
+        <Link href="/admin/about" className="btn-gold shrink-0 text-xs">
+          {t("adminAbout.title")} {t("adminPages.editTitle")}
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
       </div>
 
       <HeroSliderManager slides={slides} locale={locale} />
