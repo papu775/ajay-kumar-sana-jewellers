@@ -531,7 +531,8 @@ export async function getSitemapProducts(): Promise<
     .from("products")
     .select("id, created_at")
     .eq("is_available", true)
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false })
+    .limit(5000); // Guardrail: prevent unbounded transfer on free-tier while supporting large catalogs
 
   if (error) {
     console.error("getSitemapProducts:", error.message);
@@ -706,12 +707,15 @@ export async function getCategoryShowcase(): Promise<CategoryShowcase[]> {
     return [];
   }
 
+  // Guardrail: Bound product query to the top 100 featured/recent items to avoid
+  // scanning the entire table on every cache regeneration while finding category representative images.
   const { data: products, error: productError } = await supabase
     .from("products")
     .select("category_id,image_url,is_featured,created_at")
     .eq("is_available", true)
     .order("is_featured", { ascending: false })
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false })
+    .limit(100);
 
   if (productError) {
     console.error("getCategoryShowcase products:", productError.message);

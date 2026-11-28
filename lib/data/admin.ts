@@ -179,7 +179,8 @@ export async function getAdminCategoryCounts(): Promise<
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("products")
-    .select("category_id");
+    .select("category_id")
+    .limit(2000); // Guardrail: cap scan to protect free-tier egress
 
   if (error) {
     console.error("getAdminCategoryCounts:", error.message);

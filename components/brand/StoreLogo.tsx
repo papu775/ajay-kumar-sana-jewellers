@@ -38,6 +38,7 @@ export function StoreLogo({
           alt={storeName}
           fill
           sizes="96px"
+          priority
           className="object-contain"
           onError={() => setImageFailed(true)}
           unoptimized={logoUrl.startsWith("blob:") || logoUrl.startsWith("data:")}

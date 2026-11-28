@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
+    // Cloudflare Free-Tier Guardrail:
+    // Disabling Node server-side image resizer avoids heavy CPU spikes (50ms limit on free Workers)
+    // and prevents Sharp/Resvg runtime failures. Product images are already compressed to WebP (<300KB)
+    // before reaching storage, and static assets are optimized WebP.
+    unoptimized: true,
     formats: ["image/webp"],
     remotePatterns: [
       {
@@ -35,6 +40,29 @@ const nextConfig: NextConfig = {
         pathname: "/storage/v1/object/public/**",
       },
     ],
+  },
+  async headers() {
+    return [
+      {
+        // Cache static images with long-lived immutable cache for Cloudflare Edge & browser
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/(icon.svg|favicon.ico)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+    ];
   },
 };
 

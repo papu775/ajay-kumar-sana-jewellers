@@ -52,6 +52,7 @@ export function CollectionBanners({
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover transition duration-700 group-hover:scale-105"
+              loading="lazy"
             />
             <span className="absolute inset-0 bg-gradient-to-r from-maroon-950/95 via-maroon-900/70 to-maroon-900/10" />
             <span className="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(238,202,99,0.24),transparent_38%)]" />
