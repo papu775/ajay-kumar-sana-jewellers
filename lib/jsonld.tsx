@@ -11,7 +11,7 @@ import type { ProductWithCategory, StoreSettings } from "@/lib/types";
 
 function formatTelephone(phone: string): string {
   const digits = phone.replace(/\D/g, "");
-  if (!digits) return "+918972923500";
+  if (!digits) return "+910000000000";
   if (digits.startsWith("91")) return `+${digits}`;
   if (digits.length === 10) return `+91${digits}`;
   return digits.startsWith("+") ? digits : `+${digits}`;
